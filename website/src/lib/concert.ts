@@ -371,7 +371,7 @@ export const SOLIDARITY_DAY1_LINEUP: ConcertArtist[] = [
     photo: "/images/concert/artists/hwang-gyeongha.jpg",
     photoCredit: "경기아트콜렉티브",
     blurb:
-      "뮤지션·음향 엔지니어·프로듀서. 밴드 노컨트롤에서 포크로 옮겨온 뒤 예술해방전선과 자립음악생산자협동조합을 거치며 현장과 함께하는 노래를 지어왔습니다. 「눈녹듯」을 냈습니다.",
+      "뮤지션·음향 엔지니어·프로듀서. 여러 투쟁현장들의 현장 연대를 조직하고 음악을 만들어 왔습니다.",
     source: "https://ggac.kr/artists/hwang-gyeong-ha",
   },
 ];
