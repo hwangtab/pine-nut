@@ -34,6 +34,11 @@ export function defaultNavLinks(): BuilderLinkItem[] {
       href: "/concert",
       children: [
         {
+          id: "nav-concert-alive-forest",
+          label: "아직 살아남은 숲을 위하여",
+          href: "/concert/alive-forest",
+        },
+        {
           id: "nav-concert-mok-jareugi",
           label: "목자르기",
           href: "/concert/mok-jareugi",

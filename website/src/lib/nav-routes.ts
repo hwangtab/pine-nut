@@ -42,6 +42,7 @@ const TRANSPARENT_NAV_ROUTES = [
   "/donate",
   "/concert",
   "/concert/before-cut",
+  "/concert/alive-forest",
   "/concert/mok-jareugi",
   "/en",
 ];
@@ -108,6 +109,7 @@ const DARK_TAIL_ROUTES = [
   "/en/story",
   "/concert/before-cut",
   "/concert/village-feast",
+  "/concert/alive-forest",
   "/concert/mok-jareugi",
 ];
 
