@@ -348,7 +348,7 @@ export const SOLIDARITY_DAY1_LINEUP: ConcertArtist[] = [
     source: "https://sports.khan.co.kr/article/202404300605003",
   },
   {
-    name: "수색동 책블랙",
+    name: "수색동 잭블랙",
   },
   {
     name: "출장작곡가 김동산",
