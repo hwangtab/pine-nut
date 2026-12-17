@@ -457,7 +457,7 @@ export default function AliveForestPage() {
             <div className="relative z-[1]">
               <Mail className="h-7 w-7 text-[var(--color-forest)]" aria-hidden />
               <h2 className="mt-4 font-serif-display text-2xl font-bold text-[var(--color-text)]">
-                주최 · 문의
+                문의
               </h2>
               <p className="mt-3 break-keep text-lg font-bold text-[var(--color-text)]">
                 예술해방전선
