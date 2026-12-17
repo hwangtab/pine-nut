@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Nanum_Pen_Script } from "next/font/google";
+import { Grandiflora_One, Nanum_Pen_Script } from "next/font/google";
 import "./globals.css";
 import PublicShell from "@/components/PublicShell";
 
@@ -16,6 +16,14 @@ import PublicShell from "@/components/PublicShell";
 const nanumPen = Nanum_Pen_Script({
   weight: "400",
   variable: "--font-nanum-pen",
+  display: "swap",
+  preload: false,
+});
+
+// 꽃처럼 굽은 획의 디스플레이 서체. 연대공연 히어로 제목 전용으로만 쓴다.
+const grandiflora = Grandiflora_One({
+  weight: "400",
+  variable: "--font-grandiflora",
   display: "swap",
   preload: false,
 });
@@ -68,7 +76,11 @@ export default async function RootLayout({
   return (
     // suppressHydrationWarning: 아래 인라인 스크립트가 하이드레이션 전에 <html>에
     // `js` 클래스를 붙이므로 서버 HTML과 className이 달라진다(이 요소 한 단계만 무시).
-    <html lang="ko" className={nanumPen.variable} suppressHydrationWarning>
+    <html
+      lang="ko"
+      className={`${nanumPen.variable} ${grandiflora.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         {/* 첫 페인트 전에 동기 실행 — .reveal 숨김 상태를 JS가 켜진 환경에서만 건다
             (globals.css `.js .reveal:not(.is-visible)`). JS가 꺼지면 내용이 그대로 보인다. */}

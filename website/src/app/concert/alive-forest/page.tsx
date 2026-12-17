@@ -295,9 +295,21 @@ export default function AliveForestPage() {
             </ul>
           </div>
 
+          <div className="mt-12 rounded-[var(--radius-panel)] border-l-4 border-[var(--color-warm)] bg-white/5 px-6 py-8 sm:px-10">
+            <p className="font-hand break-keep text-2xl leading-relaxed text-[var(--color-earth-light)] sm:text-3xl">
+              “한 번 훼손된 숲과 갯벌은 되돌릴 수 없습니다.
+              <br />
+              공사를 멈추지 않는 논의는 훼손이 끝나기를 기다려 주는 절차일 뿐입니다.”
+            </p>
+            <p className="mt-4 text-sm text-white/60">
+              — 전국환경비상시국회의 농성돌입 선포문, 2026년 12월 14일
+            </p>
+          </div>
+
           <p className="mt-10 break-keep text-base leading-loose text-white/85 sm:text-lg">
-            한 번 베인 숲은 되돌아오지 않습니다. 공사를 멈추지 않은 채 이어지는 논의는 훼손이
-            끝나기를 기다려주는 절차일 뿐입니다. 그래서 이틀 동안, 음악가들이 농성장 곁에 섭니다.
+            한 번 베인 숲은 되돌아오지 않습니다. 그래서 이틀 동안, 음악가들이 농성장 곁에
+            섭니다. 목소리를 높이기 위해서가 아니라, 아직 서 있는 나무와 그 곁에 남은 사람들이
+            혼자가 아니라는 것을 서로에게 알려주기 위해서입니다.
           </p>
 
           <div className="mt-8 space-y-2">
@@ -323,6 +335,50 @@ export default function AliveForestPage() {
               8년의 기록 보기 →
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* 왜 노래인가 */}
+      <section className="px-6 py-16 sm:py-20">
+        <div className="mx-auto max-w-3xl">
+          <p className="text-sm font-bold uppercase tracking-[0.3em] text-[var(--color-forest)]">
+            Why We Sing
+          </p>
+          <h2 className="mt-3 text-balance break-keep font-serif-display text-3xl font-bold leading-tight text-[var(--color-text)] sm:text-4xl">
+            나무 앞에서 사람들이 노래를 불러왔습니다
+          </h2>
+
+          <p className="mt-8 break-keep text-lg leading-loose text-[var(--color-text)] sm:text-xl">
+            풍천리 사람들은 8년을 거리에서 보냈습니다. 예순에서 여든의 손들이 플래카드를 들고
+            여름에는 땀을 흘리고 겨울에는 어깨를 맞대며 집으로 돌아가지 않았습니다. 그 시간
+            동안 마을은 조금씩 비었고, 숲은 조금씩 그 가장자리부터 잃어갔습니다.
+          </p>
+
+          <p className="mt-8 break-keep text-lg leading-loose text-[var(--color-text)] sm:text-xl">
+            음악가들이 그 곁에 선 것은 어제오늘의 일이 아닙니다. 8월 1일 청와대 앞에서,
+            9월 5일 마을회관 앞마당에서, 10월 10일 베어지기 직전의 잣나무 숲 앞에서
+            노래가 이어졌습니다. 이번에는 자리가 거꾸로 바뀌었습니다. 풍천리에서 시작된
+            목소리가 서울 한복판, 광화문 농성장으로 올라왔습니다.
+          </p>
+
+          <div className="mt-10 rounded-[var(--radius-panel)] border-l-4 border-[var(--color-warm)] bg-[var(--color-bg-warm)] px-6 py-8 sm:px-10">
+            <p className="font-hand break-keep text-2xl leading-relaxed text-[var(--color-warm)] sm:text-3xl">
+              “아직 살아남은 숲이 있습니다.
+              <br />
+              우리는 그 숲을 위하여 모여서 노래합니다.”
+            </p>
+            <p className="mt-4 text-sm text-[var(--color-text-muted)]">— 이틀의 공연을 열며</p>
+          </div>
+
+          <p className="mt-10 break-keep text-lg leading-loose text-[var(--color-text)] sm:text-xl">
+            큰 소리가 나무를 다시 세우지는 못합니다. 하지만 노래는 지친 사람을 일으켜 세우고,
+            혼자 서 있는 것처럼 느껴지는 자리 곁에 다른 사람을 불러 모읍니다. 이틀 동안의
+            노래가 그 일을 합니다.
+          </p>
+
+          <p className="mt-10 break-keep text-xl font-bold text-[var(--color-forest)] sm:text-2xl">
+            당신이 그 자리에 함께해 주세요.
+          </p>
         </div>
       </section>
 
@@ -476,11 +532,11 @@ export default function AliveForestPage() {
         <div className="mx-auto max-w-3xl">
           <Megaphone className="mx-auto h-10 w-10 text-[var(--color-earth-light)]" aria-hidden />
           <h2 className="mx-auto mt-5 max-w-[20ch] text-balance break-keep font-serif-display text-3xl font-bold leading-tight text-white sm:text-4xl">
-            못 오셔도 함께할 수 있어요
+            오지 못해도 괜찮습니다. 잊지 않으면 좋겠습니다
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-balance break-keep text-base text-white/80 sm:text-lg">
             서명 한 번, 응원 한 줄, 농성장에 전해지는 인사 한마디가 아직 서 있는 숲을 지키는
-            힘이 됩니다.
+            힘이 됩니다. 혼자가 아니라는 것을, 그곳에 닿게 해주세요.
           </p>
           <div className="mx-auto mt-8 flex w-full max-w-md flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center">
             <Link href="/petition" className="letter-btn letter-btn--primary">

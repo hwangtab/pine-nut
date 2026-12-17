@@ -64,6 +64,7 @@
   --color-border: var(--color-border);
   --font-serif-display: 'MaruBuri', serif;
   --font-hand: var(--font-nanum-pen), 'Nanum Pen Script', cursive;
+  --font-floral: var(--font-grandiflora), 'Grandiflora One', serif;
   /* 데스크톱 가로 내비가 캡슐에 안전히 들어가는 최소 폭(≈1152px) */
   --breakpoint-nav: 72rem;
   --radius-panel: 1.75rem;

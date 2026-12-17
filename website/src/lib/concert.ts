@@ -341,6 +341,11 @@ export const SOLIDARITY_DAY1_LINEUP: ConcertArtist[] = [
   },
   {
     name: "김민정(알마즈)",
+    photo: "/images/concert/artists/kimminjung.jpg",
+    photoCredit: "스테이지픽",
+    blurb:
+      "보컬그룹 ‘낯선사람들’ 출신의 싱어송라이터. 2024년 디지털 싱글 「색칠을 할까」로 세상에 자기만의 색을 얹어왔습니다.",
+    source: "https://sports.khan.co.kr/article/202404300605003",
   },
   {
     name: "수색동 책블랙",
@@ -363,15 +368,30 @@ export const SOLIDARITY_DAY1_LINEUP: ConcertArtist[] = [
   },
   {
     name: "황경하",
+    photo: "/images/concert/artists/hwang-gyeongha.jpg",
+    photoCredit: "경기아트콜렉티브",
+    blurb:
+      "뮤지션·음향 엔지니어·프로듀서. 밴드 노컨트롤에서 포크로 옮겨온 뒤 예술해방전선과 자립음악생산자협동조합을 거치며 현장과 함께하는 노래를 지어왔습니다. 「눈녹듯」을 냈습니다.",
+    source: "https://ggac.kr/artists/hwang-gyeong-ha",
   },
 ];
 
 export const SOLIDARITY_DAY2_LINEUP: ConcertArtist[] = [
   {
     name: "김영준",
+    photo: "/images/concert/artists/kim-youngjun.jpg",
+    photoCredit: "나우토피아랩",
+    blurb:
+      "1인 인디밴드 ‘하늘소년’으로 작사·작곡·편곡·연주·프로듀싱을 직접 해온 싱어송라이터. 기후와 사회의 문제를 일상의 언어로 옮겨 유쾌하게 풍자합니다.",
+    source: "https://nowtopialab.com/",
   },
   {
     name: "남수",
+    photo: "/images/concert/artists/namsu.jpg",
+    photoCredit: "강정피스앤뮤직캠프",
+    blurb:
+      "수원을 기반으로 활동하는 싱어송라이터. 포크와 재즈, 뉴에이지가 어우러진 노래로 일상과 자연에서 건진 장면을 담고, 독립서점 ‘딱따구리책방’을 운영합니다.",
+    source: "https://peaceandmusic.net/album/musicians/4",
   },
   {
     name: "밀과 보리",

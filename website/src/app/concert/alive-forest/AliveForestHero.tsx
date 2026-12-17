@@ -78,20 +78,24 @@ export default function AliveForestHero() {
           <span>{SOLIDARITY_TIME_LABEL}</span>
         </p>
 
-        <h1 className="rise-in rise-in-1 font-sans text-4xl font-black leading-[1.08] tracking-tight sm:text-6xl md:text-7xl">
+        <h1
+          className="rise-in rise-in-1 text-4xl leading-[1.16] tracking-tight sm:text-6xl md:text-7xl"
+          style={{ fontFamily: "var(--font-floral)", fontWeight: 400 }}
+        >
           <span className="block">
             아직 <span className="text-[#B7AAFF]">살아남은</span>
           </span>
           <span className="block">숲을 위하여</span>
-          <span className="mt-2 block text-[3.25rem] leading-none sm:text-7xl md:text-8xl">
+          <span className="mt-3 block text-[3.1rem] leading-[1.08] sm:text-7xl md:text-8xl">
             모여서 노래해
           </span>
         </h1>
 
-        <p className="rise-in rise-in-2 mx-auto mt-7 max-w-2xl text-balance break-keep text-base leading-relaxed text-white/80 sm:text-lg">
-          풍천리에서 벌목이 시작되고, 광화문 서십자각에 농성 천막이 섰습니다.
-          음악가 {SOLIDARITY_LINEUP.length}팀이 이틀 동안 그 곁에서 노래합니다.
-          관람료는 없습니다.
+        <p className="rise-in rise-in-2 mx-auto mt-7 max-w-2xl text-balance break-keep text-base leading-relaxed text-white/85 sm:text-lg">
+          톱날이 숲에 닿은 날, 광화문에 천막이 섰습니다.
+          <br className="hidden sm:block" />
+          서로 다른 자리에서 시작된 두 싸움이 이틀 동안 한 무대에 섭니다.
+          음악가 {SOLIDARITY_LINEUP.length}팀이 당신 곁에서 노래합니다.
         </p>
 
         <div className="rise-in rise-in-3 mx-auto mt-10 flex w-full max-w-xs flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center">
