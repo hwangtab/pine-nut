@@ -98,6 +98,8 @@ export interface ConcertArtist {
   blurb?: string;
   /** blurb 의 출처 URL */
   source?: string;
+  /** 뮤지션의 인스타그램·페이스북 등 공개 채널. 이름·사진을 클릭하면 이 주소로 간다. */
+  link?: string;
   /**
    * 정사각 프로필 사진(/images/concert/artists/*.jpg).
    * 본인이 맞다고 확인된 사진만 넣는다 — 합동 사진에서 누가 누구인지 추측하거나
@@ -338,6 +340,7 @@ export const SOLIDARITY_DAY1_LINEUP: ConcertArtist[] = [
     blurb:
       "싱어송라이터 장현호를 중심으로 2011년 결성된 거리 밴드. 세월호, 강정마을, KTX 해고 승무원 — 십수 년을 현장에서 불러왔습니다.",
     source: "https://peaceandmusic.net/camps/2026/musicians/15",
+    link: "https://www.instagram.com/gilbandjjang/",
   },
   {
     name: "김민정(알마즈)",
@@ -346,9 +349,11 @@ export const SOLIDARITY_DAY1_LINEUP: ConcertArtist[] = [
     blurb:
       "보컬그룹 ‘낯선사람들’ 출신의 싱어송라이터. 2024년 디지털 싱글 「색칠을 할까」로 세상에 자기만의 색을 얹어왔습니다.",
     source: "https://sports.khan.co.kr/article/202404300605003",
+    link: "https://www.facebook.com/profile.php?id=100028257262214",
   },
   {
     name: "수색동 잭블랙",
+    link: "https://www.facebook.com/songsanghui.806128",
   },
   {
     name: "출장작곡가 김동산",
@@ -357,6 +362,7 @@ export const SOLIDARITY_DAY1_LINEUP: ConcertArtist[] = [
     blurb:
       "수원의 포크·블루스 음악가. 사람들의 이야기를 의뢰받아 노래로 만들어온 ‘출장작곡가’로, 해고 노동자와 쫓겨나는 상인들의 사연을 노래해왔습니다.",
     source: "https://peaceandmusic.net/album/musicians/3",
+    link: "https://www.instagram.com/dongsan_blueeewoot/",
   },
   {
     name: "최양다음",
@@ -365,6 +371,7 @@ export const SOLIDARITY_DAY1_LINEUP: ConcertArtist[] = [
     blurb:
       "독학으로 음악을 익힌 싱어송라이터. 세월호 10주기 추모, 수요시위, 팔레스타인 연대 집회, 5·18 기념식 같은 자리에서 노래해왔습니다.",
     source: "https://www.instagram.com/nextisnexttoyou/",
+    link: "https://www.instagram.com/nextisnexttoyou/",
   },
   {
     name: "황경하",
@@ -373,6 +380,7 @@ export const SOLIDARITY_DAY1_LINEUP: ConcertArtist[] = [
     blurb:
       "뮤지션·음향 엔지니어·프로듀서. 여러 투쟁현장들의 현장 연대를 조직하고 음악을 만들어 왔습니다.",
     source: "https://ggac.kr/artists/hwang-gyeong-ha",
+    link: "https://www.instagram.com/podopodopo/",
   },
 ];
 
@@ -384,6 +392,7 @@ export const SOLIDARITY_DAY2_LINEUP: ConcertArtist[] = [
     blurb:
       "1인 인디밴드 ‘하늘소년’으로 작사·작곡·편곡·연주·프로듀싱을 직접 해온 싱어송라이터. 기후와 사회의 문제를 일상의 언어로 옮겨 유쾌하게 풍자합니다.",
     source: "https://nowtopialab.com/",
+    link: "https://www.facebook.com/joonscofield",
   },
   {
     name: "남수",
@@ -392,9 +401,11 @@ export const SOLIDARITY_DAY2_LINEUP: ConcertArtist[] = [
     blurb:
       "수원을 기반으로 활동하는 싱어송라이터. 포크와 재즈, 뉴에이지가 어우러진 노래로 일상과 자연에서 건진 장면을 담고, 독립서점 ‘딱따구리책방’을 운영합니다.",
     source: "https://peaceandmusic.net/album/musicians/4",
+    link: "https://www.instagram.com/namsu_ggu/",
   },
   {
     name: "밀과 보리",
+    link: "https://www.instagram.com/milbori_/",
   },
   {
     name: "삼각전파사",
@@ -403,6 +414,7 @@ export const SOLIDARITY_DAY2_LINEUP: ConcertArtist[] = [
     blurb:
       "전자음악가이자 SF 작가 장호진의 솔로 프로젝트. 예측 불가능한 사운드와 비선형적 작곡으로 한국 사회의 구조적 모순을 담습니다.",
     source: "https://peaceandmusic.net/camps/2026/musicians/34",
+    link: "https://www.instagram.com/triagle_waver/",
   },
   {
     name: "자이",
@@ -411,6 +423,7 @@ export const SOLIDARITY_DAY2_LINEUP: ConcertArtist[] = [
     blurb:
       "인디 1세대 밴드 헤디마마의 보컬·베이스를 거쳐, 지금은 낮은 중저음과 정직한 선율의 네오소울 포크를 씁니다.",
     source: "https://peaceandmusic.net/camps/2026/musicians/11",
+    link: "https://www.instagram.com/jai.music_official/",
   },
 ];
 

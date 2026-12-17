@@ -163,9 +163,9 @@ const HAS_MISSING_PHOTO = SOLIDARITY_LINEUP.some((artist) => !artist.photo);
 function LineupList({ artists }: { artists: ConcertArtist[] }) {
   return (
     <ul className="mt-6 space-y-2">
-      {artists.map((artist) => (
-        <li key={artist.name} className="paper">
-          <div className="relative z-[1] flex items-start gap-4 px-5 py-5">
+      {artists.map((artist) => {
+        const inner = (
+          <>
             {/* 사진이 없는 팀도 같은 자리를 차지해야 이름 줄이 어긋나지 않는다. */}
             <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full sm:h-20 sm:w-20">
               {artist.photo ? (
@@ -174,7 +174,7 @@ function LineupList({ artists }: { artists: ConcertArtist[] }) {
                   alt={`${artist.name} 프로필 사진`}
                   fill
                   sizes="80px"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-300 group-hover:scale-[1.05]"
                 />
               ) : (
                 <span
@@ -187,7 +187,15 @@ function LineupList({ artists }: { artists: ConcertArtist[] }) {
             </div>
             <div className="min-w-0">
               <h4 className="break-keep text-lg font-bold leading-snug text-[var(--color-text)]">
-                {artist.name}
+                <span className={artist.link ? "underline decoration-transparent underline-offset-4 transition-colors group-hover:text-[var(--color-forest)] group-hover:decoration-[var(--color-forest)]/50" : undefined}>
+                  {artist.name}
+                </span>
+                {artist.link ? (
+                  <ExternalLink
+                    className="ml-1.5 inline h-3.5 w-3.5 align-baseline text-[var(--color-forest)]/60"
+                    aria-hidden
+                  />
+                ) : null}
               </h4>
               {artist.blurb ? (
                 <p className="mt-1.5 break-keep text-[15px] leading-relaxed text-[var(--color-text-muted)]">
@@ -195,9 +203,27 @@ function LineupList({ artists }: { artists: ConcertArtist[] }) {
                 </p>
               ) : null}
             </div>
-          </div>
-        </li>
-      ))}
+          </>
+        );
+
+        return (
+          <li key={artist.name} className="paper">
+            {artist.link ? (
+              <a
+                href={artist.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${artist.name} 공식 채널 (새 창)`}
+                className="group relative z-[1] flex items-start gap-4 px-5 py-5"
+              >
+                {inner}
+              </a>
+            ) : (
+              <div className="relative z-[1] flex items-start gap-4 px-5 py-5">{inner}</div>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }
