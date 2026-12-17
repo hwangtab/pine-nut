@@ -461,7 +461,14 @@ export default function AliveForestPage() {
                 문의
               </h2>
               <p className="mt-3 break-keep text-lg font-bold text-[var(--color-text)]">
-                예술해방전선
+                <a
+                  href="https://alf.seoul.kr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-[var(--color-forest)]/40 underline-offset-4 transition-colors hover:text-[var(--color-forest)]"
+                >
+                  예술해방전선
+                </a>
               </p>
               <p className="mt-1 break-keep text-[15px] leading-relaxed text-[var(--color-text-muted)]">
                 함께 무대에 서고 싶은 분, 응원과 연대의 마음을 보내고 싶은 분은 아래로
