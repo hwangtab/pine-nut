@@ -355,10 +355,11 @@ export default function AliveForestPage() {
           </p>
 
           <p className="mt-8 break-keep text-lg leading-loose text-[var(--color-text)] sm:text-xl">
-            음악가들이 그 곁에 선 것은 어제오늘의 일이 아닙니다. 8월 1일 청와대 앞에서,
-            9월 5일 마을회관 앞마당에서, 10월 10일 베어지기 직전의 잣나무 숲 앞에서
-            노래가 이어졌습니다. 이번에는 자리가 거꾸로 바뀌었습니다. 풍천리에서 시작된
-            목소리가 서울 한복판, 광화문 농성장으로 올라왔습니다.
+            음악가들이 풍천리 곁에 선 것은 어제오늘의 일이 아닙니다. 풍천리 사람들과 그들의
+            삶을 향한 애정을 품고, 여러 차례 공연을 열어 연대해 왔습니다. 8월 1일 청와대
+            앞에서, 9월 5일 마을회관 앞마당에서, 10월 10일 베어지기 직전의 잣나무 숲
+            앞에서도 그 노래가 이어졌습니다. 이번에는 그 마음이 서울 한복판, 광화문
+            농성장으로 이어집니다.
           </p>
 
           <div className="mt-10 rounded-[var(--radius-panel)] border-l-4 border-[var(--color-warm)] bg-[var(--color-bg-warm)] px-6 py-8 sm:px-10">
