@@ -313,6 +313,92 @@ export const MOK_LINEUP: ConcertArtist[] = [
   },
 ];
 
+// ── 「아직 살아남은 숲을 위하여」(2026-12-22~23 경복궁 서십자각 농성장) ──────
+// 12월 14일 풍천리 기습 벌목이 시작되고, 같은 날 전국환경비상시국회의가
+// 광화문 서십자각터에서 천막농성에 돌입했다. 그 농성장에서 이틀 동안 여는
+// 연대공연이다. 주최는 예술해방전선.
+
+export const SOLIDARITY_TITLE = "아직 살아남은 숲을 위하여";
+export const SOLIDARITY_SUBTITLE = "모여서 노래해";
+export const SOLIDARITY_DATE_LABEL = "2026년 12월 22일(화)–23일(수)";
+export const SOLIDARITY_TIME_LABEL = "오후 12시";
+export const SOLIDARITY_PLACE = "경복궁 서십자각 농성장";
+export const SOLIDARITY_START = new Date("2026-12-22T12:00:00+09:00");
+export const SOLIDARITY_EMAIL = "alf.seoul.kr@gmail.com";
+
+export const SOLIDARITY_DAY1_LABEL = "12월 22일(화)";
+export const SOLIDARITY_DAY2_LABEL = "12월 23일(수)";
+
+// 포스터에 적힌 순서 그대로. 확인된 소개가 있는 팀만 소개를 붙인다.
+export const SOLIDARITY_DAY1_LINEUP: ConcertArtist[] = [
+  {
+    name: "길가는밴드 장현호",
+    photo: "/images/concert/artists/gilganun.jpg",
+    photoCredit: "강정피스앤뮤직캠프",
+    blurb:
+      "싱어송라이터 장현호를 중심으로 2011년 결성된 거리 밴드. 세월호, 강정마을, KTX 해고 승무원 — 십수 년을 현장에서 불러왔습니다.",
+    source: "https://peaceandmusic.net/camps/2026/musicians/15",
+  },
+  {
+    name: "김민정(알마즈)",
+  },
+  {
+    name: "수색동 책블랙",
+  },
+  {
+    name: "출장작곡가 김동산",
+    photo: "/images/concert/artists/kimdongsan.jpg",
+    photoCredit: "강정피스앤뮤직캠프",
+    blurb:
+      "수원의 포크·블루스 음악가. 사람들의 이야기를 의뢰받아 노래로 만들어온 ‘출장작곡가’로, 해고 노동자와 쫓겨나는 상인들의 사연을 노래해왔습니다.",
+    source: "https://peaceandmusic.net/album/musicians/3",
+  },
+  {
+    name: "최양다음",
+    photo: "/images/concert/artists/next.jpg",
+    photoCredit: "주최 측 제공",
+    blurb:
+      "독학으로 음악을 익힌 싱어송라이터. 세월호 10주기 추모, 수요시위, 팔레스타인 연대 집회, 5·18 기념식 같은 자리에서 노래해왔습니다.",
+    source: "https://www.instagram.com/nextisnexttoyou/",
+  },
+  {
+    name: "황경하",
+  },
+];
+
+export const SOLIDARITY_DAY2_LINEUP: ConcertArtist[] = [
+  {
+    name: "김영준",
+  },
+  {
+    name: "남수",
+  },
+  {
+    name: "밀과 보리",
+  },
+  {
+    name: "삼각전파사",
+    photo: "/images/concert/artists/samgak.jpg",
+    photoCredit: "강정피스앤뮤직캠프",
+    blurb:
+      "전자음악가이자 SF 작가 장호진의 솔로 프로젝트. 예측 불가능한 사운드와 비선형적 작곡으로 한국 사회의 구조적 모순을 담습니다.",
+    source: "https://peaceandmusic.net/camps/2026/musicians/34",
+  },
+  {
+    name: "자이",
+    photo: "/images/concert/artists/jai.jpg",
+    photoCredit: "강정피스앤뮤직캠프",
+    blurb:
+      "인디 1세대 밴드 헤디마마의 보컬·베이스를 거쳐, 지금은 낮은 중저음과 정직한 선율의 네오소울 포크를 씁니다.",
+    source: "https://peaceandmusic.net/camps/2026/musicians/11",
+  },
+];
+
+export const SOLIDARITY_LINEUP: ConcertArtist[] = [
+  ...SOLIDARITY_DAY1_LINEUP,
+  ...SOLIDARITY_DAY2_LINEUP,
+];
+
 // ── 예술연대 아카이브 ──────────────────────────────────────────────────────
 // 공연은 정해진 주기 없이 열린다. 그래서 회차 번호를 쓰지 않고, 끝난 공연을
 // 아래 배열에 최신순으로 쌓기만 한다. 다음 공연 날짜가 잡히면 upcoming: true 로
@@ -337,6 +423,21 @@ export interface ConcertEntry {
 }
 
 export const CONCERTS: ConcertEntry[] = [
+  {
+    slug: "alive-forest",
+    startAt: SOLIDARITY_START,
+    title: SOLIDARITY_TITLE,
+    navLabel: SOLIDARITY_TITLE,
+    dateLabel: SOLIDARITY_DATE_LABEL,
+    timeLabel: SOLIDARITY_TIME_LABEL,
+    place: SOLIDARITY_PLACE,
+    posterImage: "/images/concert/alive-forest-poster.png",
+    posterAlt:
+      "아직 살아남은 숲을 위하여 모여서 노래해 포스터 — 2026년 12월 22일(화)·23일(수) 오후 12시, 경복궁 서십자각 농성장",
+    summary: `풍천리 벌목이 시작되고 전국환경비상시국회의가 농성에 돌입한 겨울, 음악가 ${SOLIDARITY_LINEUP.length}팀이 이틀 동안 농성장 곁에서 노래합니다.`,
+    lineupCount: SOLIDARITY_LINEUP.length,
+    upcoming: true,
+  },
   {
     slug: "mok-jareugi",
     startAt: MOK_START,
