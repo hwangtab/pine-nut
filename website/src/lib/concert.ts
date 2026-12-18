@@ -365,7 +365,7 @@ export const SOLIDARITY_DAY1_LINEUP: ConcertArtist[] = [
     link: "https://www.instagram.com/dongsan_blueeewoot/",
   },
   {
-    name: "최양다음",
+    name: "최양다음 NEXT",
     photo: "/images/concert/artists/next.jpg",
     photoCredit: "주최 측 제공",
     blurb:
