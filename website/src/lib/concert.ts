@@ -352,6 +352,8 @@ export const SOLIDARITY_DAY1_LINEUP: ConcertArtist[] = [
   },
   {
     name: "수색동 잭블랙",
+    photo: "/images/concert/artists/jackblack.jpg",
+    photoCredit: "Raph_PH / 위키미디어 커먼즈 (CC BY 2.0)",
     link: "https://www.facebook.com/songsanghui.806128",
   },
   {
@@ -413,6 +415,9 @@ export const SOLIDARITY_DAY2_LINEUP: ConcertArtist[] = [
   },
   {
     name: "밀과 보리",
+    photo: "/images/concert/artists/milbori.jpg",
+    photoCredit: "제5회 섬진강마을영화제",
+    source: "https://www.facebook.com/100094225654187/posts/930620516755462/",
     link: "https://www.instagram.com/milbori_/",
   },
   {
