@@ -405,10 +405,10 @@ export const SOLIDARITY_DAY2_LINEUP: ConcertArtist[] = [
   {
     name: "도토",
     photo: "/images/concert/artists/doto.jpg",
-    photoCredit: "강정피스앤뮤직캠프",
+    photoCredit: "하자센터",
     blurb:
-      "제주 강정마을에서 만난 포크 듀오 ‘모레도토요일’의 멤버. 길 위의 삶과 고통을 노래로 기록하며, 사람들과 나누는 노래를 만들어 왔습니다.",
-    source: "https://peaceandmusic.net/album/musicians/7",
+      "제주 강정마을에서 활동해 온 싱어송라이터. 길 위의 삶과 고통을 노래로 기록하며, 사람들과 나누는 노래를 만들어 왔습니다.",
+    source: "https://haja.net/index.php?document_srl=331488&mid=review",
     link: "https://www.instagram.com/saturday_moredo/",
   },
   {
