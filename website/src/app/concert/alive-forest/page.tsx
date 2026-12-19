@@ -117,7 +117,7 @@ const INFO_CARDS = [
   },
   { icon: MapPin, label: "장소", value: "경복궁 서십자각", sub: "전국환경비상시국회의 농성장" },
   { icon: Ticket, label: "관람", value: "무료", sub: "예매 없이 열린 공연" },
-  { icon: Users, label: "출연", value: `${SOLIDARITY_LINEUP.length}팀`, sub: "22일 6팀 · 23일 5팀" },
+  { icon: Users, label: "출연", value: `${SOLIDARITY_LINEUP.length}팀`, sub: "22일 6팀 · 23일 7팀" },
 ];
 
 /* 지금 무슨 일이 벌어지고 있나 — 기사에서 확인된 사실만 적는다.

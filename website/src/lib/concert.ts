@@ -320,7 +320,7 @@ export const MOK_LINEUP: ConcertArtist[] = [
 // 광화문 서십자각터에서 천막농성에 돌입했다. 그 농성장에서 이틀 동안 여는
 // 연대공연이다. 주최는 예술해방전선.
 
-export const SOLIDARITY_TITLE = "아직 살아남은 숲을 위하여";
+export const SOLIDARITY_TITLE = "아직 살아남은 풍천리 숲을 위하여";
 export const SOLIDARITY_SUBTITLE = "모여서 노래해";
 export const SOLIDARITY_DATE_LABEL = "2026년 12월 22일(화)–23일(수)";
 export const SOLIDARITY_TIME_LABEL = "오후 12시";
@@ -404,6 +404,15 @@ export const SOLIDARITY_DAY2_LINEUP: ConcertArtist[] = [
     link: "https://www.instagram.com/namsu_ggu/",
   },
   {
+    name: "도토",
+    photo: "/images/concert/artists/doto.jpg",
+    photoCredit: "강정피스앤뮤직캠프",
+    blurb:
+      "제주 강정마을에서 만난 포크 듀오 ‘모레도토요일’의 멤버. 길 위의 삶과 고통을 노래로 기록하며, 사람들과 나누는 노래를 만들어 왔습니다.",
+    source: "https://peaceandmusic.net/album/musicians/7",
+    link: "https://www.instagram.com/saturday_moredo/",
+  },
+  {
     name: "밀과 보리",
     link: "https://www.instagram.com/milbori_/",
   },
@@ -415,6 +424,15 @@ export const SOLIDARITY_DAY2_LINEUP: ConcertArtist[] = [
       "전자음악가이자 SF 작가 장호진의 솔로 프로젝트. 예측 불가능한 사운드와 비선형적 작곡으로 한국 사회의 구조적 모순을 담습니다.",
     source: "https://peaceandmusic.net/camps/2026/musicians/34",
     link: "https://www.instagram.com/triagle_waver/",
+  },
+  {
+    name: "솔가",
+    photo: "/images/concert/artists/solga.jpg",
+    photoCredit: "하자센터",
+    blurb:
+      "자연과 사람에 깃든 노래를 만들고 부르는 싱어송라이터. 제주 강정마을을 시작으로 기후·생태·평화의 현장 곁에서 노래해 왔습니다.",
+    source: "https://haja.net/index.php?document_srl=34964&mid=review",
+    link: "https://www.instagram.com/solga/",
   },
   {
     name: "자이",

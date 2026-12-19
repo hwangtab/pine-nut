@@ -85,7 +85,9 @@ export default function AliveForestHero() {
           <span className="block">
             아직 <span className="text-[#B7AAFF]">살아남은</span>
           </span>
-          <span className="block">숲을 위하여</span>
+          <span className="block">
+            <span className="text-[#B7AAFF]">풍천리</span> 숲을 위하여
+          </span>
           <span className="mt-3 block text-[3.1rem] leading-[1.08] sm:text-7xl md:text-8xl">
             모여서 노래해
           </span>
