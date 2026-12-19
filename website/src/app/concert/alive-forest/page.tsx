@@ -15,10 +15,14 @@ import { OG_SITE, localeAlternates } from "@/lib/seo-alternates";
 import { SITE_URL } from "@/lib/site-config";
 import {
   SOLIDARITY_DATE_LABEL,
+  SOLIDARITY_DAY1_END,
   SOLIDARITY_DAY1_LABEL,
   SOLIDARITY_DAY1_LINEUP,
+  SOLIDARITY_DAY1_TIMETABLE,
+  SOLIDARITY_DAY2_END,
   SOLIDARITY_DAY2_LABEL,
   SOLIDARITY_DAY2_LINEUP,
+  SOLIDARITY_DAY2_TIMETABLE,
   SOLIDARITY_EMAIL,
   SOLIDARITY_LINEUP,
   SOLIDARITY_PLACE,
@@ -27,6 +31,7 @@ import {
   SOLIDARITY_TIME_LABEL,
   SOLIDARITY_TITLE,
   type ConcertArtist,
+  type ConcertSlot,
 } from "@/lib/concert";
 import { PineConeIcon } from "@/components/visuals/ForestLetterMotifs";
 import ShareButtons from "@/components/ShareButtons";
@@ -38,12 +43,18 @@ const LINEUP_NAMES = SOLIDARITY_LINEUP.map((artist) => artist.name).join("·");
 
 const DAY2_START = new Date("2026-12-23T12:00:00+09:00");
 
-function makeEventJsonLd(dayLabel: string, start: Date, lineup: ConcertArtist[]) {
+function makeEventJsonLd(
+  dayLabel: string,
+  start: Date,
+  end: Date,
+  lineup: ConcertArtist[],
+) {
   return {
     "@context": "https://schema.org",
     "@type": "MusicEvent",
     name: `${TITLE} · ${dayLabel}`,
     startDate: start.toISOString(),
+    endDate: end.toISOString(),
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     url: PAGE_URL,
@@ -73,8 +84,18 @@ function makeEventJsonLd(dayLabel: string, start: Date, lineup: ConcertArtist[])
 const eventJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    makeEventJsonLd(SOLIDARITY_DAY1_LABEL, SOLIDARITY_START, SOLIDARITY_DAY1_LINEUP),
-    makeEventJsonLd(SOLIDARITY_DAY2_LABEL, DAY2_START, SOLIDARITY_DAY2_LINEUP),
+    makeEventJsonLd(
+      SOLIDARITY_DAY1_LABEL,
+      SOLIDARITY_START,
+      SOLIDARITY_DAY1_END,
+      SOLIDARITY_DAY1_LINEUP,
+    ),
+    makeEventJsonLd(
+      SOLIDARITY_DAY2_LABEL,
+      DAY2_START,
+      SOLIDARITY_DAY2_END,
+      SOLIDARITY_DAY2_LINEUP,
+    ),
   ],
 };
 
@@ -160,10 +181,20 @@ const PHOTO_CREDITS = [
 ].join(" · ");
 const HAS_MISSING_PHOTO = SOLIDARITY_LINEUP.some((artist) => !artist.photo);
 
-function LineupList({ artists }: { artists: ConcertArtist[] }) {
+function LineupList({
+  artists,
+  timetable,
+}: {
+  artists: ConcertArtist[];
+  timetable: ConcertSlot[];
+}) {
   return (
     <ul className="mt-6 space-y-2">
       {artists.map((artist) => {
+        const slot = timetable.find((entry) => entry.name === artist.name);
+        if (!slot) {
+          throw new Error(`타임테이블에 "${artist.name}"의 무대 시각이 없습니다.`);
+        }
         const inner = (
           <>
             {/* 사진이 없는 팀도 같은 자리를 차지해야 이름 줄이 어긋나지 않는다. */}
@@ -186,7 +217,10 @@ function LineupList({ artists }: { artists: ConcertArtist[] }) {
               )}
             </div>
             <div className="min-w-0">
-              <h4 className="break-keep text-lg font-bold leading-snug text-[var(--color-text)]">
+              <p className="text-sm font-bold tabular-nums text-[var(--color-forest)]">
+                {slot.start} – {slot.end}
+              </p>
+              <h4 className="mt-0.5 break-keep text-lg font-bold leading-snug text-[var(--color-text)]">
                 <span className={artist.link ? "underline decoration-transparent underline-offset-4 transition-colors group-hover:text-[var(--color-forest)] group-hover:decoration-[var(--color-forest)]/50" : undefined}>
                   {artist.name}
                 </span>
@@ -421,8 +455,8 @@ export default function AliveForestPage() {
             이틀 동안 함께하는 음악가 {SOLIDARITY_LINEUP.length}팀
           </h2>
           <p className="mt-3 break-keep text-sm leading-relaxed text-[var(--color-text-muted)]">
-            포스터에 적힌 순서 그대로입니다. 양일 모두 낮 12시에 시작합니다. 팀별 무대 시각은
-            아직 정해지지 않아 이름만 적습니다.
+            포스터에 적힌 순서 그대로입니다. 양일 모두 낮 12시에 시작해, 한 팀이 15분씩
+            전환 시간 없이 이어서 노래합니다.
           </p>
 
           <div className="mt-12">
@@ -432,10 +466,10 @@ export default function AliveForestPage() {
               </h3>
               <p className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--color-forest)]">
                 <Clock className="h-4 w-4" aria-hidden />
-                오후 12시 시작 · {SOLIDARITY_DAY1_LINEUP.length}팀
+                12:00 – 13:30 · {SOLIDARITY_DAY1_LINEUP.length}팀
               </p>
             </div>
-            <LineupList artists={SOLIDARITY_DAY1_LINEUP} />
+            <LineupList artists={SOLIDARITY_DAY1_LINEUP} timetable={SOLIDARITY_DAY1_TIMETABLE} />
           </div>
 
           <div className="mt-12">
@@ -445,10 +479,10 @@ export default function AliveForestPage() {
               </h3>
               <p className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--color-forest)]">
                 <Clock className="h-4 w-4" aria-hidden />
-                오후 12시 시작 · {SOLIDARITY_DAY2_LINEUP.length}팀
+                12:00 – 13:45 · {SOLIDARITY_DAY2_LINEUP.length}팀
               </p>
             </div>
-            <LineupList artists={SOLIDARITY_DAY2_LINEUP} />
+            <LineupList artists={SOLIDARITY_DAY2_LINEUP} timetable={SOLIDARITY_DAY2_TIMETABLE} />
           </div>
 
           <p className="mt-6 break-keep text-xs leading-relaxed text-[var(--color-text-muted)]">

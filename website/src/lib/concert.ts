@@ -445,6 +445,29 @@ export const SOLIDARITY_DAY2_LINEUP: ConcertArtist[] = [
   },
 ];
 
+// 포스터 순서대로 15분씩, 전환 시간 없이 이어지는 타임테이블.
+export const SOLIDARITY_DAY1_TIMETABLE: ConcertSlot[] = [
+  { start: "12:00", end: "12:15", name: "길가는밴드 장현호" },
+  { start: "12:15", end: "12:30", name: "김민정(알마즈)" },
+  { start: "12:30", end: "12:45", name: "수색동 잭블랙" },
+  { start: "12:45", end: "13:00", name: "출장작곡가 김동산" },
+  { start: "13:00", end: "13:15", name: "최양다음 NEXT" },
+  { start: "13:15", end: "13:30", name: "황경하" },
+];
+
+export const SOLIDARITY_DAY2_TIMETABLE: ConcertSlot[] = [
+  { start: "12:00", end: "12:15", name: "김영준" },
+  { start: "12:15", end: "12:30", name: "남수" },
+  { start: "12:30", end: "12:45", name: "도토" },
+  { start: "12:45", end: "13:00", name: "밀과 보리" },
+  { start: "13:00", end: "13:15", name: "삼각전파사" },
+  { start: "13:15", end: "13:30", name: "솔가" },
+  { start: "13:30", end: "13:45", name: "자이" },
+];
+
+export const SOLIDARITY_DAY1_END = new Date("2026-12-22T13:30:00+09:00");
+export const SOLIDARITY_DAY2_END = new Date("2026-12-23T13:45:00+09:00");
+
 export const SOLIDARITY_LINEUP: ConcertArtist[] = [
   ...SOLIDARITY_DAY1_LINEUP,
   ...SOLIDARITY_DAY2_LINEUP,
