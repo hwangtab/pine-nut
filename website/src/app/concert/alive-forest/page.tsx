@@ -27,7 +27,6 @@ import {
   SOLIDARITY_LINEUP,
   SOLIDARITY_PLACE,
   SOLIDARITY_START,
-  SOLIDARITY_SUBTITLE,
   SOLIDARITY_TIME_LABEL,
   SOLIDARITY_TITLE,
   type ConcertArtist,
@@ -38,7 +37,7 @@ import ShareButtons from "@/components/ShareButtons";
 import AliveForestHero from "./AliveForestHero";
 
 const PAGE_URL = `${SITE_URL}/concert/alive-forest`;
-const TITLE = `${SOLIDARITY_TITLE} — ${SOLIDARITY_SUBTITLE}`;
+const TITLE = SOLIDARITY_TITLE;
 const LINEUP_NAMES = SOLIDARITY_LINEUP.map((artist) => artist.name).join("·");
 
 const DAY2_START = new Date("2026-12-23T12:00:00+09:00");
@@ -108,13 +107,13 @@ export const metadata: Metadata = {
   openGraph: {
     ...OG_SITE,
     title: `${TITLE} — 12·22~23 경복궁 서십자각`,
-    description: `${SOLIDARITY_DATE_LABEL} ${SOLIDARITY_TIME_LABEL}, ${SOLIDARITY_PLACE}. 아직 살아남은 숲을 위하여, 음악가 ${SOLIDARITY_LINEUP.length}팀이 모여서 노래합니다.`,
+    description: `${SOLIDARITY_DATE_LABEL} ${SOLIDARITY_TIME_LABEL}, ${SOLIDARITY_PLACE}. 아직 살아남은 풍천리 숲을 위하여, 음악가 ${SOLIDARITY_LINEUP.length}팀이 함께 노래합니다.`,
     url: PAGE_URL,
     images: [
       {
         // 정적 파일 + 버전 쿼리. 카드를 바꿀 때는 파일을 교체하고 v 숫자를 올린다 —
         // 카카오·텔레그램 등 링크 미리보기 크롤러가 같은 URL의 옛 이미지를 오래 캐시한다.
-        url: `${SITE_URL}/images/concert/alive-forest-og.png?v=3`,
+        url: `${SITE_URL}/images/concert/alive-forest-og.png?v=4`,
         width: 1200,
         height: 630,
         alt: POSTER_ALT,
@@ -124,8 +123,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `${TITLE} — 12·22~23 경복궁 서십자각`,
-    description: `${SOLIDARITY_DATE_LABEL} ${SOLIDARITY_TIME_LABEL}, ${SOLIDARITY_PLACE}. 아직 살아남은 숲을 위하여, 음악가 ${SOLIDARITY_LINEUP.length}팀이 모여서 노래합니다.`,
-    images: [`${SITE_URL}/images/concert/alive-forest-og.png?v=3`],
+    description: `${SOLIDARITY_DATE_LABEL} ${SOLIDARITY_TIME_LABEL}, ${SOLIDARITY_PLACE}. 아직 살아남은 풍천리 숲을 위하여, 음악가 ${SOLIDARITY_LINEUP.length}팀이 함께 노래합니다.`,
+    images: [`${SITE_URL}/images/concert/alive-forest-og.png?v=4`],
   },
 };
 

@@ -321,7 +321,6 @@ export const MOK_LINEUP: ConcertArtist[] = [
 // 연대공연이다. 주최는 예술해방전선.
 
 export const SOLIDARITY_TITLE = "아직 살아남은 풍천리 숲을 위하여";
-export const SOLIDARITY_SUBTITLE = "모여서 노래해";
 export const SOLIDARITY_DATE_LABEL = "2026년 12월 22일(화)–23일(수)";
 export const SOLIDARITY_TIME_LABEL = "오후 12시";
 export const SOLIDARITY_PLACE = "경복궁 서십자각 농성장";
@@ -507,7 +506,7 @@ export const CONCERTS: ConcertEntry[] = [
     place: SOLIDARITY_PLACE,
     posterImage: "/images/concert/alive-forest-poster.png",
     posterAlt:
-      "아직 살아남은 숲을 위하여 모여서 노래해 포스터 — 2026년 12월 22일(화)·23일(수) 오후 12시, 경복궁 서십자각 농성장",
+      "아직 살아남은 풍천리 숲을 위하여 포스터 — 2026년 12월 22일(화)·23일(수) 오후 12시, 경복궁 서십자각 농성장",
     summary: `풍천리 벌목이 시작되고 전국환경비상시국회의가 농성에 돌입한 겨울, 음악가 ${SOLIDARITY_LINEUP.length}팀이 이틀 동안 농성장 곁에서 노래합니다.`,
     lineupCount: SOLIDARITY_LINEUP.length,
     upcoming: true,

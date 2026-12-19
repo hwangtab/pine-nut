@@ -79,17 +79,14 @@ export default function AliveForestHero() {
         </p>
 
         <h1
-          className="rise-in rise-in-1 text-4xl leading-[1.16] tracking-tight sm:text-6xl md:text-7xl"
+          className="rise-in rise-in-1 text-5xl leading-[1.16] tracking-tight sm:text-7xl md:text-8xl"
           style={{ fontFamily: "var(--font-floral)", fontWeight: 400 }}
         >
           <span className="block">
             아직 <span className="text-[#B7AAFF]">살아남은</span>
           </span>
-          <span className="block">
+          <span className="mt-2 block text-[2.9rem] leading-[1.12] sm:text-6xl md:text-7xl">
             <span className="text-[#B7AAFF]">풍천리</span> 숲을 위하여
-          </span>
-          <span className="mt-3 block text-[3.1rem] leading-[1.08] sm:text-7xl md:text-8xl">
-            모여서 노래해
           </span>
         </h1>
 
