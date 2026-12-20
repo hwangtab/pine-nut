@@ -330,8 +330,18 @@ export const SOLIDARITY_EMAIL = "alf.seoul.kr@gmail.com";
 export const SOLIDARITY_DAY1_LABEL = "12월 22일(화)";
 export const SOLIDARITY_DAY2_LABEL = "12월 23일(수)";
 
-// 포스터에 적힌 순서 그대로. 확인된 소개가 있는 팀만 소개를 붙인다.
+// 무대 순서. 22일은 주최 측 요청으로 임정득이 첫 무대다(포스터에는 수색동 잭블랙 뒤).
+// 확인된 소개가 있는 팀만 소개를 붙인다.
 export const SOLIDARITY_DAY1_LINEUP: ConcertArtist[] = [
+  {
+    name: "임정득",
+    photo: "/images/concert/artists/imjeongdeuk.jpg",
+    photoCredit: "강정피스앤뮤직캠프",
+    blurb:
+      "영남대학교 노래패 ‘예사가락’에서 음악을 시작한 민중가수. 2011년 데뷔 이후 거의 매년 단독 콘서트와 음반을 내며, 모든 앨범을 직접 프로듀싱하고 대부분의 수록곡을 작사·작곡해 왔습니다. 밀양 송전탑 투쟁, 노동자 고공농성 현장, 세월호 유가족 농성장 등 사회운동 현장의 무대에 서왔고, 대표곡 「소금꽃나무」는 김진숙의 동명 책에서 제목을 따왔습니다.",
+    source: "https://peaceandmusic.net/camps/2026/musicians/42",
+    link: "https://www.instagram.com/imjeongdeuk/",
+  },
   {
     name: "길가는밴드 장현호",
     photo: "/images/concert/artists/gilganun.jpg",
@@ -449,14 +459,15 @@ export const SOLIDARITY_DAY2_LINEUP: ConcertArtist[] = [
   },
 ];
 
-// 포스터 순서대로 15분씩, 전환 시간 없이 이어지는 타임테이블.
+// 15분씩, 전환 시간 없이 이어지는 타임테이블. 22일은 임정득이 첫 무대다.
 export const SOLIDARITY_DAY1_TIMETABLE: ConcertSlot[] = [
-  { start: "12:00", end: "12:15", name: "길가는밴드 장현호" },
-  { start: "12:15", end: "12:30", name: "김민정(알마즈)" },
-  { start: "12:30", end: "12:45", name: "수색동 잭블랙" },
-  { start: "12:45", end: "13:00", name: "출장작곡가 김동산" },
-  { start: "13:00", end: "13:15", name: "최양다음 NEXT" },
-  { start: "13:15", end: "13:30", name: "황경하" },
+  { start: "12:00", end: "12:15", name: "임정득" },
+  { start: "12:15", end: "12:30", name: "길가는밴드 장현호" },
+  { start: "12:30", end: "12:45", name: "김민정(알마즈)" },
+  { start: "12:45", end: "13:00", name: "수색동 잭블랙" },
+  { start: "13:00", end: "13:15", name: "출장작곡가 김동산" },
+  { start: "13:15", end: "13:30", name: "최양다음 NEXT" },
+  { start: "13:30", end: "13:45", name: "황경하" },
 ];
 
 export const SOLIDARITY_DAY2_TIMETABLE: ConcertSlot[] = [
@@ -469,7 +480,7 @@ export const SOLIDARITY_DAY2_TIMETABLE: ConcertSlot[] = [
   { start: "13:30", end: "13:45", name: "자이" },
 ];
 
-export const SOLIDARITY_DAY1_END = new Date("2026-12-22T13:30:00+09:00");
+export const SOLIDARITY_DAY1_END = new Date("2026-12-22T13:45:00+09:00");
 export const SOLIDARITY_DAY2_END = new Date("2026-12-23T13:45:00+09:00");
 
 export const SOLIDARITY_LINEUP: ConcertArtist[] = [

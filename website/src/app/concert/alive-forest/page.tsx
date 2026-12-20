@@ -113,7 +113,7 @@ export const metadata: Metadata = {
       {
         // 정적 파일 + 버전 쿼리. 카드를 바꿀 때는 파일을 교체하고 v 숫자를 올린다 —
         // 카카오·텔레그램 등 링크 미리보기 크롤러가 같은 URL의 옛 이미지를 오래 캐시한다.
-        url: `${SITE_URL}/images/concert/alive-forest-og.png?v=5`,
+        url: `${SITE_URL}/images/concert/alive-forest-og.png?v=6`,
         width: 1200,
         height: 630,
         alt: POSTER_ALT,
@@ -124,7 +124,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${TITLE} — 12·22~23 경복궁 서십자각`,
     description: `${SOLIDARITY_DATE_LABEL} ${SOLIDARITY_TIME_LABEL}, ${SOLIDARITY_PLACE}. 아직 살아남은 풍천리 숲을 위하여, 음악가 ${SOLIDARITY_LINEUP.length}팀이 함께 노래합니다.`,
-    images: [`${SITE_URL}/images/concert/alive-forest-og.png?v=5`],
+    images: [`${SITE_URL}/images/concert/alive-forest-og.png?v=6`],
   },
 };
 
@@ -137,7 +137,7 @@ const INFO_CARDS = [
   },
   { icon: MapPin, label: "장소", value: "경복궁 서십자각", sub: "전국환경비상시국회의 농성장" },
   { icon: Ticket, label: "관람", value: "무료", sub: "예매 없이 열린 공연" },
-  { icon: Users, label: "출연", value: `${SOLIDARITY_LINEUP.length}팀`, sub: "22일 6팀 · 23일 7팀" },
+  { icon: Users, label: "출연", value: `${SOLIDARITY_LINEUP.length}팀`, sub: "22일 7팀 · 23일 7팀" },
 ];
 
 /* 지금 무슨 일이 벌어지고 있나 — 기사에서 확인된 사실만 적는다.
@@ -454,7 +454,7 @@ export default function AliveForestPage() {
             이틀 동안 함께하는 음악가 {SOLIDARITY_LINEUP.length}팀
           </h2>
           <p className="mt-3 break-keep text-sm leading-relaxed text-[var(--color-text-muted)]">
-            포스터에 적힌 순서 그대로입니다. 양일 모두 낮 12시에 시작해, 한 팀이 15분씩
+            무대 순서대로입니다. 양일 모두 낮 12시에 시작해, 한 팀이 15분씩
             전환 시간 없이 이어서 노래합니다.
           </p>
 
@@ -465,7 +465,7 @@ export default function AliveForestPage() {
               </h3>
               <p className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--color-forest)]">
                 <Clock className="h-4 w-4" aria-hidden />
-                12:00 – 13:30 · {SOLIDARITY_DAY1_LINEUP.length}팀
+                12:00 – 13:45 · {SOLIDARITY_DAY1_LINEUP.length}팀
               </p>
             </div>
             <LineupList artists={SOLIDARITY_DAY1_LINEUP} timetable={SOLIDARITY_DAY1_TIMETABLE} />
@@ -568,7 +568,7 @@ export default function AliveForestPage() {
               src="/images/concert/alive-forest-poster.png"
               alt={POSTER_ALT}
               width={1587}
-              height={2245}
+              height={2244}
               sizes="(max-width: 768px) 100vw, 672px"
               className="h-auto w-full rounded-[2px]"
             />
