@@ -403,7 +403,7 @@ export const SOLIDARITY_DAY2_LINEUP: ConcertArtist[] = [
     blurb:
       "1인 인디밴드 ‘하늘소년’으로 작사·작곡·편곡·연주·프로듀싱을 직접 해온 싱어송라이터. 기후와 사회의 문제를 일상의 언어로 옮겨 유쾌하게 풍자합니다.",
     source: "https://nowtopialab.com/",
-    link: "https://www.facebook.com/joonscofield",
+    link: "https://nowtopialab.netlify.app/",
   },
   {
     name: "남수",
