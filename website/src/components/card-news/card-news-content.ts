@@ -58,6 +58,9 @@ export const CARD_NEWS_TEXT = {
       { date: "2025.08", event: "실시계획인가 고시" },
       { date: "2025.11", event: "주민 7명 기소" },
       { date: "2026.01", event: "본공사 착공" },
+      { date: "2026.07", event: "장관 방문, 한 달 공사 중단" },
+      { date: "2026.08", event: "장관 “위법성 확인 못 해” 공사 재개" },
+      { date: "2026.11", event: "문화예술인·시민 748명 백지화 촉구" },
       { date: "2026.12", event: "하부댐 예정지 잣나무 벌목 재개" },
     ],
     cardTitles: [
@@ -128,6 +131,9 @@ export const CARD_NEWS_TEXT = {
       { date: "2025.08", event: "Implementation approval notice issued" },
       { date: "2025.11", event: "Seven residents indicted" },
       { date: "2026.01", event: "Main construction begins" },
+      { date: "2026.07", event: "Minister visits; construction halted for a month" },
+      { date: "2026.08", event: "Minister finds no illegality; work resumes" },
+      { date: "2026.11", event: "623 artists and 126 citizens demand cancellation" },
       { date: "2026.12", event: "Logging resumes at the lower dam site" },
     ],
     cardTitles: [

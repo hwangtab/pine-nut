@@ -24,7 +24,7 @@ export function EnglishStoryBattleSection() {
             },
             {
               year: "Weekly",
-              text: "They continued weekly protests in front of the county office through rain, snow, heat, and winter cold. As of December 2026 the count stood at about 690.",
+              text: "They continued weekly protests in front of the county office through rain, snow, heat, and winter cold. As of December 2026 the regular protest count stood at about 690 (joint committee figure), and the Gangwon Life and Peace Prayer Meeting reached its 716th gathering on October 31, 2026.",
             },
             {
               year: "2024.7",

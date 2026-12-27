@@ -266,6 +266,9 @@ export const timelineEvents: TimelineEvent[] = [
     description:
       "한수원이 14일 새벽 풍천리 양수발전소 하부댐 예정지 인근에서 잣나무 벌목을 재개했습니다. 공대위는 이설도로 공사를 넘어 본격적인 댐 공사가 시작된 것으로 의심했습니다. 한수원은 이달 말까지 관련 벌목을 마치겠다고 밝혔습니다. 채효정 편집위원장은 “장관이 협의체를 약속한 주말이 지나자마자 기습적으로 공사가 시작됐다. 이는 폭거”라고 말했습니다.",
     category: "집회",
+    imageUrl:
+      "https://hxcoeowfjanltwrsqhyz.supabase.co/storage/v1/object/public/images/press/20261215-logging-khan.jpg",
+    imageAlt: "2026년 12월 14일 하부댐 예정지 인근에서 베어져 쓰러진 잣나무들",
   },
   {
     id: 29,
@@ -275,6 +278,9 @@ export const timelineEvents: TimelineEvent[] = [
     description:
       "홍천군농민회·민주노총 강원본부 등이 벌목 중단을 요구했고, 16일에는 강원공동행동·반대위·공대위가 홍천군청 앞에서 기자회견을 열었습니다. 17일 춘천시민연대·춘천공동행동이 성명을 냈고, 18일에는 강원기독교교회협의회 등이 청와대 분수대 앞에서 긴급 기자회견을 열었습니다.",
     category: "연대",
+    imageUrl:
+      "https://hxcoeowfjanltwrsqhyz.supabase.co/storage/v1/object/public/images/press/20261216-county-press-conference-yna.jpg",
+    imageAlt: "2026년 12월 16일 홍천군청 앞에서 열린 기자회견에 모인 주민과 시민단체",
   },
   {
     id: 30,

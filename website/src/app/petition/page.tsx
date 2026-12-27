@@ -198,6 +198,9 @@ export default function PetitionPage() {
             loading={loadingSummary}
           />
         )}
+        <p className="text-center text-sm text-[var(--color-text-muted)]">
+          목표 111,999명은 사라질 나무 111,999그루에 한 사람씩 이름을 보태자는 뜻입니다.
+        </p>
 
         {/* ── 3. 성명서 (숫자 카드 포함) ── */}
         <PetitionStatement />

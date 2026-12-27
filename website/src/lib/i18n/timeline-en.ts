@@ -223,6 +223,7 @@ const timelineTranslations: Record<number, EnglishTimelineTranslation> = {
     description:
       "KHNP resumed felling pine trees near the planned lower dam site before dawn on December 14. The joint committee suspected that work on the dam itself had begun beyond the relocation road. KHNP said it would finish the logging by the end of the month. Residents expressed outrage that logging began right after the minister promised a consultative body.",
     category: "Protest",
+    imageAlt: "Felled pine trees near the planned lower dam site, December 14, 2026",
   },
   29: {
     date: "December 16–18, 2026",
@@ -230,6 +231,7 @@ const timelineTranslations: Record<number, EnglishTimelineTranslation> = {
     description:
       "Farmers and labor groups demanded an immediate halt to logging. On December 16 the regional action coalition, the residents' committee and the joint committee held a press conference in front of Hongcheon County Hall. Civic groups issued statements on December 17, and Christian groups held an emergency press conference in front of the presidential office on December 18.",
     category: "Solidarity",
+    imageAlt: "Residents and civic groups at a press conference in front of Hongcheon County Hall, December 16, 2026",
   },
   30: {
     date: "December 22–25, 2026",

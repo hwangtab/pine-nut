@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { EditableImage, EditableList, EditableText } from "@/components/editable";
 import HomeConcertBanner from "@/components/home/HomeConcertBanner";
@@ -63,7 +64,18 @@ export default function HomeHeroSection({
           />
         </div>
 
-        <div className="rise-in rise-in-2 grid w-full max-w-[22rem] grid-cols-3 items-start gap-3 mx-auto mb-8 sm:max-w-2xl sm:gap-6 sm:mb-12 md:mb-14">
+        <div className="rise-in rise-in-2 mb-6 flex justify-center sm:mb-8">
+          <Link
+            href="/timeline"
+            className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-black/30 px-4 py-2 text-xs text-white/95 backdrop-blur-sm transition-colors hover:bg-black/45 sm:text-sm"
+          >
+            <span className="rounded-full bg-[var(--color-warm)] px-2 py-0.5 text-[10px] font-bold tracking-wide sm:text-[11px]">최신</span>
+            <span>2026.12.14 하부댐 예정지 벌목 재개</span>
+            <span aria-hidden="true">· 전체 타임라인 →</span>
+          </Link>
+        </div>
+
+        <div className="rise-in rise-in-2 grid w-full max-w-[22rem] grid-cols-3 items-start gap-3 mx-auto mb-2 sm:max-w-2xl sm:gap-6 sm:mb-3">
           <EditableList
             contentKey="home.hero.counters"
             defaultItems={[
@@ -94,7 +106,12 @@ export default function HomeHeroSection({
           </EditableList>
         </div>
 
-        <div className="rise-in rise-in-3 flex justify-center">
+        <p className="mb-8 text-xs text-white/70 sm:mb-10 sm:text-sm">2026년 12월 기준</p>
+
+        <div className="rise-in rise-in-3 flex flex-wrap items-center justify-center gap-3">
+          <Link href="/petition" className="letter-btn letter-btn--primary text-base sm:text-lg">
+            연대서명 하기
+          </Link>
           <button
             type="button"
             onClick={onScrollToStory}

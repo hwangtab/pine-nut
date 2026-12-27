@@ -24,7 +24,7 @@ export default function EnglishPrivacyPage() {
     <div className="min-h-screen bg-[var(--color-bg)]">
       <UtilityHeader
         title={<EditableText contentKey="en.privacy.header.title" defaultValue="Privacy Policy" as="span" page="en/privacy" section="header" />}
-        subtitle={<EditableText contentKey="en.privacy.header.subtitle" defaultValue="Last updated: August 28, 2026" as="span" page="en/privacy" section="header" />}
+        subtitle={<EditableText contentKey="en.privacy.header.subtitle" defaultValue="Last updated: December 27, 2026" as="span" page="en/privacy" section="header" />}
         eyebrow={<EditableText contentKey="en.privacy.header.eyebrow" defaultValue="Legal Notice" as="span" page="en/privacy" section="header" />}
         tone="warm"
       />
@@ -50,6 +50,10 @@ export default function EnglishPrivacyPage() {
               <div className="bg-[var(--color-bg)] rounded-[var(--radius-card)] p-5">
                 <EditableText contentKey="en.privacy.section1.wallTitle" defaultValue="Publication of the signer list" as="h3" page="en/privacy" section="section1" className="font-semibold text-[var(--color-text)] mb-2" />
                 <EditableRichText contentKey="en.privacy.section1.wallContent" defaultValue="If you consent to publish your name, your name or nickname, your region of residence (province/city and county/district), the date you signed, and any message you left are shown in the signer list at the bottom of the /petition page, and your name or nickname also appears briefly in the recent-signature notice on the home page. Your email address, affiliation, and access information are never published. If you do not consent, your signature still counts toward the total signature count but will not appear in the list. Signatures received before August 28, 2026 (65 signatures) did not collect region information and are not included in the list, though they remain counted in the total." page="en/privacy" section="section1" renderMode="paragraph" className="text-[var(--color-text-muted)] text-[15px] leading-relaxed" />
+              </div>
+              <div className="bg-[var(--color-bg)] rounded-[var(--radius-card)] p-5">
+                <EditableText contentKey="en.privacy.section1.songcampTitle" defaultValue="When applying for the Song Camp" as="h3" page="en/privacy" section="section1" className="font-semibold text-[var(--color-text)] mb-2" />
+                <EditableRichText contentKey="en.privacy.section1.songcampContent" defaultValue="We collect your name (required), mobile phone number (required), email address (required), and optional details such as your roles, participation type, schedule, carpool and lodging needs, links to existing songs, instruments, interests, and a short introduction. This information is used only to guide and run the Song Camp and is deleted after February 28, 2027 following the event. Phone numbers are compared to prevent duplicate applications, and your IP address is stored only as a hash to limit abusive submissions. You may request correction or deletion of your application through the open chat or the contact details below." page="en/privacy" section="section1" renderMode="paragraph" className="text-[var(--color-text-muted)] text-[15px] leading-relaxed" />
               </div>
               <div className="bg-[var(--color-bg)] rounded-[var(--radius-card)] p-5">
                 <EditableText contentKey="en.privacy.section1.antiAbuseTitle" defaultValue="Automatically collected information for abuse prevention" as="h3" page="en/privacy" section="section1" className="font-semibold text-[var(--color-text)] mb-2" />

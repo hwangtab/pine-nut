@@ -242,6 +242,8 @@ export const newsItems: NewsItem[] = [
     category: "언론보도",
     sourceUrl: "https://khan.co.kr/article/202612151631001",
     sourceName: "경향신문",
+    thumbnailUrl:
+      "https://hxcoeowfjanltwrsqhyz.supabase.co/storage/v1/object/public/images/press/20261215-logging-khan.jpg",
   },
   {
     id: 32,
@@ -256,6 +258,8 @@ export const newsItems: NewsItem[] = [
     category: "언론보도",
     sourceUrl: "https://yna.co.kr/view/AKR20261215109800062",
     sourceName: "연합뉴스",
+    thumbnailUrl:
+      "https://hxcoeowfjanltwrsqhyz.supabase.co/storage/v1/object/public/images/press/20261215-logging-pressian.jpg",
   },
   {
     id: 33,
@@ -274,6 +278,8 @@ export const newsItems: NewsItem[] = [
     category: "언론보도",
     sourceUrl: "https://yna.co.kr/view/AKR20261217160700062",
     sourceName: "연합뉴스",
+    thumbnailUrl:
+      "https://hxcoeowfjanltwrsqhyz.supabase.co/storage/v1/object/public/images/press/20261216-county-press-conference-yna.jpg",
   },
   {
     id: 34,
@@ -290,6 +296,8 @@ export const newsItems: NewsItem[] = [
     category: "언론보도",
     sourceUrl: "https://www.pressian.com/pages/articles/2026121818134176427",
     sourceName: "프레시안",
+    thumbnailUrl:
+      "https://hxcoeowfjanltwrsqhyz.supabase.co/storage/v1/object/public/images/press/20261215-logging-pressian.jpg",
   },
   {
     id: 35,
@@ -320,6 +328,8 @@ export const newsItems: NewsItem[] = [
     category: "언론보도",
     sourceUrl: "https://khan.co.kr/article/202608051628011",
     sourceName: "경향신문",
+    thumbnailUrl:
+      "https://hxcoeowfjanltwrsqhyz.supabase.co/storage/v1/object/public/images/press/20260805-minister-meeting-khan.jpg",
   },
   {
     id: 37,

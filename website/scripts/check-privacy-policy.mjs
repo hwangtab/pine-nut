@@ -69,8 +69,8 @@ function extractDefaultValue(source, contentKey, fileLabel = privacyPagePath) {
 // ---------------------------------------------------------------------------
 const subtitle = extractDefaultValue(privacySource, "privacy.header.subtitle");
 assert(
-  subtitle.includes("2026년 8월"),
-  `privacy.header.subtitle must reflect the 2026-08 solidarity-petition revision date, found: "${subtitle}".`,
+  subtitle.includes("2026년 12월"),
+  `privacy.header.subtitle must reflect the 2026-12 Song Camp revision date, found: "${subtitle}".`,
 );
 assert(
   !subtitle.includes("2026년 3월"),
@@ -485,8 +485,8 @@ assert(
 // ---------------------------------------------------------------------------
 const enSubtitle = extractDefaultValue(enPrivacySource, "en.privacy.header.subtitle", enPrivacyPagePath);
 assert(
-  enSubtitle.includes("August") && enSubtitle.includes("2026"),
-  `en.privacy.header.subtitle must reflect the 2026-08 revision date, found: "${enSubtitle}".`,
+  enSubtitle.includes("December") && enSubtitle.includes("2026"),
+  `en.privacy.header.subtitle must reflect the 2026-12 Song Camp revision date, found: "${enSubtitle}".`,
 );
 assert(
   !enSubtitle.includes("March"),
@@ -591,6 +591,19 @@ assert(
 assert(
   enPurposeTexts.some((t) => /email/i.test(t) && /progress/i.test(t)),
   "en.privacy.section2 purpose list must include the email-specific update purpose.",
+);
+
+// 송캠프 참가 신청은 이름·전화·이메일과 IP 해시를 수집하고 2027-02-28 이후 파기한다.
+// 방침에서 이 수집·보관 사실을 빠뜨리면 실제 폼과 고지가 어긋난다.
+const songcampContent = extractDefaultValue(privacySource, "privacy.section1.songcampContent");
+assert(
+  songcampContent.includes("휴대전화번호") && songcampContent.includes("이메일") && songcampContent.includes("2027년 2월 28일"),
+  "privacy.section1.songcampContent must disclose the Song Camp fields and the 2027-02-28 retention cutover.",
+);
+const enSongcampContent = extractDefaultValue(enPrivacySource, "en.privacy.section1.songcampContent", enPrivacyPagePath);
+assert(
+  enSongcampContent.includes("mobile phone number") && enSongcampContent.includes("February 28, 2027"),
+  "en.privacy.section1.songcampContent must disclose the Song Camp fields and the 2027-02-28 retention cutover.",
 );
 
 console.log("Privacy policy checks passed.");

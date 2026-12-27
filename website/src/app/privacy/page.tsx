@@ -16,7 +16,7 @@ export default function PrivacyPage() {
     <div className="min-h-screen bg-[var(--color-bg)]">
       <UtilityHeader
         title={<EditableText contentKey="privacy.header.title" defaultValue="개인정보처리방침" as="span" page="privacy" section="header" />}
-        subtitle={<EditableText contentKey="privacy.header.subtitle" defaultValue="최종 수정일: 2026년 8월 28일" as="span" page="privacy" section="header" />}
+        subtitle={<EditableText contentKey="privacy.header.subtitle" defaultValue="최종 수정일: 2026년 12월 27일" as="span" page="privacy" section="header" />}
         eyebrow={<EditableText contentKey="privacy.header.eyebrow" defaultValue="법적 안내" as="span" page="privacy" section="header" />}
         tone="warm"
       />
@@ -72,6 +72,24 @@ export default function PrivacyPage() {
                 <EditableRichText
                   contentKey="privacy.section1.wallContent"
                   defaultValue="이름 공개에 동의하신 분에 한해 이름 또는 닉네임과 거주 지역(시·도, 시·군·구), 서명한 날짜, 남겨주신 제안 한마디가 /petition 페이지 하단 서명자 명단에 공개되며, 이름 또는 닉네임은 홈 화면의 최근 서명 알림(예: 방금 OOO님이 서명했습니다)에도 잠시 표시됩니다. 이메일, 소속 단체, 접속 정보는 공개되지 않습니다. 공개에 동의하지 않으셔도 서명은 총 서명 수에 그대로 반영되며, 명단에는 표시되지 않습니다. 2026년 8월 28일 이전에 접수된 서명(65건)은 거주 지역을 수집하지 않아 명단에 포함되지 않으며, 총 서명 수에는 그대로 포함됩니다."
+                  page="privacy"
+                  section="section1"
+                  renderMode="paragraph"
+                  className="text-[var(--color-text-muted)] text-[15px] leading-relaxed"
+                />
+              </div>
+              <div className="bg-[var(--color-bg)] rounded-[var(--radius-card)] p-5">
+                <EditableText
+                  contentKey="privacy.section1.songcampTitle"
+                  defaultValue="송캠프 참가 신청 시"
+                  as="h3"
+                  page="privacy"
+                  section="section1"
+                  className="font-semibold text-[var(--color-text)] mb-2"
+                />
+                <EditableRichText
+                  contentKey="privacy.section1.songcampContent"
+                  defaultValue="이름(필수), 휴대전화번호(필수), 이메일 주소(필수), 참여 역할·참여 방식·일정·차량·숙박 여부·기존 곡 링크·악기·관심 분야·소개(선택)를 수집합니다. 이 정보는 송캠프 참가 안내와 운영을 위해서만 사용하며, 행사 종료 후 2027년 2월 28일까지 보관한 뒤 파기합니다. 같은 전화번호로 중복 접수되는 것을 막기 위해 번호를 대조하며, 부정 접수를 제한하기 위해 접속 IP를 해시값으로 저장합니다. 신청 내용의 정정·삭제는 오픈채팅 또는 아래 연락처로 요청할 수 있습니다."
                   page="privacy"
                   section="section1"
                   renderMode="paragraph"
