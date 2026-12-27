@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { EditableLink, EditableText } from "@/components/editable";
 import { FOOTER_COPY, type ChromeLocale } from "@/lib/i18n/chrome";
+import { MOVEMENT_AS_OF_DATE_EN, MOVEMENT_AS_OF_DATE_KO } from "@/data/movement-facts";
 
 interface FooterBottomBarProps {
   onTogglePrivacy: () => void;
@@ -20,7 +21,7 @@ export default function FooterBottomBar({ onTogglePrivacy, locale = "ko" }: Foot
       <div className="flex flex-col items-center gap-1 sm:items-start">
         <p>&copy; {new Date().getFullYear()} {copy.copyrightHolder}. All rights reserved.</p>
         <p className="text-xs text-white/45">
-          {locale === "en" ? "Last updated: December 27, 2026" : "마지막 업데이트: 2026년 12월 27일"}
+          {locale === "en" ? `Last updated: ${MOVEMENT_AS_OF_DATE_EN}` : `마지막 업데이트: ${MOVEMENT_AS_OF_DATE_KO}`}
         </p>
       </div>
       <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">

@@ -10,6 +10,15 @@
 
 export const MOVEMENT_AS_OF = "2026년 12월";
 
+/**
+ * 사이트 전체가 함께 쓰는 마지막 사실 확인일. 푸터·개인정보처리방침·
+ * 콘텐츠 기준일을 갱신할 때는 이 값만 바꾸면 된다.
+ * (public/llms.txt는 정적 파일이라 별도로 같은 날짜를 맞춘다.)
+ */
+export const MOVEMENT_AS_OF_DATE_ISO = "2026-12-27";
+export const MOVEMENT_AS_OF_DATE_KO = "2026년 12월 27일";
+export const MOVEMENT_AS_OF_DATE_EN = "December 27, 2026";
+
 export const MOVEMENT = {
   /** 첫 집회가 열린 해. 연차 표기는 이 해를 1년째로 센다. */
   startYear: 2019,

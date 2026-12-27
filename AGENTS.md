@@ -91,6 +91,8 @@ npm run db:push -- --yes       # apply pending migrations
 - `db push` applies **every** pending migration, including ones from other work. Always run the dry-run first.
 - Verify after pushing by reading with the anon key (e.g. `timeline_events`, `news`, `page_content`).
 - `page_content` is cached for 24h in Next's data cache. A CLI migration bypasses the admin `revalidatePageContentPages()` path, so after changing `page_content` bump `PAGE_CONTENT_CACHE_VERSION` in `src/lib/data/page-content.ts` and deploy; otherwise stale copy can survive in static HTML for up to a day.
+- Timeline and news pages are statically revalidated every hour (`revalidate = 3600`), so DB-only changes to `timeline_events` / `news` appear within an hour or on the next deploy; admin saves revalidate immediately.
+- Shared dates live in `src/data/movement-facts.ts` (`MOVEMENT_AS_OF*`). Update them together with `public/llms.txt`, the privacy policy revision dates, and the home `home.hero.latestUpdate` override when facts change.
 - If the token leaks, revoke it in the Supabase dashboard and add a new one to Vercel.
 
 ## Git Conventions

@@ -103,6 +103,14 @@ export default function FactsheetPage() {
           className="text-base text-[var(--color-text)] leading-relaxed"
         />
 
+        <p className="mb-8 text-sm leading-relaxed text-[var(--color-text-muted)]">
+          주요 출처:{" "}
+          <a href="https://www.kado.net/news/curationView.html?idxno=2085808" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[var(--color-forest)]">강원도민일보 2026-11-19 기획기사</a>(환경영향평가서 수목 수치) ·{" "}
+          <a href="https://khan.co.kr/article/202612151631001" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[var(--color-forest)]">경향신문 2026-12-15</a>(벌목 재개·집회 690여 회) ·{" "}
+          <a href="https://yna.co.kr/view/AKR20261217160700062" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[var(--color-forest)]">연합뉴스 2026-12-17</a>(시민단체 성명) ·{" "}
+          <a href="https://khan.co.kr/article/202608051628011" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[var(--color-forest)]">경향신문 2026-08-05</a>(장관 면담)
+        </p>
+
         {/* Fact table */}
         <section className="mb-8">
           <PressSectionHeading

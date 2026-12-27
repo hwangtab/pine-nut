@@ -39,7 +39,7 @@ export function EnglishStoryOfficialPositionSection() {
             },
             {
               title: "Residents' reply",
-              text: "Residents say that claims of lawful procedure cannot explain eight years of opposition or the forest being cut right now. They demand an immediate halt to logging, cancellation of the project, and genuine discussion in the government–civil society working group. This paragraph is the site's summary of the residents' position, not a direct quotation.",
+              text: "Residents say that claims of lawful procedure cannot explain eight years of opposition or the forest being cut right now. They demand an immediate halt to logging, cancellation of the project, and genuine discussion in the government–civil society working group.",
             },
           ]}
           page="en/story"
@@ -66,8 +66,12 @@ export function EnglishStoryOfficialPositionSection() {
             </div>
           )}
         </EditableList>
-        <p className="mt-6 text-sm text-[var(--color-text-muted)]">
-          Summarized from Kyunghyang Shinmun reports of August 5 and December 15, 2026, and a Yonhap News report of December 15, 2026.
+        <p className="mt-6 text-sm leading-relaxed text-[var(--color-text-muted)]">
+          Summarized from Kyunghyang Shinmun reports of{" "}
+          <a href="https://khan.co.kr/article/202608051628011" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[var(--color-forest)]">August 5, 2026</a>{" "}
+          and{" "}
+          <a href="https://khan.co.kr/article/202612151631001" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[var(--color-forest)]">December 15, 2026</a>.
+          The residents&apos; reply is the site&apos;s summary of their public position, not a direct quotation.
         </p>
       </div>
     </section>

@@ -66,8 +66,12 @@ export function StoryOfficialPositionSection() {
             </div>
           )}
         </EditableList>
-        <p className="mt-6 text-sm text-[var(--color-text-muted)]">
-          위 내용은 2026년 8월 5일·12월 15일 경향신문, 2026년 12월 15일 연합뉴스 보도에 실린 발언을 요약한 것입니다.
+        <p className="mt-6 text-sm leading-relaxed text-[var(--color-text-muted)]">
+          위 정부·한수원 발언은 경향신문{" "}
+          <a href="https://khan.co.kr/article/202608051628011" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[var(--color-forest)]">2026년 8월 5일</a>{" "}
+          ·{" "}
+          <a href="https://khan.co.kr/article/202612151631001" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[var(--color-forest)]">12월 15일</a>{" "}
+          보도를 요약한 것입니다. ‘주민들의 답’은 주민들이 공개적으로 밝혀온 입장을 사이트에서 정리한 글이며 직접 인용이 아닙니다.
         </p>
       </div>
     </section>

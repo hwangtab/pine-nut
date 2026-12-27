@@ -100,6 +100,13 @@ export default function EnglishFactsheetPage() {
             >
               {(value) => <p className="text-base text-[var(--color-text)] leading-relaxed">{value}</p>}
             </EditableRichText>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
+              Sources:{" "}
+              <a href="https://www.kado.net/news/curationView.html?idxno=2085808" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[var(--color-forest)]">Kangwon Domin Ilbo, Nov 19, 2026</a> (environmental impact assessment tree counts) ·{" "}
+              <a href="https://khan.co.kr/article/202612151631001" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[var(--color-forest)]">Kyunghyang Shinmun, Dec 15, 2026</a> (logging resumed; about 690 protests) ·{" "}
+              <a href="https://yna.co.kr/view/AKR20261217160700062" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[var(--color-forest)]">Yonhap News, Dec 17, 2026</a> (civic group statements) ·{" "}
+              <a href="https://khan.co.kr/article/202608051628011" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[var(--color-forest)]">Kyunghyang Shinmun, Aug 5, 2026</a> (minister&apos;s meeting)
+            </p>
           </div>
         </section>
 
