@@ -18,12 +18,12 @@ const factSheetData = [
   { label: "Livelihood reliance", value: "Around 70% of residents rely on pine nut production" },
   { label: "Endangered species", value: "Goral, black woodpecker, otter" },
   { label: "Length of struggle", value: "March 2019 to present" },
-  { label: "Weekly protests", value: "705+" },
+  { label: "Weekly protests", value: "About 690 (as of Dec 2026)" },
   { label: "Resident position", value: "Unanimous opposition" },
 ];
 
 const keyNumbers = [
-  { number: "705+", label: "Weekly protests" },
+  { number: "690+", label: "Weekly protests" },
   { number: "110K", label: "Pine trees at risk" },
   { number: "51", label: "Households affected" },
   { number: "7+", label: "Years of resistance" },

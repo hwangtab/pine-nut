@@ -73,6 +73,25 @@ NEXT_PUBLIC_SITE_URL
 
 See `.env.example`.
 
+## DB Migrations (Supabase)
+
+Production reads from Supabase, so content and schema changes must land in **both** the repo and the remote DB.
+
+- Migration files live in `website/supabase/migrations/` (`YYYYMMDDHHMMSS_description.sql`, idempotent where possible).
+- `src/data/*` is only the development fallback. Admin overrides in `page_content` win over code defaults; update those via migration too.
+- CLI auth: `SUPABASE_ACCESS_TOKEN` is stored in Vercel (`pungcheonri`, Production) as a **Config** variable so it can be pulled. Never mark it Secret/Sensitive (pull returns `[SENSITIVE]`), never prefix with `NEXT_PUBLIC_`, never read it from app code, and never commit it.
+- Run from `website/`. The wrapper pulls the token from `.env.local` (running `vercel env pull --environment=production --yes` if needed):
+
+```bash
+npm run db:migrations          # list local vs remote migrations
+npm run db:push -- --dry-run   # preview pending migrations
+npm run db:push -- --yes       # apply pending migrations
+```
+
+- `db push` applies **every** pending migration, including ones from other work. Always run the dry-run first.
+- Verify after pushing by reading with the anon key (e.g. `timeline_events`, `news`, `page_content`).
+- If the token leaks, revoke it in the Supabase dashboard and add a new one to Vercel.
+
 ## Git Conventions
 
 - Commit messages in Korean

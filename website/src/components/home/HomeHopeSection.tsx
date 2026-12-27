@@ -26,7 +26,7 @@ export default function HomeHopeSection() {
         />
         <EditableText
           contentKey="home.hope.subtitle"
-          defaultValue="8년째 705번. 일흔 넘은 어르신들이 매주 버스에 올라 홍천군청 앞에 섰습니다. 지팡이를 짚고서라도, 단 한 주도 거르지 않았습니다."
+          defaultValue="2019년부터 2026년 12월까지, 690여 차례. 일흔 넘은 어르신들이 매주 버스에 올라 홍천군청 앞에 섰습니다. 지팡이를 짚고서라도, 단 한 주도 거르지 않았습니다."
           as="p"
           page="home"
           section="hope"
@@ -38,12 +38,12 @@ export default function HomeHopeSection() {
         contentKey="home.hope.cards"
         defaultItems={[
           {
-            title: "672차 기도회",
-            desc: "비가 오나 눈이 오나, 매주 한자리에 모여 평화로운 기도를 이어왔습니다.",
+            title: "690여 차 집회",
+            desc: "비가 오나 눈이 오나, 매주 한자리에 모여 평화로운 기도회와 집회를 이어왔습니다.",
           },
           {
-            title: "140개 단체 연대",
-            desc: "전국 140개 환경·시민단체가 풍천리의 손을 맞잡았습니다.",
+            title: "148개 단체 연대",
+            desc: "전국 148개 환경·시민단체가 풍천리의 손을 맞잡았습니다.",
           },
           {
             title: "시민공모전 대상",

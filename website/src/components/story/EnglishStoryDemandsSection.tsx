@@ -17,10 +17,11 @@ export function EnglishStoryDemandsSection() {
         <EditableList
           contentKey="en.storyPage.demands.items"
           defaultItems={[
+            { text: "An immediate halt to logging at the lower dam site" },
             { text: "Full cancellation of the pumped-storage power plant plan" },
             { text: "Withdrawal of the Ministry of Trade, Industry and Energy implementation approval notice issued on August 29, 2025" },
-            { text: "Permanent protection of the pine forest and surrounding ecosystem" },
-            { text: "Protection of residents' livelihoods, homes, and community rights" },
+            { text: "Genuine discussion of alternatives in the government–civil society working group" },
+            { text: "Protection of the pine forest, the ecosystem, and residents' livelihoods and rights" },
           ]}
           page="en/story"
           section="demands"

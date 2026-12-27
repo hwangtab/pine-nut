@@ -20,14 +20,14 @@ export function EnglishStoryReasonsSection() {
             {
               title: "Ecological destruction",
               description:
-                "Around 110,000 pine trees are at risk. The 1,800-hectare pine nut forest, habitat for the goral, black woodpecker, and otter, would be permanently damaged.",
+                "111,999 pine trees are slated to be felled. On December 14, 2026, logging resumed at the planned lower dam site. The 1,800-hectare pine nut forest and habitat for the goral, black woodpecker, and otter would be lost.",
               color: "forest",
               icon: "sparkle",
             },
             {
               title: "Livelihood collapse",
               description:
-                "About 70% of residents rely on pine nut production. Logging already began in October 2024 when 2,256 trees were cut for road works.",
+                "About 70% of residents rely on pine nut production. In October 2024, 2,256 trees were cut for the relocation road, and in December 2026 logging resumed at the lower dam site.",
               color: "earth",
               icon: "money",
             },

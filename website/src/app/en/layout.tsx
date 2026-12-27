@@ -16,11 +16,11 @@ export const metadata: Metadata = {
   // 적용되면 접미사가 두 번 붙는다("… — Save Pungcheon-ri | Save Pungcheon-ri").
   title: "Save Pungcheon-ri — Stop the Pumped-Storage Plant",
   description:
-    "Residents of Pungcheon-ri, Hongcheon County, Gangwon Province have opposed a pumped-storage hydroelectric plant for eight years — over 705 weekly protests to protect their homes, forests, and livelihoods.",
+    "Residents of Pungcheon-ri, Hongcheon County, Gangwon Province have opposed a pumped-storage hydroelectric plant for eight years — about 690 weekly protests to protect their homes, forests, and livelihoods.",
   openGraph: {
     title: "Save Pungcheon-ri — Stop the Pumped-Storage Plant",
     description:
-      "Eight years, more than 705 protests. Stand with the residents of Pungcheon-ri.",
+      "Eight years, about 690 protests. Stand with the residents of Pungcheon-ri.",
     siteName: EN_SITE_NAME,
     // url은 여기 두지 않는다. openGraph는 필드 단위로 깊게 병합되지 않고 가장 가까운
     // 선언으로 통째로 대체되므로, 여기서 /en으로 고정하면 모든 영문 하위 페이지의

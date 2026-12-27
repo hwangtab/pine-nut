@@ -44,7 +44,7 @@ export default function HomeHeroSection({
         <div className="rise-in">
           <EditableText
             contentKey="home.hero.title"
-            defaultValue="8년째, 705번의 외침"
+            defaultValue="지금, 풍천리의 숲이 베어지고 있습니다"
             as="h1"
             page="home"
             section="hero"
@@ -55,7 +55,7 @@ export default function HomeHeroSection({
         <div className="rise-in rise-in-1">
           <EditableText
             contentKey="home.hero.subtitle"
-            defaultValue="강원도 홍천, 잣나무 숲이 품은 작은 마을 풍천리. 주민들은 8년째 양수발전소 건설에 맞서 삶의 터전과 숲을 지켜오고 있습니다"
+            defaultValue="강원도 홍천, 잣나무 숲이 품은 마을 풍천리. 8년을 지켜온 숲에 양수발전소 공사가 들어와, 2026년 12월 하부댐 예정지의 잣나무가 베이기 시작했습니다"
             as="p"
             page="home"
             section="hero"
@@ -67,9 +67,9 @@ export default function HomeHeroSection({
           <EditableList
             contentKey="home.hero.counters"
             defaultItems={[
-              { target: "7", suffix: "년+", label: "투쟁 기간" },
-              { target: "705", suffix: "회+", label: "집회 횟수" },
-              { target: "140", suffix: "개+", label: "연대 단체" },
+              { target: "8", suffix: "년+", label: "투쟁 기간" },
+              { target: "690", suffix: "여 회", label: "집회 횟수" },
+              { target: "148", suffix: "개+", label: "연대 단체" },
             ]}
             page="home"
             section="hero"

@@ -48,7 +48,7 @@ const newsTranslations: Record<string, EnglishNewsTranslation> = {
 
 These residents, aged from their 60s to 80s, are the same villagers who have held weekly protests since 2019 demanding the cancellation of the project. After spending their entire lives with the pine nut forest, they now face criminal punishment simply for trying to defend the land that sustained them.
 
-Residents of Pungcheon-ri have held more than 705 regular protests since 2019. KHNP and Hongcheon County have continued to push the project forward, and after the Ministry of Trade, Industry and Energy issued its implementation approval notice in 2025, advance construction intensified the conflict even further.
+Residents of Pungcheon-ri have held about 690 regular protests since 2019. KHNP and Hongcheon County have continued to push the project forward, and after the Ministry of Trade, Industry and Energy issued its implementation approval notice in 2025, advance construction intensified the conflict even further.
 
 The case shows how local voices can be sidelined in large state-backed development projects. It has also drawn criticism and solidarity from civil society groups across the country.`,
     category: "Press Coverage",
@@ -152,6 +152,70 @@ The confrontation drew public attention and reinforced the sense that the disput
 The group argued that large-scale projects that destroy ecosystems cannot be treated as genuine solutions in an era of climate crisis. They called instead for alternatives centered on renewables, efficiency, and environmental justice.
 
 By listening directly to residents and seeing the pine forest themselves, the young activists added new energy to the campaign. Their solidarity signaled that the future generation also sees Pungcheon-ri as part of a larger national question about energy policy and environmental protection.`,
+    category: "Press Coverage",
+  },
+  "khan-logging-resumes-december-2026": {
+    title: "The Forest Is Cut Again After Eight Years of Opposition: Logging Resumes at the Pungcheon-ri Site",
+    summary:
+      "KHNP resumed felling pine trees near the planned lower dam site before dawn on December 14. The joint committee suspected that dam construction itself had begun and condemned the move.",
+    content: `Logging resumed on December 14 at the site of the Hongcheon Pungcheon-ri pumped-storage plant, drawing outrage from residents and environmental groups. According to the joint committee for cancelling the project, pine trees were felled before dawn near the planned lower dam site. The committee suspected that work had moved beyond the relocation road to the dam itself.
+
+Residents, farmers' associations, labor groups, religious organizations and environmental groups issued statements in protest. The Hongcheon joint council said that 95 percent of villagers had signed a statement of opposition and held about 690 protests, yet their will had still not been accepted, and condemned the logging. The Hongcheon Farmers' Association said Pungcheon-ri would be submerged and more than 110,000 trees cut down, and demanded an immediate halt to logging and construction.
+
+KHNP is pushing ahead with the 600MW project, aiming for completion by 2032, and said it would finish the logging by the end of the month. It insists the project is being pursued lawfully under the national power supply plan and with Hongcheon County's own request to host it, and promised to strengthen communication with residents.
+
+Earlier, Minister Kim Seong-hwan visited Pungcheon-ri on July 4 and asked KHNP to suspend work for a month while procedural concerns were reviewed. On August 5, however, he told residents that there was no illegality serious enough to stop the project and that halting it would leave nearly 300 billion KRW in sunk costs.`,
+    category: "Press Coverage",
+  },
+  "yna-logging-halt-demanded-december-2026": {
+    title: "Surprise Logging at Hongcheon Pumped-Storage Site: Labor and Farmers Demand a Halt",
+    summary:
+      "Labor and farmers' groups, including the Korean Confederation of Trade Unions' Gangwon headquarters, condemned the surprise logging on December 15 and demanded that construction stop.",
+    content: `The Korean Confederation of Trade Unions' Gangwon headquarters issued a statement on December 15 saying that KHNP had carried out surprise logging along the road near the planned lower dam from 6:30 a.m. the previous day, even though the overwhelming majority of residents oppose the project and have fought it for years.
+
+Labor and farmers' groups demanded an immediate halt and a full review of the project. They criticized KHNP for pushing construction ahead without dialogue while the pine forest that sustains residents' livelihoods is being cut down.`,
+    category: "Press Coverage",
+  },
+  "yna-civic-groups-cancel-december-2026": {
+    title: "Gangwon Civic Groups Demand Cancellation of the Hongcheon Plant Destroying Residents' Home",
+    summary:
+      "As logging continued, Chuncheon civic groups issued statements calling for the project to be cancelled and for the government to answer whether alternatives were reviewed.",
+    content: `As logging continued at the Pungcheon-ri pumped-storage site despite residents' opposition, civic groups across Gangwon Province called for the project to be cancelled.
+
+The Chuncheon Citizens' Solidarity said on December 17 that policy goals such as responding to the climate crisis and pursuing an energy transition cannot justify forcing a single region and its residents to sacrifice everything. It demanded that the government answer responsibly why the plant must be built at the cost of Pungcheon-ri's pine forest and residents' lives, and whether alternatives were fully reviewed. It warned that this approach to state projects will not remain a Hongcheon problem alone.
+
+Chuncheon Action Solidarity criticized the government and KHNP for destroying residents' home despite eight years of desperate appeals. On December 16, the Gangwon Action Coalition, the residents' opposition committee, the Hongcheon joint council and the Hongcheon Farmers' Association held a press conference in front of Hongcheon County Hall and demanded an immediate halt to logging and construction and a direct response from the president.`,
+    category: "Press Coverage",
+  },
+  "pressian-logging-resumed-resistance-december-2026": {
+    title: "\"Does Pungcheon-ri Belong to the President or the Minister?\" Resistance Grows as Construction Resumes",
+    summary:
+      "After logging resumed, resistance from residents and civil society intensified. KHNP said it would finish the logging by the end of December.",
+    content: `As full-scale logging began in Pungcheon-ri, where residents have opposed the pumped-storage plant for eight years, resistance from villagers and civil society is growing.
+
+KHNP resumed logging on the morning of December 18 at the planned lower dam site. Work had briefly stopped on December 14 when residents and the opposition committee strongly protested after discovering it, but full logging began again on December 18. KHNP said it would complete all related logging by the end of the month.
+
+At the presidential office in Seoul the same day, Christian groups held a press conference calling for the project's cancellation. Speakers said the pine trees belong to Pungcheon-ri, and that the government, which should protect the forest, the ecosystem and residents, is instead cutting the forest down.`,
+    category: "Press Coverage",
+  },
+  "nocutnews-christian-press-conference-december-2026": {
+    title: "Surprise Logging at Pungcheon-ri Site: Residents and Churches Escalate Fight for Cancellation",
+    summary:
+      "The Gangwon Christian Council and other groups held an emergency press conference in front of the presidential office on December 18, demanding an immediate halt to logging and cancellation of the plant.",
+    content: `Residents of Pungcheon-ri and church groups, who have opposed the pumped-storage plant in Hongcheon, held an emergency press conference in front of the presidential office on December 18 and demanded an immediate halt to logging and cancellation of the project.
+
+The Gangwon Christian Council, the group With Those Who Suffer, and the Pungcheon-ri opposition committee criticized the government for forcing logging on the forest and ecosystem it should protect. They called for the logging to stop and for the entire project to be cancelled.`,
+    category: "Press Coverage",
+  },
+  "khan-minister-no-illegality-august-2026": {
+    title: "Minister Says No Illegality Found at Pungcheon-ri Plant; Construction Set to Resume",
+    summary:
+      "On August 5, Minister Kim Seong-hwan told residents he could not find illegality sufficient to stop construction, according to reports.",
+    content: `Minister Kim Seong-hwan met residents opposing the Pungcheon-ri pumped-storage plant on August 5 and said he could not confirm any illegality that would justify halting construction, according to reports.
+
+The minister had visited Pungcheon-ri on July 4 and asked KHNP to pause work for a month while procedural concerns were reviewed, but within a month the government concluded that construction should resume. It judged that there was no procedural defect or illegality serious enough to stop the project, and that halting it would leave nearly 300 billion KRW in sunk costs.
+
+Residents, who have demanded cancellation for eight years, responded strongly.`,
     category: "Press Coverage",
   },
 };

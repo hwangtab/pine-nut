@@ -165,7 +165,7 @@ export default function VillageFeastPage() {
 
           <p className="mt-8 break-keep text-lg leading-loose text-[var(--color-text)] sm:text-xl">
             <b className="font-bold">8년째입니다.</b> 풍천리 사람들이 양수발전소에 반대하며 거리에 선
-            시간이. 705번이 넘는 집회를 예순에서 여든의 손들이 지켜왔고, 그중 일곱 분은 지금
+            시간이. 690여 차례의 집회를 예순에서 여든의 손들이 지켜왔고, 그중 일곱 분은 지금
             재판을 받고 있습니다. 싸움이 길어질수록 마을에서 사라지는 건 나무만이 아닙니다.
             웃음이 먼저 사라집니다.
           </p>

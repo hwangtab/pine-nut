@@ -17,10 +17,11 @@ export function StoryDemandsSection() {
         <EditableList
           contentKey="story.demands.items"
           defaultItems={[
+            { text: "하부댐 예정지 벌목 즉각 중단" },
             { text: "양수발전소 건설 계획 전면 백지화" },
             { text: "2025년 8월 29일 산업통상자원부 실시계획인가 고시(제2025-151호) 취소" },
-            { text: "잣나무 숲과 생태계 보전" },
-            { text: "주민 생존권 보장" },
+            { text: "정부·시민사회 실무 협의체에서 대안을 실질적으로 논의" },
+            { text: "잣나무 숲과 생태계 보전, 주민 생존권 보장" },
           ]}
           page="story"
           section="demands"

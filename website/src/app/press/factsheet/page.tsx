@@ -13,15 +13,19 @@ const factSheetData = [
   { label: "시공자", value: "대우건설 컨소시엄" },
   { label: "시설 규모", value: "600MW (300MW × 2기)" },
   { label: "사업 면적", value: "1,530,279㎡ (약 153ha)" },
-  { label: "총 사업비", value: "1조 5,863억원" },
-  { label: "벌채 예정 잣나무", value: "약 11만 그루" },
+  { label: "총 사업비", value: "1조 7,429억원" },
+  { label: "벌채 예정 잣나무", value: "11만 1,999그루" },
   { label: "잣나무 숲", value: "1,800ha (산림청 지정 '100대 명품숲')" },
-  { label: "수몰 가구", value: "51가구" },
+  { label: "수몰·이주 가구", value: "51가구" },
   { label: "주민 생계", value: "약 70%가 잣 생산으로 생계 유지" },
   { label: "멸종위기종", value: "산양(천연기념물), 까막딱따구리, 수달 서식" },
-  { label: "투쟁 기간", value: "2019년 3월 ~ 현재 (8년째)" },
-  { label: "집회 횟수", value: "705회 이상" },
+  { label: "투쟁 기간", value: "2019년 3월 ~ 현재 (2026년 12월 기준 8년째)" },
+  { label: "집회 횟수", value: "690여 회 (2026년 12월 기준)" },
   { label: "주민 참여", value: "만장일치 반대" },
+  {
+    label: "현재 상황",
+    value: "2026년 12월 14일 하부댐 예정지에서 잣나무 벌목 재개",
+  },
   {
     label: "주요 쟁점",
     value: "생태계 파괴, 소음·분진, 잣 생산지 소멸, 공동체 와해",
@@ -29,8 +33,8 @@ const factSheetData = [
 ];
 
 const keyNumbers = [
-  { number: "705+", label: "집회 횟수" },
-  { number: "11만", label: "벌채 잣나무" },
+  { number: "690여", label: "집회 횟수" },
+  { number: "11만 1,999", label: "벌채 예정 잣나무" },
   { number: "51", label: "수몰 가구" },
   { number: "8년째", label: "투쟁 기간" },
 ];

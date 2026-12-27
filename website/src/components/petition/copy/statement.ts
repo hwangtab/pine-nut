@@ -62,7 +62,7 @@ export const petitionStatementBlocks: StatementBlockCopy[] = [
       {
         key: "petition.statement.block2.p1",
         defaultValue:
-          "이곳에 600MW 규모의 양수발전소가 추진되고 있습니다. 사업이 진행되면 나무 11만 1,999그루가 사라집니다. 이설도로 공사로 2,256그루는 이미 쓰러졌습니다.",
+          "이곳에 600MW 규모의 양수발전소가 추진되고 있습니다. 사업이 진행되면 나무 11만 1,999그루가 사라집니다. 이설도로 공사로 2,256그루가 이미 쓰러졌고, 2026년 12월 14일에는 하부댐 예정지에서 잣나무 벌목이 재개되었습니다.",
       },
       {
         key: "petition.statement.block2.p2",
@@ -72,7 +72,7 @@ export const petitionStatementBlocks: StatementBlockCopy[] = [
       {
         key: "petition.statement.block2.p3",
         defaultValue:
-          "물에 잠기거나 집을 떠나야 하는 주민은 51가구입니다. 풍천리 사람들은 8년째 이 숲과 마을을 지키고 있습니다. 그 앞자리에 선 이들은 대개 이 마을에서 평생을 산 노인들입니다.",
+          "물에 잠기거나 집을 떠나야 하는 주민은 51가구입니다. 풍천리 사람들은 2019년부터 2026년 12월 현재까지 8년째 이 숲과 마을을 지키고 있습니다. 그 앞자리에 선 이들은 대개 이 마을에서 평생을 산 노인들입니다.",
       },
     ],
   },
@@ -109,7 +109,7 @@ export const petitionStatementBlocks: StatementBlockCopy[] = [
       {
         key: "petition.statement.block4.p1",
         defaultValue:
-          "전력을 저장할 설비가 필요하다는 것 자체를 부정하지 않습니다. 우리가 요구하는 것은 확인입니다.",
+          "전력을 저장할 설비가 필요하다는 것 자체를 부정하지 않습니다. 우리가 요구하는 것은 확인, 그리고 지금 진행 중인 벌목의 즉각 중단입니다.",
       },
       {
         key: "petition.statement.block4.p2",

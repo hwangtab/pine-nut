@@ -177,16 +177,72 @@ const timelineTranslations: Record<number, EnglishTimelineTranslation> = {
   },
   20: {
     date: "January 2026",
-    title: "Main Construction Scheduled — Delayed by Residents' Resistance",
+    title: "Main Construction Begins — An 84-Month Project",
     description:
-      "Full construction of the pumped-storage plant was scheduled to begin, threatening irreversible changes to the village and the surrounding mountain environment. Residents' resistance has delayed the start, and KHNP is still preparing to break ground.",
+      "In January 2026, main construction on the Hongcheon pumped-storage plant began. Work is now expanding beyond the relocation road into the dam sites, threatening irreversible change to the village and the surrounding forest.",
     category: "Other",
   },
-  21: {
-    date: "As of 2026",
-    title: "The Struggle Continues with Support from More Than 140 Organizations",
+  23: {
+    date: "July 4, 2026",
+    title: "Climate and Environment Minister Visits Pungcheon-ri",
     description:
-      "Eight years on, the struggle continues. The weekly protest count has passed 705, and over 140 organizations now stand in solidarity with Pungcheon-ri, turning the issue into a national question of ecology, democracy, and residents' rights.",
+      "Minister Kim Seong-hwan visited Pungcheon-ri, said the project should never have been pursued here, and promised to review procedural concerns. He asked KHNP to suspend construction for one month.",
+    category: "Meetings",
+  },
+  24: {
+    date: "July 6, 2026",
+    title: "Construction Halted for One Month as Residents Demand Cancellation",
+    description:
+      "Construction was suspended at the government's request. Residents called for the project to be cancelled, but the government said huge sunk costs and credibility concerns made a full review difficult.",
+    category: "Other",
+  },
+  25: {
+    date: "November 2026",
+    title: "748 Artists and Cultural Workers Call for Cancellation",
+    description:
+      "A total of 748 artists and cultural workers issued a joint statement calling for the cancellation of the Pungcheon-ri pumped-storage plant and delivered it to the presidential office.",
+    category: "Solidarity",
+  },
+  26: {
+    date: "November 26, 2026",
+    title: "National Environmental Emergency Council Sends Appeal to Government",
+    description:
+      "The joint opposition committee, together with religious and environmental groups, formed a national environmental emergency council and sent a letter to the presidential office and the Ministry of Climate, Energy and Environment urging review of large development projects and a construction halt.",
+    category: "Solidarity",
+  },
+  27: {
+    date: "December 12, 2026",
+    title: "Minister Promises a Working-Level Consultative Body",
+    description:
+      "Minister Kim Seong-hwan replied to the council, saying he shared the urgency of preventing irreversible ecological damage and would listen closely to civil society. He promised to appoint a director-level official and form a working-level consultative body to seek alternatives together.",
+    category: "Meetings",
+  },
+  28: {
+    date: "December 14, 2026",
+    title: "Logging Resumes at the Lower Dam Site — Two Days After the Minister's Promise",
+    description:
+      "KHNP resumed felling pine trees near the planned lower dam site before dawn on December 14. The joint committee suspected that work on the dam itself had begun beyond the relocation road. KHNP said it would finish the logging by the end of the month. Residents expressed outrage that logging began right after the minister promised a consultative body.",
+    category: "Protest",
+  },
+  29: {
+    date: "December 16–18, 2026",
+    title: "Farmers, Workers, Civic Groups and Churches Speak Out",
+    description:
+      "Farmers and labor groups demanded an immediate halt to logging. On December 16 the regional action coalition, the residents' committee and the joint committee held a press conference in front of Hongcheon County Hall. Civic groups issued statements on December 17, and Christian groups held an emergency press conference in front of the presidential office on December 18.",
+    category: "Solidarity",
+  },
+  30: {
+    date: "December 22–25, 2026",
+    title: "Solidarity Concerts and Christmas Worship Continue the Resistance",
+    description:
+      "Solidarity concerts were held near Gyeongbokgung Palace on December 22–23, and a Christmas joint worship service in solidarity with Pungcheon-ri took place on December 25.",
+    category: "Solidarity",
+  },
+  21: {
+    date: "As of December 2026",
+    title: "The Struggle Continues with Support from 148 Organizations",
+    description:
+      "Eight years on, weekly protests have reached about 690. As logging proceeds at the lower dam site in December 2026, 148 organizations nationwide stand in solidarity with Pungcheon-ri, turning the issue into a national question of ecology, democracy, and residents' rights.",
     category: "Solidarity",
   },
 };

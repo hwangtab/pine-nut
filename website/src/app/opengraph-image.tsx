@@ -14,7 +14,7 @@ export const contentType = "image/png";
 const EYEBROW = "강원도 홍천 화촌면 풍천리";
 const TITLE = "풍천리를 지켜주세요";
 const SUBTITLE = "잣나무 숲과 마을을 지키려는 8년의 싸움";
-const STATS = ["705여 차례 집회", "140여 개 단체 연대", "51가구 수몰 위기"];
+const STATS = ["690여 회 집회", "148개 단체 연대", "51가구 수몰 위기"];
 const CAPTION = "양수발전소 건설 반대 캠페인";
 const CAPTION_SUB = "주민 생존권, 산림 생태계, 마을 공동체를 지키기 위한 기록";
 

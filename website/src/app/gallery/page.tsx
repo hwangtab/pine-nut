@@ -83,7 +83,7 @@ export default function GalleryPage() {
               titleKey="gallery.struggle.title"
               titleDefault="투쟁의 현장"
               descriptionKey="gallery.struggle.description"
-              descriptionDefault="2019년부터 8년째 매주 이어온 정기 집회, 705여 차의 기록. 60~80대 어르신들이 마을을 지키기 위해 걸어온 길입니다."
+              descriptionDefault="2019년부터 8년째 매주 이어온 정기 집회, 690여 차의 기록. 60~80대 어르신들이 마을을 지키기 위해 걸어온 길입니다."
               section="struggle"
               defaultItems={defaultStrugglePhotos}
               indexOffset={defaultBeautyPhotos.length}
@@ -103,7 +103,7 @@ export default function GalleryPage() {
               titleKey="gallery.solidarity.title"
               titleDefault="연대의 순간"
               descriptionKey="gallery.solidarity.description"
-              descriptionDefault="전국 140여 개 단체, 청소년에서 시민까지. 풍천리 주민들과 함께 손을 잡은 연대의 순간들입니다."
+              descriptionDefault="전국 148개 단체, 청소년에서 시민까지. 풍천리 주민들과 함께 손을 잡은 연대의 순간들입니다."
               section="solidarity"
               defaultItems={defaultSolidarityPhotos}
               indexOffset={defaultBeautyPhotos.length + defaultStrugglePhotos.length}

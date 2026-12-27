@@ -24,7 +24,7 @@ export function EnglishStoryBattleSection() {
             },
             {
               year: "Weekly",
-              text: "They continued weekly protests in front of the county office through rain, snow, heat, and winter cold. As of July 2026 the count had passed 705.",
+              text: "They continued weekly protests in front of the county office through rain, snow, heat, and winter cold. As of December 2026 the count stood at about 690.",
             },
             {
               year: "2024.7",
@@ -32,7 +32,7 @@ export function EnglishStoryBattleSection() {
             },
             {
               year: "Solidarity",
-              text: "More than 140 organizations joined the struggle, including national anti-pumped-storage networks, faith-based environmental groups, regional green groups, and youth climate activists.",
+              text: "148 organizations joined the struggle, including national anti-pumped-storage networks, faith-based environmental groups, regional green groups, and youth climate activists.",
             },
             {
               year: "Travel",

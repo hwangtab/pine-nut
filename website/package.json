@@ -6,6 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "db:migrations": "bash scripts/supabase-cli.sh migration list --remote",
+    "db:push": "bash scripts/supabase-cli.sh db push --remote",
     "lint": "eslint",
     "check:all": "node scripts/run-all-checks.mjs",
     "action-state:refactor:check": "node scripts/check-action-state-refactor.mjs",
