@@ -21,9 +21,9 @@ export default function HomeConcertBanner() {
       {showSongcamp && (
         <Link
           href="/songcamp"
-          className="ink-chip max-w-full flex-wrap justify-center transition-[filter] hover:brightness-125"
+          className="inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 border-2 border-[#111] bg-[#FFE24A] px-2 py-1 text-xs font-black text-[#111] shadow-[3px_3px_0_0_#FF4D8D] transition-transform hover:-translate-y-0.5 sm:text-sm"
         >
-          <span className="rounded-full bg-[var(--color-warm)] px-2.5 py-0.5 text-xs font-black sm:text-sm">
+          <span className="bg-[#111] px-2 py-0.5 font-punk-display text-[11px] tracking-[0.06em] text-[#FFE24A] sm:text-sm">
             송캠프
           </span>
           <span className="break-keep">

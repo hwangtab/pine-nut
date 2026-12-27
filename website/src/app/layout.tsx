@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Grandiflora_One, Nanum_Pen_Script } from "next/font/google";
+import { Gasoek_One, Grandiflora_One, Nanum_Pen_Script, Permanent_Marker } from "next/font/google";
 import "./globals.css";
 import PublicShell from "@/components/PublicShell";
 
@@ -24,6 +24,20 @@ const nanumPen = Nanum_Pen_Script({
 const grandiflora = Grandiflora_One({
   weight: "400",
   variable: "--font-grandiflora",
+  display: "swap",
+  preload: false,
+});
+
+// 송캠프 펑크 포스터용 굵은 디스플레이 서체와 마커 손글씨.
+const gasoek = Gasoek_One({
+  weight: "400",
+  variable: "--font-gasoek",
+  display: "swap",
+  preload: false,
+});
+const marker = Permanent_Marker({
+  weight: "400",
+  variable: "--font-marker",
   display: "swap",
   preload: false,
 });
@@ -78,7 +92,7 @@ export default async function RootLayout({
     // `js` 클래스를 붙이므로 서버 HTML과 className이 달라진다(이 요소 한 단계만 무시).
     <html
       lang="ko"
-      className={`${nanumPen.variable} ${grandiflora.variable}`}
+      className={`${nanumPen.variable} ${grandiflora.variable} ${gasoek.variable} ${marker.variable}`}
       suppressHydrationWarning
     >
       <head>

@@ -95,6 +95,8 @@ export interface SongcampCopy {
 }
 
 export interface SongcampFormCopy {
+  formTitle: string;
+  formStamp: string;
   name: string;
   namePlaceholder: string;
   phone: string;
@@ -583,6 +585,8 @@ export const SONGCAMP_COPY: Record<SongcampLocale, SongcampCopy> = {
 
 export const SONGCAMP_FORM_COPY: Record<SongcampLocale, SongcampFormCopy> = {
   ko: {
+    formTitle: "참가 신청서",
+    formStamp: "NO AUDITION!",
     name: "이름 또는 활동명",
     namePlaceholder: "예: 황경하, 또는 팀 이름",
     phone: "휴대폰 번호",
@@ -636,6 +640,8 @@ export const SONGCAMP_FORM_COPY: Record<SongcampLocale, SongcampFormCopy> = {
     orgCta: "예술해방전선 보기",
   },
   en: {
+    formTitle: "Application form",
+    formStamp: "NO AUDITION!",
     name: "Name or artist name",
     namePlaceholder: "e.g. Hong Gildong, or your band name",
     phone: "Phone number",

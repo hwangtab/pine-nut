@@ -19,9 +19,18 @@ import {
 } from "@/lib/songcamp";
 
 const FIELD_CLASS =
-  "paper-field focus:outline-none focus:ring-2 focus:ring-[var(--color-forest)]/40";
+  "w-full rounded-none border-2 border-[#111] bg-white px-4 py-3 text-base font-medium text-[#111] shadow-[3px_3px_0_0_#111] placeholder:text-[#111]/45 transition-shadow focus:outline-none focus:ring-4 focus:ring-[#5CE1E6] sm:text-[15px]";
 const PILL_CLASS =
-  "inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full border border-[var(--color-border)] bg-white px-4 py-2 text-center text-[15px] font-semibold leading-snug text-[var(--color-text)] transition-colors hover:border-[var(--color-forest)]/50 peer-checked:border-[var(--color-forest)] peer-checked:bg-[var(--color-forest)] peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--color-warm)] peer-focus-visible:ring-offset-2";
+  "inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-none border-2 border-[#111] bg-white px-3.5 py-2 text-center text-[15px] font-bold leading-snug text-[#111] shadow-[2px_2px_0_0_#111] transition-all hover:bg-[#FFE24A] peer-checked:bg-[#111] peer-checked:text-[#FFE24A] peer-checked:shadow-[2px_2px_0_0_#FF4D8D] peer-focus-visible:ring-4 peer-focus-visible:ring-[#5CE1E6]";
+const BTN_PRIMARY =
+  "inline-flex min-h-[48px] items-center justify-center gap-2 border-[3px] border-[#111] bg-[#FFE24A] px-6 py-3 text-base font-black text-[#111] shadow-[5px_5px_0_0_#111] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_0_#111] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_0_#111]";
+const BTN_SECONDARY =
+  "inline-flex min-h-[48px] items-center justify-center gap-2 border-[3px] border-[#111] bg-[#FFFDF7] px-6 py-3 text-base font-black text-[#111] shadow-[5px_5px_0_0_#111] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_0_#111] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_0_#111]";
+const CARD_CLASS =
+  "relative border-[3px] border-[#111] bg-[#FFFDF7] p-5 shadow-[8px_8px_0_0_#111] sm:p-8";
+const LABEL_CLASS = "mb-1.5 block text-[15px] font-black text-[#111]";
+const LEGEND_CLASS = "text-[16px] font-black text-[#111]";
+const HINT_CLASS = "mt-1 text-sm leading-relaxed text-[#111]/65";
 
 export default function SongcampApplyForm({
   locale,
@@ -118,20 +127,20 @@ export default function SongcampApplyForm({
 
   if (closed) {
     return (
-      <div className="paper p-6 sm:p-8" role="status">
+      <div className={CARD_CLASS} role="status">
         <div className="relative z-[1]">
-          <CalendarX2 className="h-9 w-9 text-[var(--color-warm)]" aria-hidden="true" />
-          <h3 className="mt-4 break-keep font-serif-display text-2xl font-bold text-[var(--color-text)]">
+          <CalendarX2 className="h-10 w-10 text-[#D6003C]" aria-hidden="true" />
+          <h3 className="mt-4 break-keep font-punk-display text-3xl leading-tight text-[#111]">
             {SONGCAMP_COPY[locale].apply.closedTitle}
           </h3>
-          <p className="mt-3 break-keep text-[15px] leading-relaxed text-[var(--color-text-muted)]">
+          <p className="mt-3 break-keep text-[15px] font-medium leading-relaxed text-[#111]/75">
             {SONGCAMP_COPY[locale].apply.closedBody}
           </p>
           <a
             href={SONGCAMP_OPEN_CHAT_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="letter-btn letter-btn--primary mt-6"
+            className={`${BTN_PRIMARY} mt-6`}
           >
             {copy.chatCta}
             <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -143,33 +152,42 @@ export default function SongcampApplyForm({
 
   if (status === "success") {
     return (
-      <div className="paper p-6 sm:p-8" role="status">
+      <div className={CARD_CLASS} role="status">
         <div className="relative z-[1]">
-          <CheckCircle2 className="h-10 w-10 text-[var(--color-forest)]" aria-hidden="true" />
-          <p className="mt-4 text-xs font-bold uppercase tracking-[0.25em] text-[var(--color-warm)]">
-            {copy.successEyebrow}
-          </p>
-          <h3 className="mt-2 break-keep font-serif-display text-2xl font-bold leading-snug text-[var(--color-text)] sm:text-3xl">
+          <div className="-mx-5 -mt-5 mb-6 flex items-center justify-between gap-3 border-b-[3px] border-[#111] bg-[#111] px-5 py-3 sm:-mx-8 sm:-mt-8 sm:px-8">
+            <p className="flex items-center gap-2 font-punk-display text-xl uppercase tracking-[0.06em] text-[#FFE24A] sm:text-2xl">
+              <CheckCircle2 className="h-6 w-6 text-[#FF4D8D]" aria-hidden="true" />
+              {copy.successEyebrow}
+            </p>
+            <span className="hidden rotate-2 border-2 border-[#FFE24A] bg-[#5CE1E6] px-2.5 py-1 font-punk-marker text-xs text-[#111] sm:inline-block">
+              ALL IN!
+            </span>
+          </div>
+
+          <h3 className="break-keep font-punk-display text-3xl leading-[1.15] text-[#111] sm:text-4xl">
             {copy.successTitle(submittedName)}
           </h3>
-          <p className="mt-3 break-keep text-[16px] leading-relaxed text-[var(--color-text)]">
+          <p className="mt-3 break-keep text-[16px] font-bold leading-relaxed text-[#111]/80">
             {copy.successBody}
           </p>
 
-          <dl className="mt-6 grid gap-2 rounded-2xl bg-[var(--color-bg-moss)] p-4 sm:grid-cols-3">
+          <dl className="mt-6 grid gap-2 border-2 border-[#111] bg-[#FFE24A] p-4 shadow-[4px_4px_0_0_#111] sm:grid-cols-3">
             {copy.successFacts.map((fact) => (
               <div key={fact.label}>
-                <dt className="text-xs font-bold text-[var(--color-text-muted)]">{fact.label}</dt>
-                <dd className="mt-0.5 break-keep text-sm font-bold text-[var(--color-text)]">{fact.value}</dd>
+                <dt className="font-punk-marker text-xs text-[#111]/70">{fact.label}</dt>
+                <dd className="mt-0.5 break-keep text-sm font-black text-[#111]">{fact.value}</dd>
               </div>
             ))}
           </dl>
 
-          <h4 className="mt-7 text-base font-bold text-[var(--color-text)]">{copy.nextTitle}</h4>
+          <h4 className="mt-7 font-punk-display text-xl text-[#111]">{copy.nextTitle}</h4>
           <ol className="mt-3 space-y-3">
             {copy.nextSteps.map((step, index) => (
-              <li key={step} className="flex gap-3 break-keep text-[15px] leading-relaxed text-[var(--color-text-muted)]">
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-forest)] text-xs font-black text-white">
+              <li
+                key={step}
+                className="flex gap-3 break-keep text-[15px] font-medium leading-relaxed text-[#111]/80"
+              >
+                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center border-2 border-[#111] bg-[#111] text-xs font-black text-[#FFE24A]">
                   {index + 1}
                 </span>
                 <span>{step}</span>
@@ -182,7 +200,7 @@ export default function SongcampApplyForm({
               href={SONGCAMP_OPEN_CHAT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="letter-btn letter-btn--primary"
+              className={BTN_PRIMARY}
             >
               {copy.chatCta}
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -191,7 +209,7 @@ export default function SongcampApplyForm({
               href={SONGCAMP_ORG_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="letter-btn letter-btn--outline-light"
+              className={BTN_SECONDARY}
             >
               {copy.orgCta}
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -206,28 +224,37 @@ export default function SongcampApplyForm({
     <form
       onSubmit={handleSubmit}
       onChangeCapture={trackStart}
-      className="paper p-5 sm:p-8"
+      className={CARD_CLASS}
       aria-label={locale === "en" ? "Song Camp application" : "송캠프 참가 신청"}
     >
       <div className="relative z-[1]">
-        <p className="text-sm font-semibold text-[var(--color-text-muted)]">
-          <span className="text-[var(--color-warm)]">*</span> {copy.requiredHint}
+        <div className="-mx-5 -mt-5 mb-6 flex items-center justify-between gap-3 border-b-[3px] border-[#111] bg-[#111] px-5 py-3 sm:-mx-8 sm:-mt-8 sm:px-8">
+          <h3 className="font-punk-display text-2xl leading-none text-[#FFE24A] sm:text-3xl">
+            {copy.formTitle}
+          </h3>
+          <span className="rotate-2 border-2 border-[#FFE24A] bg-[#FF4D8D] px-2.5 py-1 font-punk-marker text-xs leading-none text-[#111] sm:text-sm">
+            {copy.formStamp}
+          </span>
+        </div>
+
+        <p className="text-sm font-bold text-[#111]/65">
+          <span className="text-[#D6003C]">*</span> {copy.requiredHint}
         </p>
 
         {error && (
           <div
             role="alert"
-            className="mt-4 rounded-2xl border border-[var(--color-danger-border)] bg-[var(--color-danger-bg)] px-4 py-3 text-[15px] font-semibold text-[var(--color-danger)]"
+            className="mt-4 border-2 border-[#111] bg-[#FF4D8D] px-4 py-3 text-[15px] font-black text-[#111] shadow-[4px_4px_0_0_#111]"
           >
             {error}
           </div>
         )}
 
-        <div className="mt-5 space-y-7">
+        <div className="mt-6 space-y-7">
           <div className="grid gap-5 sm:grid-cols-2">
             <label className="block">
-              <span className="mb-1.5 block text-[15px] font-bold text-[var(--color-text)]">
-                {copy.name} <span className="text-[var(--color-warm)]">*</span>
+              <span className={LABEL_CLASS}>
+                {copy.name} <span className="text-[#D6003C]">*</span>
               </span>
               <input
                 name="name"
@@ -239,8 +266,8 @@ export default function SongcampApplyForm({
               />
             </label>
             <label className="block">
-              <span className="mb-1.5 block text-[15px] font-bold text-[var(--color-text)]">
-                {copy.phone} <span className="text-[var(--color-warm)]">*</span>
+              <span className={LABEL_CLASS}>
+                {copy.phone} <span className="text-[#D6003C]">*</span>
               </span>
               <input
                 name="phone"
@@ -255,8 +282,8 @@ export default function SongcampApplyForm({
           </div>
 
           <label className="block">
-            <span className="mb-1.5 block text-[15px] font-bold text-[var(--color-text)]">
-              {copy.email} <span className="text-[var(--color-warm)]">*</span>
+            <span className={LABEL_CLASS}>
+              {copy.email} <span className="text-[#D6003C]">*</span>
             </span>
             <input
               name="email"
@@ -270,10 +297,10 @@ export default function SongcampApplyForm({
           </label>
 
           <fieldset>
-            <legend className="text-[15px] font-bold text-[var(--color-text)]">
-              {copy.roles} <span className="text-[var(--color-warm)]">*</span>
+            <legend className={LEGEND_CLASS}>
+              {copy.roles} <span className="text-[#D6003C]">*</span>
             </legend>
-            <p className="mt-1 text-sm text-[var(--color-text-muted)]">{copy.rolesHint}</p>
+            <p className={HINT_CLASS}>{copy.rolesHint}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {ROLE_OPTIONS.map((option) => (
                 <label key={option.value}>
@@ -285,8 +312,8 @@ export default function SongcampApplyForm({
           </fieldset>
 
           <fieldset>
-            <legend className="text-[15px] font-bold text-[var(--color-text)]">
-              {copy.participationType} <span className="text-[var(--color-warm)]">*</span>
+            <legend className={LEGEND_CLASS}>
+              {copy.participationType} <span className="text-[#D6003C]">*</span>
             </legend>
             <div className="mt-3 grid gap-2 sm:grid-cols-3">
               {PARTICIPATION_TYPE_OPTIONS.map((option) => (
@@ -307,8 +334,8 @@ export default function SongcampApplyForm({
           </fieldset>
 
           <fieldset>
-            <legend className="text-[15px] font-bold text-[var(--color-text)]">
-              {copy.schedule} <span className="text-[var(--color-warm)]">*</span>
+            <legend className={LEGEND_CLASS}>
+              {copy.schedule} <span className="text-[#D6003C]">*</span>
             </legend>
             <div className="mt-3 flex flex-wrap gap-2">
               {SCHEDULE_OPTIONS.map((option) => (
@@ -330,8 +357,8 @@ export default function SongcampApplyForm({
             </div>
             {schedule === "partial" && (
               <label className="mt-4 block">
-                <span className="mb-1.5 block text-[15px] font-bold text-[var(--color-text)]">
-                  {copy.partialSchedule} <span className="text-[var(--color-warm)]">*</span>
+                <span className={LABEL_CLASS}>
+                  {copy.partialSchedule} <span className="text-[#D6003C]">*</span>
                 </span>
                 <input
                   name="partialSchedule"
@@ -346,10 +373,12 @@ export default function SongcampApplyForm({
 
           <div className="grid gap-7 sm:grid-cols-2">
             <fieldset>
-              <legend className="text-[15px] font-bold text-[var(--color-text)]">
-                {copy.carpool} <span className="text-[var(--color-warm)]">*</span>
+              <legend className={LEGEND_CLASS}>
+                {copy.carpool}
+                {"\u00A0"}
+                <span className="text-[#D6003C]">*</span>
               </legend>
-              <p className="mt-1 text-sm text-[var(--color-text-muted)]">{copy.carpoolHint}</p>
+              <p className={HINT_CLASS}>{copy.carpoolHint}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {CARPOOL_OPTIONS.map((option) => (
                   <label key={option.value}>
@@ -361,8 +390,8 @@ export default function SongcampApplyForm({
             </fieldset>
 
             <fieldset>
-              <legend className="text-[15px] font-bold text-[var(--color-text)]">
-                {copy.lodging} <span className="text-[var(--color-warm)]">*</span>
+              <legend className={LEGEND_CLASS}>
+                {copy.lodging} <span className="text-[#D6003C]">*</span>
               </legend>
               <div className="mt-3 flex flex-wrap gap-2">
                 {LODGING_OPTIONS.map((option) => (
@@ -376,9 +405,7 @@ export default function SongcampApplyForm({
           </div>
 
           <label className="block">
-            <span className="mb-1.5 block text-[15px] font-bold text-[var(--color-text)]">
-              {copy.existingSongUrl}
-            </span>
+            <span className={LABEL_CLASS}>{copy.existingSongUrl}</span>
             <input
               name="existingSongUrl"
               type="url"
@@ -387,15 +414,11 @@ export default function SongcampApplyForm({
               placeholder={copy.existingSongUrlPlaceholder}
               className={FIELD_CLASS}
             />
-            <span className="mt-1.5 block text-sm leading-relaxed text-[var(--color-text-muted)]">
-              {copy.existingSongUrlHint}
-            </span>
+            <span className={`${HINT_CLASS} block`}>{copy.existingSongUrlHint}</span>
           </label>
 
           <label className="block">
-            <span className="mb-1.5 block text-[15px] font-bold text-[var(--color-text)]">
-              {copy.instruments}
-            </span>
+            <span className={LABEL_CLASS}>{copy.instruments}</span>
             <input
               name="instruments"
               maxLength={300}
@@ -405,8 +428,8 @@ export default function SongcampApplyForm({
           </label>
 
           <fieldset>
-            <legend className="text-[15px] font-bold text-[var(--color-text)]">{copy.interests}</legend>
-            <p className="mt-1 text-sm text-[var(--color-text-muted)]">{copy.interestsHint}</p>
+            <legend className={LEGEND_CLASS}>{copy.interests}</legend>
+            <p className={HINT_CLASS}>{copy.interestsHint}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {INTEREST_OPTIONS.map((option) => (
                 <label key={option.value}>
@@ -418,10 +441,8 @@ export default function SongcampApplyForm({
           </fieldset>
 
           <label className="block">
-            <span className="mb-1.5 block text-[15px] font-bold text-[var(--color-text)]">{copy.intro}</span>
-            <span className="mb-2 block text-sm leading-relaxed text-[var(--color-text-muted)]">
-              {copy.introHint}
-            </span>
+            <span className={LABEL_CLASS}>{copy.intro}</span>
+            <span className={`${HINT_CLASS} mb-2 block`}>{copy.introHint}</span>
             <textarea
               name="intro"
               rows={5}
@@ -431,11 +452,11 @@ export default function SongcampApplyForm({
             />
           </label>
 
-          <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4 sm:p-5">
-            <h3 className="text-[15px] font-bold text-[var(--color-text)]">{copy.privacyTitle}</h3>
-            <p className="mt-2 break-keep text-sm leading-relaxed text-[var(--color-text-muted)]">
+          <div className="border-2 border-[#111] bg-[#FFF3B0] p-4 shadow-[4px_4px_0_0_#111] sm:p-5">
+            <h3 className="text-[16px] font-black text-[#111]">{copy.privacyTitle}</h3>
+            <p className="mt-2 break-keep text-sm font-medium leading-relaxed text-[#111]/80">
               {copy.privacyBody}{" "}
-              <a href={copy.privacyHref} className="font-semibold text-[var(--color-forest)] underline">
+              <a href={copy.privacyHref} className="font-black text-[#111] underline decoration-2 underline-offset-2">
                 {copy.privacyLinkLabel}
               </a>
             </p>
@@ -444,10 +465,10 @@ export default function SongcampApplyForm({
                 type="checkbox"
                 name="consent"
                 required
-                className="mt-1 h-5 w-5 shrink-0 accent-[var(--color-forest)]"
+                className="mt-1 h-5 w-5 shrink-0 accent-[#111]"
               />
-              <span className="break-keep text-[15px] font-semibold leading-relaxed text-[var(--color-text)]">
-                {copy.agree} <span className="text-[var(--color-warm)]">*</span>
+              <span className="break-keep text-[15px] font-bold leading-relaxed text-[#111]">
+                {copy.agree} <span className="text-[#D6003C]">*</span>
               </span>
             </label>
           </div>
@@ -464,7 +485,7 @@ export default function SongcampApplyForm({
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="letter-btn letter-btn--primary mt-7 w-full text-base disabled:cursor-wait disabled:opacity-70"
+          className={`${BTN_PRIMARY} mt-8 w-full disabled:cursor-wait disabled:opacity-60`}
         >
           {status === "submitting" ? copy.submitting : copy.submit}
           {status === "submitting" ? null : <Send className="h-4 w-4" aria-hidden="true" />}

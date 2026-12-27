@@ -126,25 +126,25 @@ export default function ArtSolidarityPage() {
         <div className="mx-auto max-w-4xl">
           <Link
             href="/songcamp"
-            className="group mb-10 flex flex-col gap-4 rounded-[var(--radius-panel)] bg-[var(--color-deep)] px-6 py-6 text-[#FFFDF7] transition-transform duration-300 hover:-translate-y-0.5 sm:flex-row sm:items-center sm:justify-between sm:px-8"
+            className="group mb-10 flex flex-col gap-4 border-[3px] border-[#111] bg-[#FFE24A] px-6 py-6 text-[#111] shadow-[8px_8px_0_0_#111] transition-transform duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5 sm:flex-row sm:items-center sm:justify-between sm:px-8"
           >
             <div className="flex items-start gap-4">
-              <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F0B56A]/15 text-[#F0B56A]">
-                <Music2 className="h-5 w-5" aria-hidden="true" />
+              <span className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center border-[3px] border-[#111] bg-[#111] text-[#FFE24A] shadow-[3px_3px_0_0_#FF4D8D]">
+                <Music2 className="h-6 w-6" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F0B56A]">
+                <p className="text-xs font-black tracking-[0.06em] text-[#111]/75">
                   2027.1.9(토)–10(일) · 참가 신청 받는 중
                 </p>
-                <h2 className="mt-1 break-keep font-serif-display text-2xl font-bold leading-snug">
-                  풍천리 송캠프 — 함께 노래할 뮤지션을 모십니다
+                <h2 className="mt-1 break-keep font-punk-display text-2xl leading-[1.12] sm:text-3xl">
+                  풍천리 송캠프 — 함께 노래할 뮤지션을 찾습니다
                 </h2>
-                <p className="mt-1.5 break-keep text-sm leading-relaxed text-[#FFFDF7]/70">
+                <p className="mt-2 break-keep text-sm font-semibold leading-relaxed text-[#111]/80">
                   벌목 현장 방문, 주민 인터뷰, 작곡·편곡, 현장 레코딩, 라이브 클립까지. 참가비 없음·숙식 제공·서울 카풀.
                 </p>
               </div>
             </div>
-            <span className="inline-flex shrink-0 items-center gap-1 self-start text-sm font-bold text-[#F6E7CB] sm:self-center">
+            <span className="inline-flex shrink-0 items-center gap-1 self-start border-b-2 border-[#111] pb-0.5 text-sm font-black sm:self-center">
               송캠프 보기
               <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
                 →
