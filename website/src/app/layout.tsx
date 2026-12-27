@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, Gasoek_One, Grandiflora_One, Nanum_Pen_Script, Permanent_Marker } from "next/font/google";
+import { Bebas_Neue, Gothic_A1, Grandiflora_One, Nanum_Pen_Script, Permanent_Marker } from "next/font/google";
 import "./globals.css";
 import PublicShell from "@/components/PublicShell";
 
@@ -28,10 +28,11 @@ const grandiflora = Grandiflora_One({
   preload: false,
 });
 
-// 송캠프 펑크 포스터용 굵은 디스플레이 서체와 마커 손글씨.
-const gasoek = Gasoek_One({
-  weight: "400",
-  variable: "--font-gasoek",
+// 송캠프 펑크 포스터용 제목 서체와 마커 손글씨.
+// Gasoek One·Anton 은 획이 너무 두꺼워 가독성이 떨어져, 더 열린 획의 서체로 바꿨다.
+const gothic = Gothic_A1({
+  weight: ["700", "800"],
+  variable: "--font-gothic",
   display: "swap",
   preload: false,
 });
@@ -41,10 +42,10 @@ const marker = Permanent_Marker({
   display: "swap",
   preload: false,
 });
-// 영문 제목 전용 길쭉한 블록 서체 — 포스터의 SONG CAMP 레터링에 맞춘다.
-const anton = Anton({
+// 영문 제목 전용 길쭉한 블록 서체 — Anton 보다 가볍고 획이 열려 있다.
+const bebas = Bebas_Neue({
   weight: "400",
-  variable: "--font-anton",
+  variable: "--font-bebas",
   display: "swap",
   preload: false,
 });
@@ -99,7 +100,7 @@ export default async function RootLayout({
     // `js` 클래스를 붙이므로 서버 HTML과 className이 달라진다(이 요소 한 단계만 무시).
     <html
       lang="ko"
-      className={`${nanumPen.variable} ${grandiflora.variable} ${gasoek.variable} ${marker.variable} ${anton.variable}`}
+      className={`${nanumPen.variable} ${grandiflora.variable} ${gothic.variable} ${marker.variable} ${bebas.variable}`}
       suppressHydrationWarning
     >
       <head>

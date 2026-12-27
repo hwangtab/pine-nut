@@ -64,9 +64,9 @@
   --color-border: var(--color-border);
   --font-serif-display: 'MaruBuri', serif;
   --font-hand: var(--font-nanum-pen), 'Nanum Pen Script', cursive;
-  --font-punk-display: var(--font-gasoek), 'Gasoek One', sans-serif;
+  --font-punk-display: var(--font-gothic), 'Gothic A1', sans-serif;
   --font-punk-marker: var(--font-marker), 'Permanent Marker', cursive;
-  --font-punk-block: var(--font-anton), 'Anton', sans-serif;
+  --font-punk-block: var(--font-bebas), 'Bebas Neue', sans-serif;
   --font-floral: var(--font-grandiflora), 'Grandiflora One', serif;
   /* 데스크톱 가로 내비가 캡슐에 안전히 들어가는 최소 폭(≈1152px) */
   --breakpoint-nav: 72rem;
@@ -512,6 +512,11 @@ body:has(header.-translate-y-full) .sticky-below-nav {
 }
 @media (min-width: 768px) {
   :root { --ridge-crest: 60px; --ridge-breathe: 4rem; --ridge-band-pad: 6rem; }
+}
+
+/* Gothic A1 가변 서체는 기본 400이라, 제목 유틸리티는 800 으로 고정한다. */
+.font-punk-display {
+  font-weight: 800;
 }
 
 /* 송캠프 펑크 티커 — 트랙을 두 벌 이어 붙여 끊김 없이 흐른다. */

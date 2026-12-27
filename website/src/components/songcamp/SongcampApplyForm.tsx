@@ -20,17 +20,17 @@ import {
 } from "@/lib/songcamp";
 
 const FIELD_CLASS =
-  "w-full rounded-none border-2 border-[#111] bg-white px-4 py-3 text-base font-medium text-[#111] shadow-[3px_3px_0_0_#111] placeholder:text-[#111]/45 transition-shadow focus:outline-none focus:ring-4 focus:ring-[#5CE1E6] sm:text-[15px]";
+  "w-full rounded-none border-2 border-[#111] bg-white px-4 py-3 text-base font-normal text-[#111] shadow-[3px_3px_0_0_#111] placeholder:text-[#111]/50 transition-shadow focus:outline-none focus:ring-4 focus:ring-[#5CE1E6] sm:text-[15px]";
 const PILL_CLASS =
-  "inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-none border-2 border-[#111] bg-white px-3.5 py-2 text-center text-[15px] font-bold leading-snug text-[#111] shadow-[2px_2px_0_0_#111] transition-all hover:bg-[#FFE24A] peer-checked:bg-[#111] peer-checked:text-[#FFE24A] peer-checked:shadow-[2px_2px_0_0_#FF4D8D] peer-focus-visible:ring-4 peer-focus-visible:ring-[#5CE1E6]";
+  "inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-none border-2 border-[#111] bg-white px-3.5 py-2 text-center text-[15px] font-semibold leading-snug text-[#111] shadow-[2px_2px_0_0_#111] transition-all hover:bg-[#FFE24A] peer-checked:bg-[#111] peer-checked:text-[#FFE24A] peer-checked:shadow-[2px_2px_0_0_#FF4D8D] peer-focus-visible:ring-4 peer-focus-visible:ring-[#5CE1E6]";
 const BTN_PRIMARY =
-  "inline-flex min-h-[48px] items-center justify-center gap-2 border-[3px] border-[#111] bg-[#FFE24A] px-6 py-3 text-base font-black text-[#111] shadow-[5px_5px_0_0_#111] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_0_#111] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_0_#111]";
+  "inline-flex min-h-[48px] items-center justify-center gap-2 border-[3px] border-[#111] bg-[#FFE24A] px-6 py-3 text-base font-bold text-[#111] shadow-[5px_5px_0_0_#111] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_0_#111] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_0_#111]";
 const BTN_SECONDARY =
-  "inline-flex min-h-[48px] items-center justify-center gap-2 border-[3px] border-[#111] bg-[#FFFDF7] px-6 py-3 text-base font-black text-[#111] shadow-[5px_5px_0_0_#111] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_0_#111] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_0_#111]";
+  "inline-flex min-h-[48px] items-center justify-center gap-2 border-[3px] border-[#111] bg-[#FFFDF7] px-6 py-3 text-base font-bold text-[#111] shadow-[5px_5px_0_0_#111] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_0_#111] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_0_#111]";
 const CARD_CLASS =
   "relative border-[3px] border-[#111] bg-[#FFFDF7] p-5 shadow-[8px_8px_0_0_#111] sm:p-8";
-const LABEL_CLASS = "mb-1.5 block text-[15px] font-black text-[#111]";
-const LEGEND_CLASS = "text-[16px] font-black text-[#111]";
+const LABEL_CLASS = "mb-1.5 block text-[15px] font-bold text-[#111]";
+const LEGEND_CLASS = "text-[16px] font-bold text-[#111]";
 const HINT_CLASS = "mt-1 text-sm leading-relaxed text-[#111]/65";
 
 export default function SongcampApplyForm({
@@ -135,7 +135,7 @@ export default function SongcampApplyForm({
           <h3 className={`mt-4 break-keep ${display} text-3xl leading-tight text-[#111]`}>
             {SONGCAMP_COPY[locale].apply.closedTitle}
           </h3>
-          <p className="mt-3 break-keep text-[15px] font-medium leading-relaxed text-[#111]/75">
+          <p className="mt-3 break-keep text-[15px] font-normal leading-relaxed text-[#111]/75">
             {SONGCAMP_COPY[locale].apply.closedBody}
           </p>
           <a
@@ -172,7 +172,7 @@ export default function SongcampApplyForm({
           <h3 className={`break-keep ${display} text-3xl leading-[1.15] text-[#111] sm:text-4xl`}>
             {copy.successTitle(submittedName)}
           </h3>
-          <p className="mt-3 break-keep text-[16px] font-bold leading-relaxed text-[#111]/80">
+          <p className="mt-3 break-keep text-[16px] font-medium leading-relaxed text-[#111]/80">
             {copy.successBody}
           </p>
 
@@ -180,7 +180,7 @@ export default function SongcampApplyForm({
             {copy.successFacts.map((fact) => (
               <div key={fact.label}>
                 <dt className="font-punk-marker text-xs text-[#111]/70">{fact.label}</dt>
-                <dd className="mt-0.5 break-keep text-sm font-black text-[#111]">{fact.value}</dd>
+                <dd className="mt-0.5 break-keep text-sm font-bold text-[#111]">{fact.value}</dd>
               </div>
             ))}
           </dl>
@@ -190,7 +190,7 @@ export default function SongcampApplyForm({
             {copy.nextSteps.map((step, index) => (
               <li
                 key={step}
-                className="flex gap-3 break-keep text-[15px] font-medium leading-relaxed text-[#111]/80"
+                className="flex gap-3 break-keep text-[15px] font-normal leading-relaxed text-[#111]/80"
               >
                 <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center border-2 border-[#111] bg-[#111] text-xs font-black text-[#FFE24A]">
                   {index + 1}
@@ -245,14 +245,14 @@ export default function SongcampApplyForm({
           </h3>
         </div>
 
-        <p className="text-sm font-bold text-[#111]/65">
+        <p className="text-sm font-medium text-[#111]/65">
           <span className="text-[#D6003C]">*</span> {copy.requiredHint}
         </p>
 
         {error && (
           <div
             role="alert"
-            className="mt-4 border-2 border-[#111] bg-[#FF4D8D] px-4 py-3 text-[15px] font-black text-[#111] shadow-[4px_4px_0_0_#111]"
+            className="mt-4 border-2 border-[#111] bg-[#FF4D8D] px-4 py-3 text-[15px] font-bold text-[#111] shadow-[4px_4px_0_0_#111]"
           >
             {error}
           </div>
@@ -461,10 +461,10 @@ export default function SongcampApplyForm({
           </label>
 
           <div className="border-2 border-[#111] bg-[#FFF3B0] p-4 shadow-[4px_4px_0_0_#111] sm:p-5">
-            <h3 className="text-[16px] font-black text-[#111]">{copy.privacyTitle}</h3>
-            <p className="mt-2 break-keep text-sm font-medium leading-relaxed text-[#111]/80">
+            <h3 className="text-[16px] font-bold text-[#111]">{copy.privacyTitle}</h3>
+            <p className="mt-2 break-keep text-sm font-normal leading-relaxed text-[#111]/80">
               {copy.privacyBody}{" "}
-              <a href={copy.privacyHref} className="font-black text-[#111] underline decoration-2 underline-offset-2">
+              <a href={copy.privacyHref} className="font-bold text-[#111] underline decoration-2 underline-offset-2">
                 {copy.privacyLinkLabel}
               </a>
             </p>
@@ -475,7 +475,7 @@ export default function SongcampApplyForm({
                 required
                 className="mt-1 h-5 w-5 shrink-0 accent-[#111]"
               />
-              <span className="break-keep text-[15px] font-bold leading-relaxed text-[#111]">
+              <span className="break-keep text-[15px] font-medium leading-relaxed text-[#111]">
                 {copy.agree} <span className="text-[#D6003C]">*</span>
               </span>
             </label>

@@ -67,7 +67,7 @@ const OG_TEXT_BASE =
 // 영문 제목은 CSS 로 대문자 변환하므로, 대문자 글리프까지 폰트 서브셋에 넣는다.
 const OG_TEXT = OG_TEXT_BASE + OG_TEXT_BASE.toUpperCase();
 
-async function loadFont(weight: 400 | 700 | 900): Promise<ArrayBuffer | null> {
+async function loadFont(weight: 400 | 700 | 800 | 900): Promise<ArrayBuffer | null> {
   try {
     const cssRes = await fetch(
       `https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@${weight}&text=${encodeURIComponent(OG_TEXT)}`,
@@ -84,10 +84,10 @@ async function loadFont(weight: 400 | 700 | 900): Promise<ArrayBuffer | null> {
   }
 }
 
-async function loadAntonFont(): Promise<ArrayBuffer | null> {
+async function loadBebasFont(): Promise<ArrayBuffer | null> {
   try {
     const cssRes = await fetch(
-      `https://fonts.googleapis.com/css2?family=Anton&text=${encodeURIComponent(OG_TEXT)}`,
+      `https://fonts.googleapis.com/css2?family=Bebas+Neue&text=${encodeURIComponent(OG_TEXT)}`,
     );
     if (!cssRes.ok) return null;
     const match = (await cssRes.text()).match(
@@ -122,24 +122,26 @@ function loadOfficialPoster(): string | null {
 }
 
 export async function renderSongcampOg(locale: SongcampLocale) {
-  const [bold, regular, black, anton] = await Promise.all([
+  const [bold, regular, black, extrabold, bebas] = await Promise.all([
     loadFont(700),
     loadFont(400),
     loadFont(900),
-    locale === "en" ? loadAntonFont() : Promise.resolve(null),
+    loadFont(800),
+    locale === "en" ? loadBebasFont() : Promise.resolve(null),
   ]);
-  if (!bold || !regular || !black || (locale === "en" && !anton)) {
+  if (!bold || !regular || !black || !extrabold || (locale === "en" && !bebas)) {
     throw new Error("songcamp opengraph-image: required fonts could not be loaded.");
   }
   const content = OG_CONTENT[locale];
   const officialPoster = loadOfficialPoster();
-  const titleFont = locale === "en" ? "Anton" : "NotoSansKR";
+  const titleFont = locale === "en" ? "BebasNeue" : "NotoSansKR";
   const fonts = [
     { name: "NotoSansKR", data: black, weight: 900 as const, style: "normal" as const },
+    { name: "NotoSansKR", data: extrabold, weight: 800 as const, style: "normal" as const },
     { name: "NotoSansKR", data: bold, weight: 700 as const, style: "normal" as const },
     { name: "NotoSansKR", data: regular, weight: 400 as const, style: "normal" as const },
-    ...(anton
-      ? [{ name: "Anton", data: anton, weight: 400 as const, style: "normal" as const }]
+    ...(bebas
+      ? [{ name: "BebasNeue", data: bebas, weight: 400 as const, style: "normal" as const }]
       : []),
   ];
 
@@ -250,10 +252,10 @@ export async function renderSongcampOg(locale: SongcampLocale) {
               <div
                 style={{
                   fontFamily: titleFont,
-                  fontSize: locale === "ko" ? 108 : 116,
+                  fontSize: locale === "ko" ? 108 : 124,
                   lineHeight: 0.9,
-                  fontWeight: locale === "ko" ? 900 : 400,
-                  letterSpacing: locale === "ko" ? "-0.05em" : "0.01em",
+                  fontWeight: locale === "ko" ? 800 : 400,
+                  letterSpacing: locale === "ko" ? "-0.04em" : "0.01em",
                   textTransform: locale === "en" ? "uppercase" : "none",
                   color: "#111111",
                 }}
@@ -263,10 +265,10 @@ export async function renderSongcampOg(locale: SongcampLocale) {
               <div
                 style={{
                   fontFamily: titleFont,
-                  fontSize: locale === "ko" ? 108 : 116,
+                  fontSize: locale === "ko" ? 108 : 124,
                   lineHeight: 0.9,
-                  fontWeight: locale === "ko" ? 900 : 400,
-                  letterSpacing: locale === "ko" ? "-0.05em" : "0.01em",
+                  fontWeight: locale === "ko" ? 800 : 400,
+                  letterSpacing: locale === "ko" ? "-0.04em" : "0.01em",
                   textTransform: locale === "en" ? "uppercase" : "none",
                   color: "#FFF8E8",
                   textShadow: "5px 5px 0 #111111",
@@ -396,10 +398,10 @@ export async function renderSongcampOg(locale: SongcampLocale) {
                     style={{
                       display: "flex",
                       fontFamily: titleFont,
-                      fontSize: locale === "ko" ? 56 : 42,
+                      fontSize: locale === "ko" ? 56 : 48,
                       lineHeight: 0.92,
-                      fontWeight: locale === "ko" ? 900 : 400,
-                      letterSpacing: locale === "ko" ? "-0.05em" : "0.01em",
+                      fontWeight: locale === "ko" ? 800 : 400,
+                      letterSpacing: locale === "ko" ? "-0.04em" : "0.01em",
                       textTransform: locale === "en" ? "uppercase" : "none",
                       color: "#111111",
                     }}
@@ -410,10 +412,10 @@ export async function renderSongcampOg(locale: SongcampLocale) {
                     style={{
                       display: "flex",
                       fontFamily: titleFont,
-                      fontSize: locale === "ko" ? 56 : 42,
+                      fontSize: locale === "ko" ? 56 : 48,
                       lineHeight: 0.92,
-                      fontWeight: locale === "ko" ? 900 : 400,
-                      letterSpacing: locale === "ko" ? "-0.05em" : "0.01em",
+                      fontWeight: locale === "ko" ? 800 : 400,
+                      letterSpacing: locale === "ko" ? "-0.04em" : "0.01em",
                       textTransform: locale === "en" ? "uppercase" : "none",
                       color: "#FF4D8D",
                       textShadow: "3px 3px 0 #111111",
@@ -487,7 +489,7 @@ export async function renderSongcampOg(locale: SongcampLocale) {
                       alignItems: "center",
                       justifyContent: "center",
                       color: "#0D5B4C",
-                      fontFamily: locale === "en" ? "Anton" : "NotoSansKR",
+                      fontFamily: locale === "en" ? "BebasNeue" : "NotoSansKR",
                       fontSize: locale === "ko" ? 17 : 12,
                       fontWeight: 900,
                       lineHeight: 1.05,

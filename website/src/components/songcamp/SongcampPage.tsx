@@ -45,9 +45,9 @@ const PANEL_SHADOWS = [
   "shadow-[8px_8px_0_0_#FFE24A]",
 ];
 const BTN_DARK =
-  "inline-flex min-h-[52px] items-center justify-center gap-2 border-[3px] border-[#111] bg-[#111] px-6 py-3 text-base font-black text-[#FFE24A] shadow-[5px_5px_0_0_#FF4D8D] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_0_#FF4D8D] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_0_#FF4D8D]";
+  "inline-flex min-h-[52px] items-center justify-center gap-2 border-[3px] border-[#111] bg-[#111] px-6 py-3 text-base font-bold text-[#FFE24A] shadow-[5px_5px_0_0_#FF4D8D] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_0_#FF4D8D] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_0_#FF4D8D]";
 const BTN_LIGHT =
-  "inline-flex min-h-[52px] items-center justify-center gap-2 border-[3px] border-[#111] bg-[#FFF8E8] px-6 py-3 text-base font-black text-[#111] shadow-[5px_5px_0_0_#111] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_0_#111] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_0_#111]";
+  "inline-flex min-h-[52px] items-center justify-center gap-2 border-[3px] border-[#111] bg-[#FFF8E8] px-6 py-3 text-base font-bold text-[#111] shadow-[5px_5px_0_0_#111] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_0_#111] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_0_#111]";
 
 function Halftone({
   className = "",
@@ -79,7 +79,7 @@ function Eyebrow({
 }) {
   return (
     <p
-      className={`inline-flex -rotate-1 items-center border-2 border-[#111] px-3 py-1 font-punk-display text-[11px] tracking-[0.12em] shadow-[3px_3px_0_0_#111] sm:text-sm ${
+      className={`inline-flex -rotate-1 items-center border-2 border-[#111] px-3 py-1 font-punk-block text-xs tracking-[0.14em] shadow-[3px_3px_0_0_#111] sm:text-base ${
         ink ? "bg-[#111] text-[#FFE24A]" : "bg-[#FFE24A] text-[#111]"
       }`}
     >
@@ -227,7 +227,7 @@ export default function SongcampPage({
               {t.hero.tagline}
             </p>
 
-            <p className="mt-6 max-w-xl break-keep text-[16px] font-bold leading-relaxed text-[#111]/85 sm:text-[17px]">
+            <p className="mt-6 max-w-xl break-keep text-[16px] font-medium leading-relaxed text-[#111]/85 sm:text-[17px]">
               {t.hero.lead}
             </p>
 
@@ -235,7 +235,7 @@ export default function SongcampPage({
               {t.hero.badges.map((badge, index) => (
                 <li
                   key={badge}
-                  className={`border-2 border-[#111] px-3 py-1.5 text-sm font-black shadow-[3px_3px_0_0_#111] ${
+                  className={`border-2 border-[#111] px-3 py-1.5 text-sm font-bold shadow-[3px_3px_0_0_#111] ${
                     BADGE_STYLES[index % BADGE_STYLES.length]
                   }`}
                 >
@@ -276,7 +276,7 @@ export default function SongcampPage({
           </div>
         </div>
 
-        <p className="relative mx-auto mt-12 max-w-6xl border-t-[3px] border-[#111] pt-4 text-sm font-bold tracking-[0.01em] text-[#111]/80 sm:mt-14">
+        <p className="relative mx-auto mt-12 max-w-6xl border-t-[3px] border-[#111] pt-4 text-sm font-medium tracking-[0.01em] text-[#111]/80 sm:mt-14">
           {t.hero.posterLine}
         </p>
       </section>
@@ -296,7 +296,7 @@ export default function SongcampPage({
               <SectionTitle locale={locale}>{t.about.title}</SectionTitle>
             </div>
             <div className="border-[3px] border-[#111] bg-white p-5 shadow-[7px_7px_0_0_#111] sm:p-7 lg:rotate-[0.4deg]">
-              <div className="space-y-4 text-[16px] font-semibold leading-[1.85] text-[#111]/85 sm:text-[17px]">
+              <div className="space-y-4 text-[16px] font-normal leading-[1.85] text-[#111]/85 sm:text-[17px]">
                 {t.about.body.map((paragraph) => (
                   <p key={paragraph} className="break-keep">
                     {paragraph}
@@ -321,7 +321,7 @@ export default function SongcampPage({
                   ["bg-[#FFE24A]", "bg-[#5CE1E6]", "bg-[#FF4D8D]", "bg-white"][index % 4]
                 } ${index % 2 === 0 ? "md:-rotate-1" : "md:rotate-1"}`}
               >
-                <dt className="order-2 mt-1 text-sm font-black text-[#111]/75">{stat.label}</dt>
+                <dt className="order-2 mt-1 text-sm font-semibold text-[#111]/75">{stat.label}</dt>
                 <dd
                   className={`order-1 break-keep ${displayFont(locale)} text-2xl leading-none text-[#111] sm:text-3xl`}
                 >
@@ -340,7 +340,7 @@ export default function SongcampPage({
           <div className="max-w-3xl">
             <Eyebrow>{t.program.eyebrow}</Eyebrow>
             <SectionTitle locale={locale}>{t.program.title}</SectionTitle>
-            <p className="mt-5 max-w-2xl break-keep text-[16px] font-bold leading-relaxed text-[#111]/85 sm:text-[17px]">
+            <p className="mt-5 max-w-2xl break-keep text-[16px] font-medium leading-relaxed text-[#111]/85 sm:text-[17px]">
               {t.program.intro}
             </p>
           </div>
@@ -357,7 +357,7 @@ export default function SongcampPage({
                   } ${index % 2 === 0 ? "md:-rotate-[0.5deg]" : "md:rotate-[0.5deg]"}`}
                 >
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center border-[3px] border-[#111] bg-[#FFE24A] font-punk-display text-lg leading-none shadow-[3px_3px_0_0_#111]">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center border-[3px] border-[#111] bg-[#FFE24A] font-punk-block text-2xl leading-none shadow-[3px_3px_0_0_#111]">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center border-[3px] border-[#111] bg-[#111] text-[#FFE24A]">
@@ -369,7 +369,7 @@ export default function SongcampPage({
                       {item.title}
                     </h3>
                   </div>
-                  <p className="mt-3 break-keep text-[15px] font-semibold leading-relaxed text-[#111]/80 sm:text-base">
+                  <p className="mt-3 break-keep text-[15px] font-normal leading-relaxed text-[#111]/80 sm:text-base">
                     {item.body}
                   </p>
                 </li>
@@ -377,7 +377,7 @@ export default function SongcampPage({
             })}
           </ol>
 
-          <p className="mt-6 inline-block border-l-4 border-[#111] pl-3 break-keep text-sm font-bold leading-relaxed text-[#111]/85 sm:text-[15px]">
+          <p className="mt-6 inline-block border-l-4 border-[#111] pl-3 break-keep text-sm font-medium leading-relaxed text-[#111]/85 sm:text-[15px]">
             {t.program.note}
           </p>
         </div>
@@ -410,14 +410,14 @@ export default function SongcampPage({
                 >
                   {card.title}
                 </h3>
-                <p className="mt-3 break-keep text-[15px] font-semibold leading-relaxed text-[#111]/80 sm:text-base">
+                <p className="mt-3 break-keep text-[15px] font-normal leading-relaxed text-[#111]/80 sm:text-base">
                   {card.body}
                 </p>
                 <ul className="mt-5 space-y-2.5">
                   {card.points.map((point) => (
                     <li
                       key={point}
-                      className="flex items-start gap-2.5 break-keep text-[15px] font-bold text-[#111]"
+                      className="flex items-start gap-2.5 break-keep text-[15px] font-medium text-[#111]"
                     >
                       <span
                         className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border-2 border-[#111] ${
@@ -445,7 +445,7 @@ export default function SongcampPage({
             >
               {t.how.bannerTitle}
             </h3>
-            <p className="relative mt-3 max-w-3xl break-keep text-[15px] font-semibold leading-relaxed text-[#FFF8E8]/85 sm:text-base">
+            <p className="relative mt-3 max-w-3xl break-keep text-[15px] font-normal leading-relaxed text-[#FFF8E8]/85 sm:text-base">
               {t.how.bannerBody}
             </p>
           </div>
@@ -479,7 +479,7 @@ export default function SongcampPage({
                   </p>
                   <span
                     aria-hidden="true"
-                    className="font-punk-display text-4xl leading-none text-[#111]/20"
+                    className="font-punk-block text-5xl leading-none text-[#111]/20"
                   >
                     0{index + 1}
                   </span>
@@ -490,14 +490,14 @@ export default function SongcampPage({
                   >
                     {day.title}
                   </h3>
-                  <p className="mt-3 break-keep text-[15px] font-semibold leading-relaxed text-[#111]/80">
+                  <p className="mt-3 break-keep text-[15px] font-normal leading-relaxed text-[#111]/80">
                     {day.body}
                   </p>
                   <ul className="mt-5 flex flex-wrap gap-2">
                     {day.tags.map((tag, tagIndex) => (
                       <li
                         key={tag}
-                        className={`border-2 border-[#111] px-2.5 py-1 text-sm font-black ${
+                        className={`border-2 border-[#111] px-2.5 py-1 text-sm font-bold ${
                           tagIndex % 2 === 0 ? "bg-[#FFE24A]" : "bg-[#FFF8E8]"
                         }`}
                       >
@@ -509,7 +509,7 @@ export default function SongcampPage({
               </li>
             ))}
           </ol>
-          <p className="mt-5 break-keep border-l-4 border-[#111] pl-3 text-sm font-bold leading-relaxed text-[#111]/75">
+          <p className="mt-5 break-keep border-l-4 border-[#111] pl-3 text-sm font-medium leading-relaxed text-[#111]/75">
             {t.flow.note}
           </p>
 
@@ -541,7 +541,7 @@ export default function SongcampPage({
                     >
                       {card.title}
                     </h3>
-                    <p className="mt-2 break-keep text-[15px] font-semibold leading-relaxed text-[#111]/80">
+                    <p className="mt-2 break-keep text-[15px] font-normal leading-relaxed text-[#111]/80">
                       {card.body}
                     </p>
                   </div>
@@ -560,7 +560,7 @@ export default function SongcampPage({
                 <p className="font-punk-display text-2xl leading-tight text-[#FFE24A] sm:text-3xl">
                   {t.practical.deadlineValue}
                 </p>
-                <p className="mt-1 break-keep text-sm font-semibold text-[#FFF8E8]/75">
+                <p className="mt-1 break-keep text-sm font-normal text-[#FFF8E8]/75">
                   {t.practical.deadlineNote}
                 </p>
               </div>
@@ -587,7 +587,7 @@ export default function SongcampPage({
             <SectionTitle locale={locale} light shadow>
               {t.after.title}
             </SectionTitle>
-            <p className="mt-5 break-keep text-[16px] font-semibold leading-relaxed text-[#FFF8E8]/80 sm:text-[17px]">
+            <p className="mt-5 break-keep text-[16px] font-normal leading-relaxed text-[#FFF8E8]/80 sm:text-[17px]">
               {t.after.intro}
             </p>
           </div>
@@ -608,11 +608,11 @@ export default function SongcampPage({
                 <h3 className={`mt-3 break-keep ${displayFont(locale)} text-3xl leading-[1.1]`}>
                   {card.title}
                 </h3>
-                <p className="mt-3 break-keep text-[15px] font-semibold leading-relaxed text-[#111]/80">
+                <p className="mt-3 break-keep text-[15px] font-normal leading-relaxed text-[#111]/80">
                   {card.body}
                 </p>
                 {card.meta && (
-                  <p className="mt-4 break-keep border-t-2 border-[#111] pt-3 text-sm font-semibold leading-relaxed text-[#111]/70">
+                  <p className="mt-4 break-keep border-t-2 border-[#111] pt-3 text-sm font-normal leading-relaxed text-[#111]/70">
                     {card.meta}
                   </p>
                 )}
@@ -655,7 +655,7 @@ export default function SongcampPage({
                 className="group border-[3px] border-[#111] bg-[#FFF8E8] shadow-[5px_5px_0_0_#111] open:bg-[#FFE24A]"
               >
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-4 px-4 py-4 [&::-webkit-details-marker]:hidden sm:px-5">
-                  <span className="break-keep text-[16px] font-black leading-snug text-[#111] sm:text-[17px]">
+                  <span className="break-keep text-[16px] font-bold leading-snug text-[#111] sm:text-[17px]">
                     {item.q}
                   </span>
                   <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center border-2 border-[#111] bg-[#111] text-[#FFE24A] transition-transform group-open:rotate-45">
@@ -663,7 +663,7 @@ export default function SongcampPage({
                   </span>
                 </summary>
                 <div className="mx-4 border-t-2 border-[#111] pb-4 pt-3 sm:mx-5">
-                  <p className="break-keep pr-4 text-[15px] font-semibold leading-relaxed text-[#111]/80">
+                  <p className="break-keep pr-4 text-[15px] font-normal leading-relaxed text-[#111]/80">
                     {item.a}
                   </p>
                 </div>
@@ -683,7 +683,7 @@ export default function SongcampPage({
           <div>
             <Eyebrow ink>{t.apply.eyebrow}</Eyebrow>
             <SectionTitle locale={locale}>{t.apply.title}</SectionTitle>
-            <p className="mt-5 break-keep text-[16px] font-bold leading-relaxed text-[#111]/85 sm:text-[17px]">
+            <p className="mt-5 break-keep text-[16px] font-medium leading-relaxed text-[#111]/85 sm:text-[17px]">
               {t.apply.intro}
             </p>
 
@@ -696,7 +696,7 @@ export default function SongcampPage({
               {t.apply.facts.map((fact) => (
                 <li
                   key={fact}
-                  className="flex items-center gap-2 border-b-2 border-[#111]/25 pb-1.5 text-[15px] font-black text-[#111]"
+                  className="flex items-center gap-2 border-b-2 border-[#111]/25 pb-1.5 text-[15px] font-bold text-[#111]"
                 >
                   <span className="flex h-5 w-5 shrink-0 items-center justify-center border-2 border-[#111] bg-[#111] text-[#FFE24A]">
                     <Check className="h-3 w-3" strokeWidth={4} aria-hidden="true" />
@@ -710,7 +710,7 @@ export default function SongcampPage({
               <h3 className={`break-keep ${displayFont(locale)} text-2xl leading-tight text-[#111]`}>
                 {t.apply.contactTitle}
               </h3>
-              <p className="mt-2 break-keep text-[15px] font-semibold leading-relaxed text-[#111]/80">
+              <p className="mt-2 break-keep text-[15px] font-normal leading-relaxed text-[#111]/80">
                 {t.apply.contactBody}
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
@@ -760,7 +760,7 @@ export default function SongcampPage({
                 <SectionTitle locale={locale} className="!mt-4 !text-[2rem] sm:!text-[2.5rem]">
                   {t.share.title}
                 </SectionTitle>
-                <p className="mt-4 max-w-2xl break-keep text-[15px] font-semibold leading-relaxed text-[#111]/80 sm:text-base">
+                <p className="mt-4 max-w-2xl break-keep text-[15px] font-normal leading-relaxed text-[#111]/80 sm:text-base">
                   {t.share.body}
                 </p>
                 <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
@@ -768,7 +768,7 @@ export default function SongcampPage({
                     <Link
                       key={link.href}
                       href={link.href}
-                      className="inline-flex items-center gap-1.5 border-b-2 border-[#111] pb-0.5 text-[15px] font-black text-[#111] transition-colors hover:bg-[#FFE24A]"
+                      className="inline-flex items-center gap-1.5 border-b-2 border-[#111] pb-0.5 text-[15px] font-bold text-[#111] transition-colors hover:bg-[#FFE24A]"
                     >
                       {link.label}
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
