@@ -41,7 +41,9 @@ export const ROLE_OPTIONS: SongcampOption[] = [
   { value: "strings_winds", ko: "현악·관악", en: "Strings / Winds" },
   { value: "composition", ko: "작곡·편곡", en: "Songwriting / Arranging" },
   { value: "recording", ko: "레코딩·믹싱", en: "Recording / Mixing" },
-  { value: "video", ko: "영상 촬영·편집", en: "Video" },
+  { value: "video", ko: "영상 촬영·편집", en: "Video & Editing" },
+  { value: "photo", ko: "사진 촬영", en: "Photography" },
+  { value: "visual_art", ko: "그림·시각예술", en: "Visual Art / Drawing" },
   { value: "choir", ko: "합창", en: "Choir" },
   { value: "other", ko: "그 밖의 역할", en: "Something else" },
 ];
@@ -224,7 +226,11 @@ export function validateSongcampApplication(body: unknown): SongcampValidationRe
   const email = singleLine(raw.email, 120).toLowerCase();
   if (email.length > 120 || !EMAIL_RE.test(email)) return fail("email");
 
-  const roles = cleanStringArray(raw.roles, new Set(ROLE_OPTIONS.map((o) => o.value)), 11);
+  const roles = cleanStringArray(
+    raw.roles,
+    new Set(ROLE_OPTIONS.map((o) => o.value)),
+    ROLE_OPTIONS.length,
+  );
   if (roles.length === 0) return fail("roles");
 
   const participationType = raw.participationType;

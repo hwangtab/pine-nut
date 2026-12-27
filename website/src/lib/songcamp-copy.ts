@@ -139,20 +139,6 @@ export interface SongcampFormCopy {
   orgCta: string;
 }
 
-export const ROLE_ICONS_ORDER = [
-  "vocal",
-  "guitar",
-  "bass",
-  "drums",
-  "keys",
-  "strings_winds",
-  "composition",
-  "recording",
-  "video",
-  "choir",
-  "other",
-] as const;
-
 export const SONGCAMP_COPY: Record<SongcampLocale, SongcampCopy> = {
   ko: {
     pageTitle: "풍천리 송캠프 — 2027.1.9–10, 함께 노래할 뮤지션을 찾습니다",
@@ -247,7 +233,7 @@ export const SONGCAMP_COPY: Record<SongcampLocale, SongcampCopy> = {
       ],
       bannerTitle: "어떤 역할로 와도 할 일이 있습니다",
       bannerBody:
-        "보컬, 기타, 베이스, 드럼, 건반, 현악·관악, 작곡·편곡, 레코딩, 영상, 합창까지. 이틀 다 못 와도 하루만, 또는 일부 시간만 와도 됩니다.",
+        "보컬, 기타, 베이스, 드럼, 건반, 현악·관악, 작곡·편곡, 레코딩, 영상, 사진, 그림, 합창까지. 이틀 다 못 와도 하루만, 또는 일부 시간만 와도 됩니다.",
     },
     flow: {
       eyebrow: "TWO DAYS",
@@ -467,7 +453,7 @@ export const SONGCAMP_COPY: Record<SongcampLocale, SongcampCopy> = {
       ],
       bannerTitle: "Every role is welcome",
       bannerBody:
-        "Vocals, guitar, bass, drums, keys, strings and winds, songwriting and arranging, recording, video, choir — all of it. You don’t have to stay for both days; one day or part of the camp is fine.",
+        "Vocals, guitar, bass, drums, keys, strings and winds, songwriting and arranging, recording, video, photography, visual art, choir — all of it. You don’t have to stay for both days; one day or part of the camp is fine.",
     },
     flow: {
       eyebrow: "TWO DAYS",
