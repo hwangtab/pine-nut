@@ -28,12 +28,12 @@ export function defaultNavLinks(): BuilderLinkItem[] {
     { id: "nav-story", label: "이야기", href: "/story" },
     { id: "nav-timeline", label: "타임라인", href: "/timeline" },
     { id: "nav-news", label: "소식", href: "/news" },
-    { id: "nav-songcamp", label: "송캠프", href: "/songcamp" },
     {
       id: "nav-art",
       label: "예술연대",
       href: "/concert",
       children: [
+        { id: "nav-concert-songcamp", label: "풍천리 송캠프", href: "/songcamp" },
         {
           id: "nav-concert-alive-forest",
           label: "아직 살아남은 숲을 위하여",
