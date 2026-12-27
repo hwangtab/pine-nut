@@ -289,8 +289,8 @@ export const SONGCAMP_COPY: Record<SongcampLocale, SongcampCopy> = {
       cards: [
         {
           tag: "STUDIO NOL",
-          title: "스튜디오 놀의 무료 연대",
-          body: "연신내 스튜디오 놀에서 추가 녹음과 믹싱·마스터링을 합니다. 음원 발매와 유통까지 무료로 진행합니다. 프로듀서 황경하가 직접 맡습니다.",
+          title: "스튜디오 놀이 함께합니다",
+          body: "연신내 스튜디오 놀에서 추가 녹음과 믹싱·마스터링을 하고, 음원 발매와 유통까지 진행합니다. 프로듀서 황경하가 직접 맡습니다.",
           meta: "서울 은평구 · 연신내역 도보 5분 · 24시간 예약제",
           linkLabel: "스튜디오 놀 보기",
         },
@@ -329,7 +329,7 @@ export const SONGCAMP_COPY: Record<SongcampLocale, SongcampCopy> = {
         },
         {
           q: "녹음이 더 필요하면요?",
-          a: "연신내 스튜디오 놀이 추가 녹음과 믹싱·마스터링, 음원 발매·유통을 무료로 진행합니다. 프로듀서 황경하가 직접 맡습니다.",
+          a: "연신내 스튜디오 놀이 추가 녹음과 믹싱·마스터링, 음원 발매·유통까지 진행합니다. 프로듀서 황경하가 직접 맡습니다.",
         },
         {
           q: "가져온 곡도 발매되나요?",
@@ -516,8 +516,8 @@ export const SONGCAMP_COPY: Record<SongcampLocale, SongcampCopy> = {
       cards: [
         {
           tag: "STUDIO NOL",
-          title: "Studio Nol joins free of charge",
-          body: "Songs that need more work continue at Studio Nol near Yeonsinnae Station in Seoul. Studio Nol is donating additional recording, mixing, mastering, release, and distribution. Producer Hwang Kyungha leads the sessions.",
+          title: "Studio Nol is with us",
+          body: "Songs that need more work continue at Studio Nol near Yeonsinnae Station in Seoul. Studio Nol handles additional recording, mixing, mastering, release, and distribution. Producer Hwang Kyungha leads the sessions.",
           meta: "Eunpyeong-gu, Seoul · 5 min from Yeonsinnae Station · 24/7 by reservation",
           linkLabel: "Visit Studio Nol",
         },
@@ -556,7 +556,7 @@ export const SONGCAMP_COPY: Record<SongcampLocale, SongcampCopy> = {
         },
         {
           q: "What if a song needs more recording?",
-          a: "Studio Nol near Yeonsinnae Station is donating additional recording, mixing, mastering, release, and distribution. Producer Hwang Kyungha leads the work.",
+          a: "Studio Nol near Yeonsinnae Station handles additional recording, mixing, and mastering through release and distribution. Producer Hwang Kyungha leads the work.",
         },
         {
           q: "Will a song I bring be released?",
