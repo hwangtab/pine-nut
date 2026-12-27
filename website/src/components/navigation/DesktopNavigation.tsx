@@ -18,7 +18,7 @@ interface DesktopNavigationProps {
 // 간격(ml-*)은 className에 둔다. EditableLink는 편집 모드가 아닐 때
 // containerClassName을 그리지 않아, 거기 둔 여백은 방문자 화면에서 사라진다.
 const CTA_CLASS =
-  "ml-2 shrink-0 px-4 py-2 rounded-full text-[15px] font-bold whitespace-nowrap text-white bg-[var(--color-warm)] hover:bg-[var(--color-warm-light)] min-h-[44px] flex items-center transition-colors";
+  "ml-2 shrink-0 px-3.5 xl:px-4 py-2 rounded-full text-[15px] font-bold whitespace-nowrap text-white bg-[var(--color-warm)] hover:bg-[var(--color-warm-light)] min-h-[44px] flex items-center transition-colors";
 
 export default function DesktopNavigation({
   navLinks,
@@ -30,7 +30,7 @@ export default function DesktopNavigation({
   const copy = NAV_COPY[locale];
   const donateActive = isActive(copy.donateHref);
   // 후원은 서명 다음가는 행동이라 일반 링크보다 진하게, 솔리드 CTA보다는 약하게 둔다.
-  const donateClassName = `ml-1 shrink-0 px-3 py-2 rounded-lg text-[15px] font-bold whitespace-nowrap min-h-[44px] flex items-center transition-colors duration-300 ${
+  const donateClassName = `ml-1 shrink-0 px-2.5 xl:px-3 py-2 rounded-lg text-[15px] font-bold whitespace-nowrap min-h-[44px] flex items-center transition-colors duration-300 ${
     isTransparent
       ? donateActive
         ? "text-white bg-white/20"
@@ -62,7 +62,7 @@ export default function DesktopNavigation({
           <span key={link.id}>
             <NavigationLink
               href={link.href}
-              className={`px-3 py-2 rounded-lg text-[15px] font-medium whitespace-nowrap min-h-[44px] flex items-center transition-colors duration-300 ${
+              className={`px-2.5 xl:px-3 py-2 rounded-lg text-[15px] font-medium whitespace-nowrap min-h-[44px] flex items-center transition-colors duration-300 ${
                 isTransparent
                   ? active
                     ? "text-white bg-white/20"

@@ -28,6 +28,7 @@ export function defaultNavLinks(): BuilderLinkItem[] {
     { id: "nav-story", label: "이야기", href: "/story" },
     { id: "nav-timeline", label: "타임라인", href: "/timeline" },
     { id: "nav-news", label: "소식", href: "/news" },
+    { id: "nav-songcamp", label: "송캠프", href: "/songcamp" },
     {
       id: "nav-art",
       label: "예술연대",
@@ -80,6 +81,7 @@ export function defaultEnNavLinks(): BuilderLinkItem[] {
     { id: "en-nav-story", label: "Story", href: "/en/story" },
     { id: "en-nav-timeline", label: "Timeline", href: "/en/timeline" },
     { id: "en-nav-news", label: "News", href: "/en/news" },
+    { id: "en-nav-songcamp", label: "Song Camp", href: "/en/songcamp" },
     { id: "en-nav-gallery", label: "Gallery", href: "/en/gallery" },
     { id: "en-nav-press", label: "Press", href: "/en/press" },
     { id: "en-nav-share", label: "Share", href: "/en/share" },

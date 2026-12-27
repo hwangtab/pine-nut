@@ -33,7 +33,7 @@ export default function NavigationDropdown({
     <div className="group relative">
       <NavigationLink
         href={link.href}
-        className={`px-3 py-2 rounded-lg text-[15px] font-medium whitespace-nowrap min-h-[44px] flex items-center gap-1 transition-colors duration-300 ${
+        className={`px-2.5 xl:px-3 py-2 rounded-lg text-[15px] font-medium whitespace-nowrap min-h-[44px] flex items-center gap-1 transition-colors duration-300 ${
           isTransparent
             ? active
               ? "text-white bg-white/20"
