@@ -532,8 +532,24 @@ body:has(header.-translate-y-full) .sticky-below-nav {
   width: max-content;
   animation: songcamp-ticker 32s linear infinite;
 }
+
+/* 송캠프 장식 — 스티커가 아주 천천히 떠다니고, 호버하면 살짝 흔들린다. */
+@keyframes songcamp-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.songcamp-float { animation: songcamp-float 4.8s ease-in-out infinite; }
+
+@keyframes songcamp-wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+.songcamp-wiggle:hover { animation: songcamp-wiggle 0.45s ease-in-out; }
+
 @media (prefers-reduced-motion: reduce) {
-  .songcamp-ticker-track { animation: none; }
+  .songcamp-ticker-track,
+  .songcamp-float,
+  .songcamp-wiggle:hover { animation: none; }
 }
 
 .footer-ridge-gap > :last-child {

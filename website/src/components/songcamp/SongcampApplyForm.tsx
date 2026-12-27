@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { CalendarX2, CheckCircle2, ExternalLink, Send } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { Raccoon, Sparkle, WashiTape } from "@/components/songcamp/SongcampDoodles";
 import SongcampStamp from "@/components/songcamp/SongcampStamp";
 import { SONGCAMP_COPY, SONGCAMP_FORM_COPY } from "@/lib/songcamp-copy";
 import {
@@ -20,15 +21,15 @@ import {
 } from "@/lib/songcamp";
 
 const FIELD_CLASS =
-  "w-full rounded-none border-2 border-[#111] bg-white px-4 py-3 text-base font-normal text-[#111] shadow-[3px_3px_0_0_#111] placeholder:text-[#111]/50 transition-shadow focus:outline-none focus:ring-4 focus:ring-[#5CE1E6] sm:text-[15px]";
+  "w-full rounded-2xl border-2 border-[#111] bg-white px-4 py-3 text-base font-normal text-[#111] shadow-[3px_3px_0_0_#111] placeholder:text-[#111]/50 transition-shadow focus:outline-none focus:ring-4 focus:ring-[#5CE1E6] sm:text-[15px]";
 const PILL_CLASS =
-  "inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-none border-2 border-[#111] bg-white px-3.5 py-2 text-center text-[15px] font-semibold leading-snug text-[#111] shadow-[2px_2px_0_0_#111] transition-all hover:bg-[#FFE24A] peer-checked:bg-[#111] peer-checked:text-[#FFE24A] peer-checked:shadow-[2px_2px_0_0_#FF4D8D] peer-focus-visible:ring-4 peer-focus-visible:ring-[#5CE1E6]";
+  "inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full border-2 border-[#111] bg-white px-4 py-2 text-center text-[15px] font-semibold leading-snug text-[#111] shadow-[2px_2px_0_0_#111] transition-all hover:bg-[#FFF3B0] peer-checked:bg-[#FFE24A] peer-checked:text-[#111] peer-checked:shadow-[3px_3px_0_0_#FF4D8D] peer-focus-visible:ring-4 peer-focus-visible:ring-[#5CE1E6]";
 const BTN_PRIMARY =
   "inline-flex min-h-[48px] items-center justify-center gap-2 border-[3px] border-[#111] bg-[#FFE24A] px-6 py-3 text-base font-bold text-[#111] shadow-[5px_5px_0_0_#111] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_0_#111] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_0_#111]";
 const BTN_SECONDARY =
   "inline-flex min-h-[48px] items-center justify-center gap-2 border-[3px] border-[#111] bg-[#FFFDF7] px-6 py-3 text-base font-bold text-[#111] shadow-[5px_5px_0_0_#111] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_0_#111] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_0_#111]";
 const CARD_CLASS =
-  "relative border-[3px] border-[#111] bg-[#FFFDF7] p-5 shadow-[8px_8px_0_0_#111] sm:p-8";
+  "relative rounded-[28px] border-[3px] border-[#111] bg-[#FFFDF7] p-5 shadow-[8px_8px_0_0_#111] sm:p-8";
 const LABEL_CLASS = "mb-1.5 block text-[15px] font-bold text-[#111]";
 const LEGEND_CLASS = "text-[16px] font-bold text-[#111]";
 const HINT_CLASS = "mt-1 text-sm leading-relaxed text-[#111]/65";
@@ -130,8 +131,11 @@ export default function SongcampApplyForm({
   if (closed) {
     return (
       <div className={CARD_CLASS} role="status">
+        <Sparkle className="pointer-events-none absolute right-7 top-5 h-8 w-8 rotate-12" color="#FF8FB8" />
         <div className="relative z-[1]">
-          <CalendarX2 className="h-10 w-10 text-[#D6003C]" aria-hidden="true" />
+          <span className="inline-flex h-14 w-14 items-center justify-center rounded-full border-[3px] border-[#111] bg-[#FFF3B0] shadow-[3px_3px_0_0_#111]">
+            <CalendarX2 className="h-7 w-7 text-[#111]" aria-hidden="true" />
+          </span>
           <h3 className={`mt-4 break-keep ${display} text-3xl leading-tight text-[#111]`}>
             {SONGCAMP_COPY[locale].apply.closedTitle}
           </h3>
@@ -162,11 +166,15 @@ export default function SongcampApplyForm({
           }`}
         />
         <div className="relative z-[1]">
-          <div className="-mx-5 -mt-5 mb-6 flex items-center justify-between gap-3 border-b-[3px] border-[#111] bg-[#111] px-5 py-3 pr-16 sm:-mx-8 sm:-mt-8 sm:px-8 sm:pr-20">
+          <div className="-mx-5 -mt-5 mb-5 flex items-center justify-between gap-3 rounded-t-[25px] border-b-[3px] border-[#111] bg-[#111] px-5 py-3 pr-16 sm:-mx-8 sm:-mt-8 sm:px-8 sm:pr-20">
             <p className="flex items-center gap-2 font-punk-display text-xl uppercase tracking-[0.06em] text-[#FFE24A] sm:text-2xl">
               <CheckCircle2 className="h-6 w-6 text-[#FF4D8D]" aria-hidden="true" />
               {copy.successEyebrow}
             </p>
+          </div>
+
+          <div className="songcamp-float pointer-events-none -mt-1 mb-2 flex justify-center sm:justify-start">
+            <Raccoon pose="cheer" className="h-auto w-28 -rotate-3 sm:w-32" />
           </div>
 
           <h3 className={`break-keep ${display} text-3xl leading-[1.15] text-[#111] sm:text-4xl`}>
@@ -176,7 +184,7 @@ export default function SongcampApplyForm({
             {copy.successBody}
           </p>
 
-          <dl className="mt-6 grid gap-2 border-2 border-[#111] bg-[#FFE24A] p-4 shadow-[4px_4px_0_0_#111] sm:grid-cols-3">
+          <dl className="mt-6 grid gap-2 rounded-2xl border-2 border-[#111] bg-[#FFE24A] p-4 shadow-[4px_4px_0_0_#111] sm:grid-cols-3">
             {copy.successFacts.map((fact) => (
               <div key={fact.label}>
                 <dt className="font-punk-marker text-xs text-[#111]/70">{fact.label}</dt>
@@ -192,7 +200,7 @@ export default function SongcampApplyForm({
                 key={step}
                 className="flex gap-3 break-keep text-[15px] font-normal leading-relaxed text-[#111]/80"
               >
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center border-2 border-[#111] bg-[#111] text-xs font-black text-[#FFE24A]">
+                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-[#111] bg-[#FF8FB8] text-xs font-bold text-[#111] shadow-[2px_2px_0_0_#111]">
                   {index + 1}
                 </span>
                 <span>{step}</span>
@@ -238,8 +246,13 @@ export default function SongcampApplyForm({
           locale === "en" ? "text-[10px] sm:text-xs" : "text-xs sm:text-sm"
         }`}
       />
+      <WashiTape tone="pink" className="-top-3 left-8 hidden h-6 w-24 -rotate-3 sm:block" />
+      <div className="pointer-events-none absolute -left-4 -top-12 z-30 hidden w-20 -rotate-6 sm:block lg:-left-6 lg:-top-14 lg:w-24">
+        <Raccoon pose="peek" className="songcamp-float h-auto w-full drop-shadow-[3px_3px_0_#111]" />
+      </div>
       <div className="relative z-[1]">
-        <div className="-mx-5 -mt-5 mb-6 flex items-center justify-between gap-3 border-b-[3px] border-[#111] bg-[#111] px-5 py-3 pr-16 sm:-mx-8 sm:-mt-8 sm:px-8 sm:pr-20">
+        <div className="-mx-5 -mt-5 mb-6 flex items-center justify-between gap-3 rounded-t-[25px] border-b-[3px] border-[#111] bg-[#111] px-5 py-3 pr-16 sm:-mx-8 sm:-mt-8 sm:px-8 sm:pr-20">
+          <Sparkle className="h-4 w-4 shrink-0" color="#FF4D8D" />
           <h3 className={`${display} text-2xl leading-none text-[#FFE24A] sm:text-3xl`}>
             {copy.formTitle}
           </h3>
@@ -252,7 +265,7 @@ export default function SongcampApplyForm({
         {error && (
           <div
             role="alert"
-            className="mt-4 border-2 border-[#111] bg-[#FF4D8D] px-4 py-3 text-[15px] font-bold text-[#111] shadow-[4px_4px_0_0_#111]"
+            className="mt-4 rounded-2xl border-2 border-[#111] bg-[#FFD9E6] px-4 py-3 text-[15px] font-bold text-[#111] shadow-[4px_4px_0_0_#111]"
           >
             {error}
           </div>
@@ -460,8 +473,9 @@ export default function SongcampApplyForm({
             />
           </label>
 
-          <div className="border-2 border-[#111] bg-[#FFF3B0] p-4 shadow-[4px_4px_0_0_#111] sm:p-5">
-            <h3 className="text-[16px] font-bold text-[#111]">{copy.privacyTitle}</h3>
+          <div className="relative rounded-2xl border-2 border-[#111] bg-[#FFF3B0] p-4 shadow-[4px_4px_0_0_#111] sm:p-5">
+            <Sparkle className="pointer-events-none absolute right-4 top-4 h-6 w-6 rotate-12" color="#FF8FB8" />
+            <h3 className="pr-8 text-[16px] font-bold text-[#111]">{copy.privacyTitle}</h3>
             <p className="mt-2 break-keep text-sm font-normal leading-relaxed text-[#111]/80">
               {copy.privacyBody}{" "}
               <a href={copy.privacyHref} className="font-bold text-[#111] underline decoration-2 underline-offset-2">
@@ -495,8 +509,15 @@ export default function SongcampApplyForm({
           disabled={status === "submitting"}
           className={`${BTN_PRIMARY} mt-8 w-full disabled:cursor-wait disabled:opacity-60`}
         >
-          {status === "submitting" ? copy.submitting : copy.submit}
-          {status === "submitting" ? null : <Send className="h-4 w-4" aria-hidden="true" />}
+          {status === "submitting" ? (
+            copy.submitting
+          ) : (
+            <>
+              <Sparkle className="h-4 w-4" color="#FF4D8D" />
+              {copy.submit}
+              <Send className="h-4 w-4" aria-hidden="true" />
+            </>
+          )}
         </button>
       </div>
     </form>

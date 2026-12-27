@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, MapPin, Music2, Users } from "lucide-react";
 import SubHero from "@/components/SubHero";
+import { Raccoon, Sparkle, WashiTape } from "@/components/songcamp/SongcampDoodles";
 import { OG_SITE, localeAlternates } from "@/lib/seo-alternates";
 import { SITE_URL } from "@/lib/site-config";
 import { pastConcerts, upcomingConcert, type ConcertEntry } from "@/lib/concert";
@@ -126,10 +127,15 @@ export default function ArtSolidarityPage() {
         <div className="mx-auto max-w-4xl">
           <Link
             href="/songcamp"
-            className="group mb-10 flex flex-col gap-4 border-[3px] border-[#111] bg-[#FFE24A] px-6 py-6 text-[#111] shadow-[8px_8px_0_0_#111] transition-transform duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5 sm:flex-row sm:items-center sm:justify-between sm:px-8"
+            className="group relative mb-10 flex flex-col gap-4 overflow-hidden rounded-[26px] border-[3px] border-[#111] bg-[#FFE24A] px-6 py-6 text-[#111] shadow-[8px_8px_0_0_#111] transition-transform duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5 sm:flex-row sm:items-center sm:justify-between sm:px-8 md:pr-36"
           >
+            <WashiTape tone="pink" className="-top-2 left-8 h-5 w-20 -rotate-3" />
+            <Sparkle className="absolute right-5 top-4 h-5 w-5 rotate-12" color="#5CE1E6" />
+            <div className="pointer-events-none absolute -bottom-3 right-5 hidden w-24 md:block">
+              <Raccoon pose="peek" className="h-auto w-full drop-shadow-[3px_3px_0_#111]" />
+            </div>
             <div className="flex items-start gap-4">
-              <span className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center border-[3px] border-[#111] bg-[#111] text-[#FFE24A] shadow-[3px_3px_0_0_#FF4D8D]">
+              <span className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-[16px] border-[3px] border-[#111] bg-[#111] text-[#FFE24A] shadow-[3px_3px_0_0_#FF4D8D]">
                 <Music2 className="h-6 w-6" aria-hidden="true" />
               </span>
               <div>

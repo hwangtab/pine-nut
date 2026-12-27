@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Sparkle } from "@/components/songcamp/SongcampDoodles";
 import { upcomingConcert } from "@/lib/concert";
 import { isSongcampOver } from "@/lib/songcamp";
 import { useDday } from "@/lib/use-concert-status";
@@ -23,6 +24,7 @@ export default function HomeConcertBanner() {
           href="/songcamp"
           className="inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 border-2 border-[#111] bg-[#FFE24A] px-2 py-1 text-xs font-black text-[#111] shadow-[3px_3px_0_0_#FF4D8D] transition-transform hover:-translate-y-0.5 sm:text-sm"
         >
+          <Sparkle className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" color="#FF4D8D" />
           <span className="bg-[#111] px-2 py-0.5 font-punk-display text-[11px] tracking-[0.06em] text-[#FFE24A] sm:text-sm">
             송캠프
           </span>
