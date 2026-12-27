@@ -90,6 +90,7 @@ npm run db:push -- --yes       # apply pending migrations
 
 - `db push` applies **every** pending migration, including ones from other work. Always run the dry-run first.
 - Verify after pushing by reading with the anon key (e.g. `timeline_events`, `news`, `page_content`).
+- `page_content` is cached for 24h in Next's data cache. A CLI migration bypasses the admin `revalidatePageContentPages()` path, so after changing `page_content` bump `PAGE_CONTENT_CACHE_VERSION` in `src/lib/data/page-content.ts` and deploy; otherwise stale copy can survive in static HTML for up to a day.
 - If the token leaks, revoke it in the Supabase dashboard and add a new one to Vercel.
 
 ## Git Conventions

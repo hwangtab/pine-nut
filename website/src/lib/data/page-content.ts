@@ -52,7 +52,16 @@ async function fetchAllPageContent(): Promise<Record<string, PageContent>> {
  * 즉시 반영된다. revalidate 값은 그 경로를 타지 않는 변경(DB 직접 수정 등)에
  * 대비한 안전판이다.
  */
-const getCachedPageContent = unstable_cache(fetchAllPageContent, ["page-content-all"], {
+/**
+ * CLI 마이그레이션으로 page_content를 직접 고치면 관리자 저장 경로의
+ * revalidatePageContentPages()를 타지 않는다. 그러면 최대 24시간 동안
+ * 옛 값이 정적 페이지에 남는다. DB만 갱신했을 때는 이 버전을 올려
+ * 캐시 키를 바꾸면 다음 배포부터 새 값이 즉시 반영된다.
+ * (2026-12-27 최신화 라운드에서 버전 도입)
+ */
+export const PAGE_CONTENT_CACHE_VERSION = "2026-12-27-5";
+
+const getCachedPageContent = unstable_cache(fetchAllPageContent, ["page-content-all", PAGE_CONTENT_CACHE_VERSION], {
   tags: [PAGE_CONTENT_CACHE_TAG],
   // 1시간이었다. 이 값이 곧 모든 정적 페이지의 재생성 주기가 되어, 바뀐 것이
   // 없어도 하루 24번씩 사이트 전체를 다시 렌더하고 page_content를 다시 읽었다.
