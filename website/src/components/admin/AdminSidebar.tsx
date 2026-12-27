@@ -16,6 +16,7 @@ import {
   ClipboardList,
   Flag,
   Car,
+  Music2,
 } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase-browser";
 
@@ -29,6 +30,7 @@ const baseNavItems = [
   { href: "/admin/timeline", label: "타임라인 관리", icon: Clock },
   { href: "/admin/signatures", label: "서명 현황", icon: Users },
   { href: "/admin/carpool", label: "카풀", icon: Car },
+  { href: "/admin/songcamp", label: "송캠프 신청", icon: Music2 },
 ];
 
 interface AdminSidebarProps {
