@@ -15,7 +15,7 @@ const OG_CONTENT: Record<
   ko: {
     eyebrow: "2027.1.9 SAT — 1.10 SUN · 강원 홍천 풍천리",
     titleLines: ["풍천리", "송캠프"],
-    tagline: "나무가 사라지기 전에, 이야기를 노래로 남깁니다",
+    tagline: "숲이 다 사라지기 전에, 이야기로 노래를 만듭니다",
     badges: ["참가비 없음", "숙식 제공", "서울 카풀", "하루만·일부 참여 가능"],
     footer: `신청한 모든 분이 함께합니다 · ${SITE_HOST}`,
   },
