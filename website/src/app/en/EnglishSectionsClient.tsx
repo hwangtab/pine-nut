@@ -8,9 +8,9 @@ export function EnglishNumbersSection() {
     <EditableList
       contentKey="en.numbers.stats"
       defaultItems={[
-        { number: "7+", label: "Years of resistance" },
+        { number: "8", label: "Years of resistance" },
         { number: "690+", label: "Weekly protests held" },
-        { number: "140+", label: "Organizations in solidarity" },
+        { number: "148+", label: "Organizations in solidarity" },
         { number: "110K+", label: "Pine nut trees at risk" },
       ]}
       page="en"

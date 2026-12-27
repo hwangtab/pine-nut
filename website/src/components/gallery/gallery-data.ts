@@ -98,6 +98,22 @@ export const defaultStrugglePhotos = [
     description:
       "'댐 2개 양수발전소가 관광자원? 아무도 믿지 않을 거짓말!' 풍천리 마을 플래카드",
   },
+  {
+    id: "16",
+    title: "하부댐 예정지 벌목 재개 (2026.12)",
+    url: "https://hxcoeowfjanltwrsqhyz.supabase.co/storage/v1/object/public/images/press/20261215-logging-khan.jpg",
+    credit: "공동대책위 제공 / 경향신문",
+    description:
+      "2026년 12월 14일 하부댐 예정지 인근에서 잣나무들이 베어져 쓰러져 있다.",
+  },
+  {
+    id: "17",
+    title: "벌목 뒤 남은 잣나무 숲 (2026.12)",
+    url: "https://hxcoeowfjanltwrsqhyz.supabase.co/storage/v1/object/public/images/press/20261215-logging-pressian.jpg",
+    credit: "프레시안",
+    description:
+      "하부댐 예정지 인근 벌목 현장. 베어낸 나무 사이로 잣나무들이 남아 있다.",
+  },
 ];
 
 export const defaultSolidarityPhotos = [
@@ -140,6 +156,14 @@ export const defaultSolidarityPhotos = [
     credit: "풍천리양수발전소반대대책위 / 프레시안",
     description:
       "672차 강원생명평화기도회 및 양수발전소·송전탑 백지화 결의대회",
+  },
+  {
+    id: "18",
+    title: "홍천군청 앞 기자회견 (2026.12)",
+    url: "https://hxcoeowfjanltwrsqhyz.supabase.co/storage/v1/object/public/images/press/20261216-county-press-conference-yna.jpg",
+    credit: "강원공동행동 제공 / 연합뉴스",
+    description:
+      "2026년 12월 16일 홍천군청 앞에서 열린 강원각계시민사회 긴급 기자회견. '한수원은 벌목과 착공을 중단하라'는 현수막이 걸려 있다.",
   },
 ];
 
@@ -189,6 +213,20 @@ export const englishStrugglePhotos = [
     credit: "Newsis",
     description: "Residents confronting police at Hongcheon County Hall in July 2024.",
   },
+  {
+    id: "16",
+    title: "Logging resumes at the lower dam site (Dec 2026)",
+    url: "https://hxcoeowfjanltwrsqhyz.supabase.co/storage/v1/object/public/images/press/20261215-logging-khan.jpg",
+    credit: "Joint opposition committee / Kyunghyang Shinmun",
+    description: "Felled pine trees near the planned lower dam site on December 14, 2026.",
+  },
+  {
+    id: "17",
+    title: "Pines left standing after logging (Dec 2026)",
+    url: "https://hxcoeowfjanltwrsqhyz.supabase.co/storage/v1/object/public/images/press/20261215-logging-pressian.jpg",
+    credit: "Pressian",
+    description: "A logged slope near the lower dam site, with standing pines behind it.",
+  },
 ];
 
 export const englishSolidarityPhotos = [
@@ -212,6 +250,14 @@ export const englishSolidarityPhotos = [
     url: "https://hxcoeowfjanltwrsqhyz.supabase.co/storage/v1/object/public/images/press/ie003535383_std.jpg",
     credit: "OhmyNews",
     description: "National supporters joining the residents in solidarity.",
+  },
+  {
+    id: "18",
+    title: "Emergency press conference at Hongcheon County Hall (Dec 2026)",
+    url: "https://hxcoeowfjanltwrsqhyz.supabase.co/storage/v1/object/public/images/press/20261216-county-press-conference-yna.jpg",
+    credit: "Gangwon Action Coalition / Yonhap News",
+    description:
+      "Civic groups and residents at Hongcheon County Hall on December 16, 2026, demanding a halt to logging and construction.",
   },
 ];
 

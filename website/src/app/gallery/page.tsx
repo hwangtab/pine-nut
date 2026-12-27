@@ -83,7 +83,7 @@ export default function GalleryPage() {
               titleKey="gallery.struggle.title"
               titleDefault="투쟁의 현장"
               descriptionKey="gallery.struggle.description"
-              descriptionDefault="2019년부터 8년째 매주 이어온 정기 집회, 690여 차의 기록. 60~80대 어르신들이 마을을 지키기 위해 걸어온 길입니다."
+              descriptionDefault="2019년부터 8년째 매주 이어온 정기 집회, 690여 차의 기록. 그리고 2026년 12월, 하부댐 예정지에서 잣나무가 베이기 시작했습니다."
               section="struggle"
               defaultItems={defaultStrugglePhotos}
               indexOffset={defaultBeautyPhotos.length}
