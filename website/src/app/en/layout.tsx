@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   // 적용되면 접미사가 두 번 붙는다("… — Save Pungcheon-ri | Save Pungcheon-ri").
   title: "Save Pungcheon-ri — Stop the Pumped-Storage Plant",
   description:
-    "Residents of Pungcheon-ri, Hongcheon County, Gangwon Province have opposed a pumped-storage hydroelectric plant for eight years — about 690 weekly protests to protect their homes, forests, and livelihoods.",
+    "Residents of Pungcheon-ri, Hongcheon County, Gangwon Province have opposed a pumped-storage hydroelectric power plant for eight years — about 690 weekly protests to protect their homes, forests, and livelihoods.",
   openGraph: {
     title: "Save Pungcheon-ri — Stop the Pumped-Storage Plant",
     description:

@@ -6,6 +6,7 @@ import ShareButtons from "@/components/ShareButtons";
 import UtilityHeader from "@/components/UtilityHeader";
 import type { Metadata } from "next";
 import { OG_SITE, localeAlternates } from "@/lib/seo-alternates";
+import { SITE_URL } from "@/lib/site-config";
 import { EditableLink, EditableText } from "@/components/editable";
 import LinkifiedText from "@/components/news-list/LinkifiedText";
 
@@ -95,8 +96,31 @@ export default async function NewsDetailPage({
     day: "numeric",
   });
 
+  const newsArticleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: item.title,
+    description: item.summary,
+    datePublished: item.date,
+    dateModified: item.date,
+    inLanguage: "ko",
+    articleSection: item.category,
+    image: item.thumbnailUrl ? [item.thumbnailUrl] : undefined,
+    author: { "@type": "Organization", name: item.sourceName || "풍천리를 지켜주세요" },
+    publisher: {
+      "@type": "Organization",
+      name: "풍천리를 지켜주세요",
+      url: SITE_URL,
+    },
+    mainEntityOfPage: `${SITE_URL}/news/${encodeURIComponent(item.slug)}`,
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-[var(--color-bg)] to-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(newsArticleJsonLd) }}
+      />
       <UtilityHeader
         title={item.title}
         subtitle={item.summary}

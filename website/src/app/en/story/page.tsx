@@ -6,6 +6,7 @@ import {
   EnglishStoryDemandsSection,
   EnglishStoryReasonsSection,
   EnglishStoryTransportSection,
+  EnglishStoryOfficialPositionSection,
 } from "./EnglishStorySectionsClient";
 
 export const metadata: Metadata = {
@@ -63,7 +64,7 @@ The area is also habitat for endangered wildlife including the goral, black wood
         <div className="max-w-3xl mx-auto">
           <EditableText
             contentKey="en.storyPage.plant.heading"
-            defaultValue="What is the pumped-storage plant?"
+            defaultValue="What is the pumped-storage power plant?"
             as="h2"
             page="en/story"
             section="plant"
@@ -71,11 +72,11 @@ The area is also habitat for endangered wildlife including the goral, black wood
           />
           <EditableRichText
             contentKey="en.storyPage.plant.body"
-            defaultValue={`The project is a 600MW pumped-storage hydroelectric plant proposed by Korea Hydro & Nuclear Power (KHNP), consisting of two 300MW units. It would build upper and lower reservoirs, pump water uphill when electricity demand is low, and release it to generate electricity when demand rises.
+            defaultValue={`The project is a 600MW pumped-storage power plant being built by Korea Hydro & Nuclear Power (KHNP), consisting of two 300MW units. It builds upper and lower reservoirs, pumps water uphill when electricity demand is low, and releases it to generate electricity when demand rises.
 
-The total project cost is about 1.5863 trillion KRW, covering roughly 153 hectares. Construction has been assigned to the Daewoo E&C consortium.
+The total project cost is about 1.7429 trillion KRW, covering roughly 153 hectares. Construction was awarded to the Daewoo E&C consortium. Main construction began in January 2026, and on December 14, 2026 KHNP resumed logging at the planned lower dam site.
 
-Hongcheon County applied to host the plant in 2019, after which KHNP selected Pungcheon-ri as a candidate site. If built as planned, 51 households would face submersion and relocation, while large areas of pine forest would be uprooted and mountain streams would be transformed.`}
+Hongcheon County applied to host the plant in 2019, after which KHNP selected Pungcheon-ri as a candidate site. The environmental impact assessment estimated 111,999 trees would be felled — 49,739 of them pines — and 51 households face submersion and relocation, while mountain streams would be transformed.`}
             page="en/story"
             section="plant"
             renderMode="paragraphs"
@@ -87,6 +88,7 @@ Hongcheon County applied to host the plant in 2019, after which KHNP selected Pu
       <EnglishStoryReasonsSection />
       <EnglishStoryBattleSection />
       <EnglishStoryDemandsSection />
+      <EnglishStoryOfficialPositionSection />
 
       <section className="py-20 md:py-28 px-4 sm:px-6 bg-[var(--color-bg)]">
         <div className="max-w-3xl mx-auto">

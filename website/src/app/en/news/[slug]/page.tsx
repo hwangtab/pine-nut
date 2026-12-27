@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { OG_SITE_EN_BASE } from "@/lib/i18n/seo-en";
+import { SITE_URL } from "@/lib/site-config";
 import ShareButtons from "@/components/ShareButtons";
 import UtilityHeader from "@/components/UtilityHeader";
 import { EditableLink, EditableText } from "@/components/editable";
@@ -116,8 +117,27 @@ export default async function EnglishNewsDetailPage({
     },
   );
 
+  const newsArticleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: translatedItem.title,
+    description: translatedItem.summary,
+    datePublished: translatedItem.date,
+    dateModified: translatedItem.date,
+    inLanguage: "en",
+    articleSection: translatedItem.category,
+    image: translatedItem.thumbnailUrl ? [translatedItem.thumbnailUrl] : undefined,
+    author: { "@type": "Organization", name: translatedItem.sourceName || "Save Pungcheon-ri" },
+    publisher: { "@type": "Organization", name: "Save Pungcheon-ri", url: SITE_URL },
+    mainEntityOfPage: `${SITE_URL}/en/news/${encodeURIComponent(translatedItem.slug)}`,
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-[var(--color-bg)] to-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(newsArticleJsonLd) }}
+      />
       <UtilityHeader
         title={translatedItem.title}
         subtitle={translatedItem.summary}

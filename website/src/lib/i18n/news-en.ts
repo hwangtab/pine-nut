@@ -43,7 +43,7 @@ const newsTranslations: Record<string, EnglishNewsTranslation> = {
   "pressian-elderly-residents-criminal-records": {
     title: "Why Did Elderly Pungcheon-ri Residents End Up with Criminal Records?",
     summary:
-      "Seven residents in their 60s to 80s were indicted for refusing to leave during their opposition to the pumped-storage plant, and prosecutors sought fines of 2 to 3 million KRW.",
+      "Seven residents in their 60s to 80s were indicted for refusing to leave during their opposition to the pumped-storage power plant, and prosecutors sought fines of 2 to 3 million KRW.",
     content: `Seven elderly residents of Pungcheon-ri, Hongcheon County, who have opposed the pumped-storage power plant, were indicted on charges of refusing to vacate and are now standing trial. Prosecutors requested fines ranging from 2 to 3 million KRW.
 
 These residents, aged from their 60s to 80s, are the same villagers who have held weekly protests since 2019 demanding the cancellation of the project. After spending their entire lives with the pine nut forest, they now face criminal punishment simply for trying to defend the land that sustained them.
@@ -94,7 +94,7 @@ More than 140 civic and environmental organizations have formed solidarity netwo
       "Residents say they are fighting to protect an old-growth pine nut forest, endangered wildlife habitat, and the village community built around it.",
     content: `Pungcheon-ri is home to a pine nut forest more than a century old. The forest is not only the basis of local livelihoods through pine nut harvesting but also habitat for endangered wildlife such as the goral.
 
-Residents warn that if the pumped-storage plant is built, large sections of the forest will be destroyed and construction noise, vibration, and dust will severely affect everyday life and health. They point out that even before full construction, 2,256 pine trees were already felled during relocation road works.
+Residents warn that if the pumped-storage power plant is built, large sections of the forest will be destroyed and construction noise, vibration, and dust will severely affect everyday life and health. They point out that even before full construction, 2,256 pine trees were already felled during relocation road works.
 
 For villagers, the pine forest is not scenery. It is life itself. Their culture of pine nut gathering and the bonds of the community were formed around these trees. This report highlights that the struggle is not a simple NIMBY reaction but a fight to protect ecology, livelihood, and community.`,
     category: "Press Coverage",
@@ -103,7 +103,7 @@ For villagers, the pine forest is not scenery. It is life itself. Their culture 
     title: "A Village Festival for Residents Fighting the Pumped-Storage Plant",
     summary:
       "After years of struggle, residents held a concert and village gathering in the pine forest to heal and reaffirm community ties.",
-    content: `On July 12, 2025, residents of Pungcheon-ri held a concert and village festival in the pine forest. After more than seven years of resisting the pumped-storage plant, the gathering became a rare moment to set down the burden of struggle and share time together.
+    content: `On July 12, 2025, residents of Pungcheon-ri held a concert and village festival in the pine forest. After more than seven years of resisting the pumped-storage power plant, the gathering became a rare moment to set down the burden of struggle and share time together.
 
 Residents were joined by activists and supporters from around the country. Music filled the forest, and the protest site briefly transformed into a space of healing and solidarity.
 
@@ -158,7 +158,7 @@ By listening directly to residents and seeing the pine forest themselves, the yo
     title: "The Forest Is Cut Again After Eight Years of Opposition: Logging Resumes at the Pungcheon-ri Site",
     summary:
       "KHNP resumed felling pine trees near the planned lower dam site before dawn on December 14. The joint committee suspected that dam construction itself had begun and condemned the move.",
-    content: `Logging resumed on December 14 at the site of the Hongcheon Pungcheon-ri pumped-storage plant, drawing outrage from residents and environmental groups. According to the joint committee for cancelling the project, pine trees were felled before dawn near the planned lower dam site. The committee suspected that work had moved beyond the relocation road to the dam itself.
+    content: `Logging resumed on December 14 at the site of the Hongcheon Pungcheon-ri pumped-storage power plant, drawing outrage from residents and environmental groups. According to the joint committee for cancelling the project, pine trees were felled before dawn near the planned lower dam site. The committee suspected that work had moved beyond the relocation road to the dam itself.
 
 Residents, farmers' associations, labor groups, religious organizations and environmental groups issued statements in protest. The Hongcheon joint council said that 95 percent of villagers had signed a statement of opposition and held about 690 protests, yet their will had still not been accepted, and condemned the logging. The Hongcheon Farmers' Association said Pungcheon-ri would be submerged and more than 110,000 trees cut down, and demanded an immediate halt to logging and construction.
 
@@ -191,7 +191,7 @@ Chuncheon Action Solidarity criticized the government and KHNP for destroying re
     title: "\"Does Pungcheon-ri Belong to the President or the Minister?\" Resistance Grows as Construction Resumes",
     summary:
       "After logging resumed, resistance from residents and civil society intensified. KHNP said it would finish the logging by the end of December.",
-    content: `As full-scale logging began in Pungcheon-ri, where residents have opposed the pumped-storage plant for eight years, resistance from villagers and civil society is growing.
+    content: `As full-scale logging began in Pungcheon-ri, where residents have opposed the pumped-storage power plant for eight years, resistance from villagers and civil society is growing.
 
 KHNP resumed logging on the morning of December 18 at the planned lower dam site. Work had briefly stopped on December 14 when residents and the opposition committee strongly protested after discovering it, but full logging began again on December 18. KHNP said it would complete all related logging by the end of the month.
 
@@ -202,7 +202,7 @@ At the presidential office in Seoul the same day, Christian groups held a press 
     title: "Surprise Logging at Pungcheon-ri Site: Residents and Churches Escalate Fight for Cancellation",
     summary:
       "The Gangwon Christian Council and other groups held an emergency press conference in front of the presidential office on December 18, demanding an immediate halt to logging and cancellation of the plant.",
-    content: `Residents of Pungcheon-ri and church groups, who have opposed the pumped-storage plant in Hongcheon, held an emergency press conference in front of the presidential office on December 18 and demanded an immediate halt to logging and cancellation of the project.
+    content: `Residents of Pungcheon-ri and church groups, who have opposed the pumped-storage power plant in Hongcheon, held an emergency press conference in front of the presidential office on December 18 and demanded an immediate halt to logging and cancellation of the project.
 
 The Gangwon Christian Council, the group With Those Who Suffer, and the Pungcheon-ri opposition committee criticized the government for forcing logging on the forest and ecosystem it should protect. They called for the logging to stop and for the entire project to be cancelled.`,
     category: "Press Coverage",
@@ -211,7 +211,7 @@ The Gangwon Christian Council, the group With Those Who Suffer, and the Pungcheo
     title: "Minister Says No Illegality Found at Pungcheon-ri Plant; Construction Set to Resume",
     summary:
       "On August 5, Minister Kim Seong-hwan told residents he could not find illegality sufficient to stop construction, according to reports.",
-    content: `Minister Kim Seong-hwan met residents opposing the Pungcheon-ri pumped-storage plant on August 5 and said he could not confirm any illegality that would justify halting construction, according to reports.
+    content: `Minister Kim Seong-hwan met residents opposing the Pungcheon-ri pumped-storage power plant on August 5 and said he could not confirm any illegality that would justify halting construction, according to reports.
 
 The minister had visited Pungcheon-ri on July 4 and asked KHNP to pause work for a month while procedural concerns were reviewed, but within a month the government concluded that construction should resume. It judged that there was no procedural defect or illegality serious enough to stop the project, and that halting it would leave nearly 300 billion KRW in sunk costs.
 
@@ -221,8 +221,8 @@ Residents, who have demanded cancellation for eight years, responded strongly.`,
   "news-2026-07-04-mzq0c5": {
     title: "Minister Kim Seong-hwan: \"We Will Examine Alleged Illegality\" — Asks for One-Month Halt to Hongcheon Plant Work",
     summary:
-      "Minister Kim Seong-hwan visited Pungcheon-ri on July 4 and ordered a temporary halt to work on the pumped-storage plant, saying he would look into whether the approval process broke the law.",
-    content: `Minister Kim Seong-hwan visited Pungcheon-ri in Hongcheon on July 4 and called for a temporary halt to construction of the pumped-storage plant. "I will examine whether there were any illegal acts in the process," he said.
+      "Minister Kim Seong-hwan visited Pungcheon-ri on July 4 and ordered a temporary halt to work on the pumped-storage power plant, saying he would look into whether the approval process broke the law.",
+    content: `Minister Kim Seong-hwan visited Pungcheon-ri in Hongcheon on July 4 and called for a temporary halt to construction of the pumped-storage power plant. "I will examine whether there were any illegal acts in the process," he said.
 
 The minister met about 80 residents at the Pungcheon-ri village hall that morning, after visiting the site where the lower reservoir would submerge the village. He asked KHNP, the project operator, to suspend construction for one month while the legality of the site-selection process is reviewed, and promised to explain the results to residents a month later.
 
@@ -237,7 +237,7 @@ Chae Hyo-jeong, a Green Party official, said the site the minister visited was o
     title: "Minister Asks for One-Month Halt to Hongcheon Plant to Examine Alleged Illegality",
     summary:
       "Minister Kim Seong-hwan visited the Pungcheon-ri village hall on July 4, said the site did not seem suitable for the plant, and asked for construction to stop for a month while procedures are checked.",
-    content: `Minister Kim Seong-hwan visited the Pungcheon-ri village hall in Hwacheon-myeon on July 4, inspected the construction site, and told residents that the location did not seem suitable for a pumped-storage plant. He said that even a minister could not halt a project that had already advanced so far, but that he would examine whether there were illegal acts from the start of the project, and asked for construction to stop for one month while the process is reviewed. He promised to announce the results to residents a month later.
+    content: `Minister Kim Seong-hwan visited the Pungcheon-ri village hall in Hwacheon-myeon on July 4, inspected the construction site, and told residents that the location did not seem suitable for a pumped-storage power plant. He said that even a minister could not halt a project that had already advanced so far, but that he would examine whether there were illegal acts from the start of the project, and asked for construction to stop for one month while the process is reviewed. He promised to announce the results to residents a month later.
 
 Residents said the project should never have been pursued, pointing to the sudden downgrading of a Grade 1 ecological site to Grade 2 or 3, and to plans to cut about 120,000 old trees, including century-old pines, destroying habitat for endangered species. They also said residents had been deceived over a promised water supply and over the 2019 bid, which they had not known about.
 
@@ -248,7 +248,7 @@ Residents have held weekly rallies in front of the county office demanding cance
     title: "Hongcheon Plant Work Halted — Climate Ministry Says It Will Review Alleged Illegality for a Month",
     summary:
       "Minister Kim Seong-hwan visited the Hongcheon site on July 4 and met residents who oppose the plant, saying construction would stop for a month while procedural concerns are examined.",
-    content: `The Hongcheon pumped-storage plant is set to be halted for a month. The ministry in charge said, in light of opposition from residents and civic groups, that it would spend a month checking whether procedures were unlawful.
+    content: `The Hongcheon pumped-storage power plant is set to be halted for a month. The ministry in charge said, in light of opposition from residents and civic groups, that it would spend a month checking whether procedures were unlawful.
 
 Minister Kim Seong-hwan visited Pungcheon-ri in Hwacheon-myeon on the morning of July 4 with KHNP president Kim Hoe-cheon, inspected the construction site, and met residents who demand cancellation for about two hours. Residents said the county applied to host the project in 2019 despite strong opposition, and that lowering a Grade 1 ecological area to Grade 2 and other environmental review issues showed procedural illegality, so work should stop now.
 
@@ -274,7 +274,7 @@ Park Seong-yul, head of the opposition committee, called on the county to use it
     title: "Why Residents Gather at the Hongcheon Pumped-Storage Site",
     summary:
       "A Chuncheon MBC broadcast from July 16, 2026, following the 705th Gangwon Life and Peace Prayer Meeting and the 19th \"We Are Trees\" action, capturing the pain of residents who have fought the plant for eight years.",
-    content: `This is a Chuncheon MBC broadcast from July 16, 2026, following the 705th Gangwon Life and Peace Prayer Meeting and the 19th "We Are Trees" action. It captures the pain of residents who have struggled against the pumped-storage plant for eight years. The video opens with an investigative report on Pungcheon-ri.`,
+    content: `This is a Chuncheon MBC broadcast from July 16, 2026, following the 705th Gangwon Life and Peace Prayer Meeting and the 19th "We Are Trees" action. It captures the pain of residents who have struggled against the pumped-storage power plant for eight years. The video opens with an investigative report on Pungcheon-ri.`,
     category: "Press Coverage",
   },
   "news-2026-07-16-imtmn6": {
@@ -296,7 +296,7 @@ Choi Hyung-mi is a scholar of women's studies and author of a book on Vandana Sh
       "A video from Saeal Media asking whether Minister Kim Seong-hwan takes the residents' eight-year struggle lightly, after he disappointed them following his July 4 visit.",
     content: `https://youtu.be/l_vkkHb-nx0?si=hY8CwVTv1L8VryFX
 
-On July 4, Minister Kim Seong-hwan visited residents of Pungcheon-ri, Hongcheon, who have fought the pumped-storage plant for eight years to protect the pine nut forest. At the meeting, the minister said the area seemed unsuitable for the plant and promised to examine for a month whether the project process involved illegality.
+On July 4, Minister Kim Seong-hwan visited residents of Pungcheon-ri, Hongcheon, who have fought the pumped-storage power plant for eight years to protect the pine nut forest. At the meeting, the minister said the area seemed unsuitable for the plant and promised to examine for a month whether the project process involved illegality.
 
 Residents took great comfort in his words and waited a month with high expectations. But on August 5, when he met them again at the Han River Flood Control Office, the minister disappointed them, shocking the residents. Saeal Media's video records the two meetings and the residents and supporters who deepened their resolve despite the minister's betrayal.`,
     category: "Press Coverage",

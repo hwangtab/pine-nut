@@ -312,6 +312,8 @@ export const newsItems: NewsItem[] = [
     category: "언론보도",
     sourceUrl: "https://nocutnews.co.kr/news/6625171",
     sourceName: "노컷뉴스",
+    thumbnailUrl:
+      "https://hxcoeowfjanltwrsqhyz.supabase.co/storage/v1/object/public/images/news/20261218-nocut-christian-press-conference.jpg"
   },
   {
     id: 36,
@@ -434,6 +436,8 @@ export const newsItems: NewsItem[] = [
     sourceUrl:
       "https://kwnews.co.kr/article/20260704500286",
     sourceName: "강원일보",
+    thumbnailUrl:
+      "https://hxcoeowfjanltwrsqhyz.supabase.co/storage/v1/object/public/images/news/20260704-kwnews-construction-halt.jpg"
   },
   {
     id: 40,
@@ -507,6 +511,8 @@ export const newsItems: NewsItem[] = [
     sourceUrl:
       "https://youtu.be/GTG3h0peq0c?si=-adSSpriUXu5rJhT",
     sourceName: "춘천MBC",
+    thumbnailUrl:
+      "https://hxcoeowfjanltwrsqhyz.supabase.co/storage/v1/object/public/images/news/20260716-chuncheon-mbc-youtube.jpg"
   },
   {
     id: 42,
@@ -615,5 +621,7 @@ export const newsItems: NewsItem[] = [
     sourceUrl:
       "https://l.facebook.com/l.php?u=https%3A%2F%2Fyoutu.be%2Fl_vkkHb-nx0%3Fsi%3DhY8CwVTv1L8VryFX%26fbclid%3DIwcGRvZgVleHRuA2FlbQIxMABicmlkETFnOVoyR1ZEdUFDc3RicU1sc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHmYUjtRghFQoXJ0mnz4CbckbO1gShIdIsrEddSK4CyeNggc6qmEpkpOyoYGf_aem_oQNDaiznQsuB2I1OV7pi3g&h=AUCtghb6QR5is1kGweKYetdt2cpJxiHD7siiOIddPJgd5yEYeFIPkhxOk5sJIl4zHYEVRf4pfCAOa1nGAYIWOKjl6ND4zWu-CazI-RFfBKq5fBUM7iVYkN_vxUdGDmD4DGLjoBF7EMHy3y_bVg&__tn__=-UK-R&c[0]=AUBbBTknlUtG6HoeZu9vZlBNAq9HIzt-tZt1u-ZXeEf9Rs0qPhPwI0EJMcaG9G4LCCiFX2ZQrPVvd2J-74mxzbcvYZd6AA2KF_WC5lnE7U4R1UTSQv8fHt9s4yPBdxY735LWAhqVvCaeMskPGrlvbLNDvbtQHZdGw6cnowXjtul_fYE3g0ZtpWiBkggx73L3RSGqB9IfpD0nDXnfEn1Us7PIlGCD",
     sourceName: "새알미디어",
+    thumbnailUrl:
+      "https://hxcoeowfjanltwrsqhyz.supabase.co/storage/v1/object/public/images/news/20260820-saeal-media-youtube.jpg"
   },
 ];

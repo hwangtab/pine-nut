@@ -11,7 +11,7 @@ const factSheetData = [
   { label: "Main contractor", value: "Daewoo E&C consortium" },
   { label: "Plant size", value: "600MW (300MW x 2 units)" },
   { label: "Project area", value: "1,530,279 square meters (about 153 hectares)" },
-  { label: "Total budget", value: "1.5863 trillion KRW" },
+  { label: "Total budget", value: "1.7429 trillion KRW" },
   { label: "Trees at risk", value: "111,999 trees (49,739 pines)" },
   { label: "Pine forest", value: "1,800 hectares, designated as one of Korea's Top 100 Forests" },
   { label: "Households affected", value: "51 households" },

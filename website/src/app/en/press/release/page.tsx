@@ -42,7 +42,7 @@ export default function EnglishPressReleasePage() {
       <div className="no-print">
         <UtilityHeader
           title={<EditableText contentKey="en.press.release.header.title" defaultValue="Press Release" as="span" page="en/press" section="release" />}
-          subtitle={<EditableText contentKey="en.press.release.header.subtitle" defaultValue="Residents of Pungcheon-ri call for the cancellation of the pumped-storage plant" as="span" page="en/press" section="release" />}
+          subtitle={<EditableText contentKey="en.press.release.header.subtitle" defaultValue="Residents of Pungcheon-ri call for the cancellation of the pumped-storage power plant" as="span" page="en/press" section="release" />}
           eyebrow={<EditableText contentKey="en.press.release.header.eyebrow" defaultValue="Press Release" as="span" page="en/press" section="release" />}
           tone="slate"
         />
@@ -96,7 +96,7 @@ export default function EnglishPressReleasePage() {
           <div>
             <h2 className="text-lg font-bold text-[var(--color-text)] mb-3">Project Overview</h2>
             <p className="text-base text-[var(--color-text-muted)] leading-relaxed">
-              The Hongcheon pumped-storage plant is a 600MW project proposed by KHNP in Pungcheon-ri, with a total budget of about 1.5863 trillion KRW and a footprint of roughly 153 hectares. Construction is assigned to the Daewoo E&C consortium.
+              The Hongcheon pumped-storage power plant is a 600MW project proposed by KHNP in Pungcheon-ri, with a total budget of about 1.7429 trillion KRW and a footprint of roughly 153 hectares. Construction is assigned to the Daewoo E&C consortium.
             </p>
           </div>
 

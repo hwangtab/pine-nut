@@ -5,4 +5,5 @@ export {
   StoryDemandsSection,
   StoryReasonsSection,
   StoryTransportSection,
+  StoryOfficialPositionSection,
 } from "@/components/story";

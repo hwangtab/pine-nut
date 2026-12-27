@@ -69,7 +69,7 @@ const timelineTranslations: Record<number, EnglishTimelineTranslation> = {
     description:
       "Villagers formally created the Pungcheon-ri Pumped-Storage Opposition Committee and launched weekly demonstrations, marking the beginning of a struggle now in its eighth year.",
     category: "Protest",
-    imageAlt: "Pungcheon-ri residents protesting the pumped-storage plant in 2019",
+    imageAlt: "Pungcheon-ri residents protesting the pumped-storage power plant in 2019",
   },
   6: {
     date: "May 2021",
@@ -103,7 +103,7 @@ const timelineTranslations: Record<number, EnglishTimelineTranslation> = {
     date: "May 2023",
     title: "Planned Project Zone Officially Designated",
     description:
-      "The planned project zone for the Hongcheon pumped-storage plant was officially designated and announced, escalating residents' opposition.",
+      "The planned project zone for the Hongcheon pumped-storage power plant was officially designated and announced, escalating residents' opposition.",
     category: "Legal",
   },
   11: {
@@ -179,7 +179,7 @@ const timelineTranslations: Record<number, EnglishTimelineTranslation> = {
     date: "January 2026",
     title: "Main Construction Begins — An 84-Month Project",
     description:
-      "In January 2026, main construction on the Hongcheon pumped-storage plant began. Work is now expanding beyond the relocation road into the dam sites, threatening irreversible change to the village and the surrounding forest.",
+      "In January 2026, main construction on the Hongcheon pumped-storage power plant began. Work is now expanding beyond the relocation road into the dam sites, threatening irreversible change to the village and the surrounding forest.",
     category: "Other",
   },
   23: {
@@ -200,7 +200,7 @@ const timelineTranslations: Record<number, EnglishTimelineTranslation> = {
     date: "November 2026",
     title: "623 Artists and Cultural Workers and 126 Citizens — 748 People — Call for Cancellation",
     description:
-      "A total of 748 people — 623 artists and cultural workers and 126 citizens — issued a joint statement calling for the cancellation of the Pungcheon-ri pumped-storage plant and delivered it to the presidential office.",
+      "A total of 748 people — 623 artists and cultural workers and 126 citizens — issued a joint statement calling for the cancellation of the Pungcheon-ri pumped-storage power plant and delivered it to the presidential office.",
     category: "Solidarity",
   },
   26: {

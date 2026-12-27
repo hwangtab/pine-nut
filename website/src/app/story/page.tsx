@@ -14,6 +14,7 @@ import {
   StoryDemandsSection,
   StoryReasonsSection,
   StoryTransportSection,
+  StoryOfficialPositionSection,
 } from "./StorySectionsClient";
 
 export const metadata: Metadata = {
@@ -30,6 +31,7 @@ const STORY_SECTION_ORDER = [
   "reasons",
   "battle",
   "demands",
+  "official",
   "video",
   "location",
   "cta",
@@ -139,6 +141,16 @@ export default function StoryPage() {
         defaultClassName=""
       >
         <StoryDemandsSection />
+      </ManagedSection>
+
+      <ManagedSection
+        page="story"
+        sectionId="official"
+        visibilityContentKey="story.official.visibility"
+        section="official"
+        defaultClassName=""
+      >
+        <StoryOfficialPositionSection />
       </ManagedSection>
 
       <ManagedSection
