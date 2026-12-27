@@ -11,7 +11,7 @@ export function EnglishNumbersSection() {
         { number: "8", label: "Years of resistance" },
         { number: "690+", label: "Weekly protests held" },
         { number: "148+", label: "Organizations in solidarity" },
-        { number: "110K+", label: "Pine nut trees at risk" },
+        { number: "111,999", label: "Trees at risk (49,739 pines)" },
       ]}
       page="en"
       section="numbers"
@@ -48,7 +48,7 @@ export function EnglishStakeSection() {
         {
           title: "Ecological Destruction",
           description:
-            "~110,000 pine nut trees slated for felling across 153 hectares. A 1,800-hectare \"Top 100 Forest\" — home to the goral (natural monument), black woodpecker, and otter — faces permanent destruction.",
+            "111,999 trees, including 49,739 pines, slated for felling across 153 hectares. A 1,800-hectare \"Top 100 Forest\" — home to the goral (natural monument), black woodpecker, and otter — faces permanent destruction.",
         },
         {
           title: "Livelihood Loss",

@@ -20,7 +20,7 @@ export function EnglishStoryReasonsSection() {
             {
               title: "Ecological destruction",
               description:
-                "111,999 pine trees are slated to be felled. On December 14, 2026, logging resumed at the planned lower dam site. The 1,800-hectare pine nut forest and habitat for the goral, black woodpecker, and otter would be lost.",
+                "111,999 trees, including 49,739 pines, are slated to be felled. On December 14, 2026, logging resumed at the planned lower dam site. The 1,800-hectare pine nut forest and habitat for the goral, black woodpecker, and otter would be lost.",
               color: "forest",
               icon: "sparkle",
             },

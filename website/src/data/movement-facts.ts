@@ -21,7 +21,10 @@ export const MOVEMENT = {
    */
   protestCount: "690여",
   organizations: "148",
+  /** 환경영향평가서 기준 훼손 예상 수목 전체(잣나무만 세는 숫자가 아니다). */
   treesPlanned: "11만 1,999",
+  /** 위 11만 1,999그루 가운데 잣나무. 강원도민일보 2026-11-19 기획기사 기준. */
+  pinesPlanned: "49,739",
   treesCutOnRoad: "2,256",
   households: "51",
   forestArea: "1,800",

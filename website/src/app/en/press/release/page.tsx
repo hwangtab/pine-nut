@@ -6,7 +6,7 @@ import { events } from "@/lib/analytics";
 import { EditableLink, EditableList, EditableRichText, EditableText } from "@/components/editable";
 
 const damageItems = [
-  { label: "Forest destruction", description: "A 1,800-hectare pine nut forest recognized as one of Korea's Top 100 Forests would be damaged, with about 110,000 pine trees at risk." },
+  { label: "Forest destruction", description: "A 1,800-hectare pine nut forest recognized as one of Korea's Top 100 Forests would be damaged, with 111,999 trees, including 49,739 pines, at risk." },
   { label: "Ecological loss", description: "Habitat used by the goral, black woodpecker, otter, and other species would be fragmented or destroyed." },
   { label: "Livelihood collapse", description: "Fifty-one households face submersion and relocation, while about 70% of residents rely on pine nut production." },
   { label: "Community breakup", description: "A multi-generational mountain village community would be scattered." },
@@ -139,7 +139,7 @@ export default function EnglishPressReleasePage() {
         <section className="mb-8">
           <blockquote className="border-l-4 border-[var(--color-forest)] pl-5 py-3 bg-[var(--color-bg)] rounded-r-xl">
             <p className="text-base text-[var(--color-text)] leading-relaxed italic">
-              &ldquo;We were born with this forest and have lived with it all our lives. If 110,000 pine trees are cut, our lives are being uprooted with them. We have protested about 690 times, and we will not stop now.&rdquo;
+              &ldquo;We were born with this forest and have lived with it all our lives. If 111,999 trees are cut, our lives are being uprooted with them. We have protested about 690 times, and we will not stop now.&rdquo;
             </p>
             <cite className="text-sm text-[var(--color-text-muted)] mt-2 block not-italic">Pungcheon-ri Residents Committee</cite>
           </blockquote>

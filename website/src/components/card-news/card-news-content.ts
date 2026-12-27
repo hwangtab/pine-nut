@@ -17,13 +17,13 @@ export const CARD_NEWS_TEXT = {
     card1Stats: [
       { num: "690여", label: "집회 횟수" },
       { num: "148+", label: "연대 단체" },
-      { num: "11만", label: "잣나무" },
+      { num: "11만", label: "나무" },
     ],
     card1Body: "양수발전소 건설에 맞서 마을과 자연을 지키기 위한 주민들의 기록",
-    card2Title1: "11만 그루 잣나무가",
+    card2Title1: "11만 그루 나무가",
     card2Title2: "사라집니다",
     card2Bullets: [
-      { icon: "🌲", text: "산림청 지정 100대 명품숲 파괴" },
+      { icon: "🌲", text: "잣나무 49,739그루 포함, 산림청 지정 100대 명품숲 파괴" },
       { icon: "📐", text: "1,800ha 국내 최대 잣나무 숲" },
       { icon: "🦌", text: "산양·까막딱따구리·수달 서식지 위협" },
       { icon: "⛏️", text: "153ha 산림 영구 훼손 예정" },
@@ -62,7 +62,7 @@ export const CARD_NEWS_TEXT = {
     ],
     cardTitles: [
       "8년째, 690여 차례의 외침",
-      "11만 그루 잣나무가 사라집니다",
+      "11만 그루 나무가 사라집니다",
       "70대 어르신이 전과자가 되었습니다",
       "당신도 함께해주세요",
       "풍천리 타임라인",
@@ -85,14 +85,14 @@ export const CARD_NEWS_TEXT = {
     card1Stats: [
       { num: "690+", label: "Weekly protests" },
       { num: "148+", label: "Allied groups" },
-      { num: "110K", label: "Pine trees" },
+      { num: "111,999", label: "Trees" },
     ],
     card1Body:
       "Residents have spent eight years defending their village and pine forest from a pumped-storage power plant.",
-    card2Title1: "110,000 Pine Trees",
+    card2Title1: "111,999 Trees",
     card2Title2: "Could Be Lost",
     card2Bullets: [
-      { icon: "🌲", text: "A Korea Forest Service Top 100 Forest at risk" },
+      { icon: "🌲", text: "49,739 pines among them; a Korea Forest Service Top 100 Forest at risk" },
       { icon: "📐", text: "1,800 hectares of pine nut forest" },
       { icon: "🦌", text: "Habitat for goral, black woodpecker, and otter" },
       { icon: "⛏️", text: "About 153 hectares threatened by permanent damage" },
@@ -132,7 +132,7 @@ export const CARD_NEWS_TEXT = {
     ],
     cardTitles: [
       "About 690 cries of resistance",
-      "110,000 pine trees at risk",
+      "111,999 trees at risk",
       "Elderly residents face charges",
       "Stand with Pungcheon-ri",
       "Pungcheon-ri timeline",

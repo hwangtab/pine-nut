@@ -38,4 +38,5 @@ if [ -z "$TOKEN" ] || [ "$TOKEN" = "[SENSITIVE]" ]; then
   exit 1
 fi
 
-SUPABASE_ACCESS_TOKEN="$TOKEN" exec npx --yes supabase@latest "$@"
+# Pin the CLI version so a new release cannot silently change config parsing.
+SUPABASE_ACCESS_TOKEN="$TOKEN" exec npx --yes supabase@3.8.0 "$@"

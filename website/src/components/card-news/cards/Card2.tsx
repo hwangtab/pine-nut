@@ -52,7 +52,7 @@ export function Card2({ locale }: { locale: CardNewsLocale }) {
           <div className="h-[1px] w-8 bg-[#d4a853]/50" />
           <EditableText
             contentKey={`${prefix}.cards.card2.metric`}
-            defaultValue={locale === "ko" ? "110,000" : "110,000"}
+            defaultValue={locale === "ko" ? "111,999 (잣나무 49,739)" : "111,999 (49,739 pines)"}
             as="span"
             page={page}
             section="cards"

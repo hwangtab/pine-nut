@@ -14,7 +14,7 @@ const factSheetData = [
   { label: "시설 규모", value: "600MW (300MW × 2기)" },
   { label: "사업 면적", value: "1,530,279㎡ (약 153ha)" },
   { label: "총 사업비", value: "1조 7,429억원" },
-  { label: "벌채 예정 잣나무", value: "11만 1,999그루" },
+  { label: "벌채 예정 나무", value: "11만 1,999그루 (잣나무 49,739그루 포함)" },
   { label: "잣나무 숲", value: "1,800ha (산림청 지정 '100대 명품숲')" },
   { label: "수몰·이주 가구", value: "51가구" },
   { label: "주민 생계", value: "약 70%가 잣 생산으로 생계 유지" },
@@ -34,7 +34,7 @@ const factSheetData = [
 
 const keyNumbers = [
   { number: "690여", label: "집회 횟수" },
-  { number: "11만 1,999", label: "벌채 예정 잣나무" },
+  { number: "11만 1,999", label: "벌채 예정 나무 (잣나무 49,739 포함)" },
   { number: "51", label: "수몰 가구" },
   { number: "8년째", label: "투쟁 기간" },
 ];
@@ -98,7 +98,7 @@ export default function FactsheetPage() {
 
         <PressRichCallout
           contentKey="press.factsheet.summary"
-          defaultValue="강원도 홍천군 풍천리 주민들은 2019년부터 한수원의 양수발전소 건설 계획에 맞서 8년째 투쟁하고 있습니다. 이 사업은 산림청이 지정한 '100대 명품숲'을 파괴하고, 11만 그루의 잣나무를 벌채하며, 51가구의 삶의 터전을 수몰시킵니다."
+          defaultValue="강원도 홍천군 풍천리 주민들은 2019년부터 한수원의 양수발전소 건설 계획에 맞서 8년째 투쟁하고 있습니다. 이 사업은 산림청이 지정한 '100대 명품숲'을 파괴하고, 나무 11만 1,999그루(잣나무 49,739그루 포함)를 벌채하며, 51가구의 삶의 터전을 수몰시킵니다."
           section="factsheet"
           className="text-base text-[var(--color-text)] leading-relaxed"
         />

@@ -9,7 +9,7 @@ const factSheetData = [
   { label: "Plant size", value: "600MW (300MW x 2 units)" },
   { label: "Project area", value: "1,530,279 square meters (about 153 hectares)" },
   { label: "Total budget", value: "1.5863 trillion KRW" },
-  { label: "Pine trees at risk", value: "About 110,000 trees" },
+  { label: "Trees at risk", value: "111,999 trees (49,739 pines)" },
   { label: "Pine forest", value: "1,800 hectares, designated as one of Korea's Top 100 Forests" },
   { label: "Households affected", value: "51 households facing submersion and relocation" },
   { label: "Livelihood reliance", value: "About 70% of residents rely on pine nut production" },

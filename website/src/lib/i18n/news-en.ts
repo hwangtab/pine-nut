@@ -218,6 +218,89 @@ The minister had visited Pungcheon-ri on July 4 and asked KHNP to pause work for
 Residents, who have demanded cancellation for eight years, responded strongly.`,
     category: "Press Coverage",
   },
+  "news-2026-07-04-mzq0c5": {
+    title: "Minister Kim Seong-hwan: \"We Will Examine Alleged Illegality\" — Asks for One-Month Halt to Hongcheon Plant Work",
+    summary:
+      "Minister Kim Seong-hwan visited Pungcheon-ri on July 4 and ordered a temporary halt to work on the pumped-storage plant, saying he would look into whether the approval process broke the law.",
+    content: `Minister Kim Seong-hwan visited Pungcheon-ri in Hongcheon on July 4 and called for a temporary halt to construction of the pumped-storage plant. "I will examine whether there were any illegal acts in the process," he said.
+
+The minister met about 80 residents at the Pungcheon-ri village hall that morning, after visiting the site where the lower reservoir would submerge the village. He asked KHNP, the project operator, to suspend construction for one month while the legality of the site-selection process is reviewed, and promised to explain the results to residents a month later.
+
+Residents told the minister that it was not too late to stop, and urged him to act. The Hongcheon Pungcheon-ri project is a state project worth about 1.7 trillion KRW, building a 600MW plant on a 1.53 million square metre site. Residents have opposed it for eight years since 2019, citing damage to the ecosystem and pine nut forest and a non-democratic decision process.
+
+One resident, Ahn Ok-sun (71), said the village had been split into two camps because of the plant, and asked the minister to save the trees and the forest so the community can live in harmony again. Another said the pine forest was the villagers' "lifespan and granary", and that removing their workplace was like telling them to die. Another pointed to endangered species in the area, including leopard cats, otters, martens and flying squirrels.
+
+Chae Hyo-jeong, a Green Party official, said the site the minister visited was one of massive ecological destruction, and asked why a massive construction project should cut down old-growth trees in an era of climate crisis. Park Seong-yul, head of the opposition committee, said residents had not known about the 2019 bid and that the county had promised not to proceed if residents opposed it.`,
+    category: "Press Coverage",
+  },
+  "news-2026-07-04-475ncc": {
+    title: "Minister Asks for One-Month Halt to Hongcheon Plant to Examine Alleged Illegality",
+    summary:
+      "Minister Kim Seong-hwan visited the Pungcheon-ri village hall on July 4, said the site did not seem suitable for the plant, and asked for construction to stop for a month while procedures are checked.",
+    content: `Minister Kim Seong-hwan visited the Pungcheon-ri village hall in Hwacheon-myeon on July 4, inspected the construction site, and told residents that the location did not seem suitable for a pumped-storage plant. He said that even a minister could not halt a project that had already advanced so far, but that he would examine whether there were illegal acts from the start of the project, and asked for construction to stop for one month while the process is reviewed. He promised to announce the results to residents a month later.
+
+Residents said the project should never have been pursued, pointing to the sudden downgrading of a Grade 1 ecological site to Grade 2 or 3, and to plans to cut about 120,000 old trees, including century-old pines, destroying habitat for endangered species. They also said residents had been deceived over a promised water supply and over the 2019 bid, which they had not known about.
+
+Residents have held weekly rallies in front of the county office demanding cancellation of the project.`,
+    category: "Press Coverage",
+  },
+  "news-2026-07-04-kv0t9l": {
+    title: "Hongcheon Plant Work Halted — Climate Ministry Says It Will Review Alleged Illegality for a Month",
+    summary:
+      "Minister Kim Seong-hwan visited the Hongcheon site on July 4 and met residents who oppose the plant, saying construction would stop for a month while procedural concerns are examined.",
+    content: `The Hongcheon pumped-storage plant is set to be halted for a month. The ministry in charge said, in light of opposition from residents and civic groups, that it would spend a month checking whether procedures were unlawful.
+
+Minister Kim Seong-hwan visited Pungcheon-ri in Hwacheon-myeon on the morning of July 4 with KHNP president Kim Hoe-cheon, inspected the construction site, and met residents who demand cancellation for about two hours. Residents said the county applied to host the project in 2019 despite strong opposition, and that lowering a Grade 1 ecological area to Grade 2 and other environmental review issues showed procedural illegality, so work should stop now.
+
+The minister replied that because the implementation plan had already been approved, the minister could not decide to withdraw it, but that he shared residents' concerns about environmental destruction and would halt construction for a month to examine procedural problems. KHNP and Hongcheon County said they were preparing alternatives while considering what a temporary halt would mean.`,
+    category: "Press Coverage",
+  },
+  "news-2026-07-06-vry671": {
+    title: "\"Reviewing Illegality\" — Uproar Over Halt to Hongcheon Pumped-Storage Construction",
+    summary:
+      "The climate ministry asked KHNP to suspend work for a month while the project's procedures are reviewed. Minister Kim said he would invite residents to hear the results.",
+    content: `The Ministry of Trade, Industry and Energy's order to temporarily halt the Hongcheon Pungcheon-ri pumped-storage project has opened a new phase after eight years.
+
+Minister Kim Seong-hwan visited the Pungcheon-ri village hall on July 4 and met about 80 residents and civic activists, with KHNP president Kim Hoe-cheon also present. After listening for about an hour and a half, he said he would examine whether the project procedures were unlawful within a month. He asked KHNP to pause work, including the relocation road, for a month, and promised to invite residents to government offices to explain the review's findings.
+
+"The first button seems to have been fastened wrong," the minister said. "This seems like a place where it should never have been done in the first place." He added that a legally approved procedure is not easy to reverse, even for a president.
+
+The project is worth about 1.74 trillion KRW and would build a 600MW plant on a 1.53 million square metre site by 2032. Relocation road work began in March 2024, and from this April tree felling and access road construction were under way on the plant site. Residents have opposed the project for eight years since 2019.
+
+Park Seong-yul, head of the opposition committee, called on the county to use its own authority to review the project's public interest, citing a recent case in which Hanam City rejected an electricity substation project for lack of local acceptance.`,
+    category: "Press Coverage",
+  },
+  "news-2026-07-16-frgtc2": {
+    title: "Why Residents Gather at the Hongcheon Pumped-Storage Site",
+    summary:
+      "A Chuncheon MBC broadcast from July 16, 2026, following the 705th Gangwon Life and Peace Prayer Meeting and the 19th \"We Are Trees\" action, capturing the pain of residents who have fought the plant for eight years.",
+    content: `This is a Chuncheon MBC broadcast from July 16, 2026, following the 705th Gangwon Life and Peace Prayer Meeting and the 19th "We Are Trees" action. It captures the pain of residents who have struggled against the pumped-storage plant for eight years. The video opens with an investigative report on Pungcheon-ri.`,
+    category: "Press Coverage",
+  },
+  "news-2026-07-16-imtmn6": {
+    title: "Joining the \"We Are Trees\" Campaign Against the Hongcheon Plant",
+    summary:
+      "Writer Choi Hyung-mi reflects on Pungcheon-ri as a place of learning, where a Grade 1 ecological designation acts as a brake on development.",
+    content: `People gather in Pungcheon-ri from across the country. Whenever the "We Are Trees" campaign is held, Pungcheon-ri becomes not just a village but a place of learning. To me, Pungcheon-ri is a school. It makes me see familiar things anew and ask questions again.
+
+I travel more than three hours by subway and bus to get there, but the road is rest for me. I arrived at Pungcheon-ri on June 30 and headed toward the planned upper dam site. Walking through the valley, residents told me that contractors had been moving fish from the valley for days — work costing tens of millions of KRW, described as "ecological protection". Residents smiled bitterly: "How many moved fish will survive? It is just a show." When construction proceeds, otters and freshwater snails that live only in clear water will disappear.
+
+Pastor Park Seong-yul pointed to the ridge and said the whole area is Grade 1 in ecological and natural value. "When construction began, they said this was a place that could be developed. When we strongly demanded a new survey, it was rated Grade 1. Everyone believed the plant would be stopped." Grade 1 is a brake on development: where endangered species live, vegetation is diverse, or the landscape is outstanding, conservation and restoration take priority.
+
+Choi Hyung-mi is a scholar of women's studies and author of a book on Vandana Shiva.`,
+    category: "Press Coverage",
+  },
+  "news-2026-08-20-mepc3c": {
+    title: "To Minister Kim Seong-hwan",
+    summary:
+      "A video from Saeal Media asking whether Minister Kim Seong-hwan takes the residents' eight-year struggle lightly, after he disappointed them following his July 4 visit.",
+    content: `https://youtu.be/l_vkkHb-nx0?si=hY8CwVTv1L8VryFX
+
+On July 4, Minister Kim Seong-hwan visited residents of Pungcheon-ri, Hongcheon, who have fought the pumped-storage plant for eight years to protect the pine nut forest. At the meeting, the minister said the area seemed unsuitable for the plant and promised to examine for a month whether the project process involved illegality.
+
+Residents took great comfort in his words and waited a month with high expectations. But on August 5, when he met them again at the Han River Flood Control Office, the minister disappointed them, shocking the residents. Saeal Media's video records the two meetings and the residents and supporters who deepened their resolve despite the minister's betrayal.`,
+    category: "Press Coverage",
+  },
 };
 
 export function translateNewsItemToEnglish(item: NewsItem): EnglishNewsItem {

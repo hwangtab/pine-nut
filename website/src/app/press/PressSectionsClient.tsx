@@ -9,7 +9,7 @@ const factSheetData = [
   { label: "시설 규모", value: "600MW (300MW × 2기)" },
   { label: "사업 면적", value: "1,530,279㎡ (약 153ha)" },
   { label: "총 사업비", value: "1조 7,429억원" },
-  { label: "벌채 예정 잣나무", value: "11만 1,999그루" },
+  { label: "벌채 예정 나무", value: "11만 1,999그루 (잣나무 49,739그루 포함)" },
   { label: "잣나무 숲", value: "1,800ha (산림청 지정 '100대 명품숲')" },
   { label: "수몰·이주 가구", value: "51가구" },
   { label: "주민 생계", value: "약 70%가 잣 생산으로 생계 유지" },

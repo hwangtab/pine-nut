@@ -198,9 +198,9 @@ const timelineTranslations: Record<number, EnglishTimelineTranslation> = {
   },
   25: {
     date: "November 2026",
-    title: "748 Artists and Cultural Workers Call for Cancellation",
+    title: "623 Artists and Cultural Workers and 126 Citizens — 748 People — Call for Cancellation",
     description:
-      "A total of 748 artists and cultural workers issued a joint statement calling for the cancellation of the Pungcheon-ri pumped-storage plant and delivered it to the presidential office.",
+      "A total of 748 people — 623 artists and cultural workers and 126 citizens — issued a joint statement calling for the cancellation of the Pungcheon-ri pumped-storage plant and delivered it to the presidential office.",
     category: "Solidarity",
   },
   26: {
@@ -244,6 +244,13 @@ const timelineTranslations: Record<number, EnglishTimelineTranslation> = {
     description:
       "Eight years on, weekly protests have reached about 690. As logging proceeds at the lower dam site in December 2026, 148 organizations nationwide stand in solidarity with Pungcheon-ri, turning the issue into a national question of ecology, democracy, and residents' rights.",
     category: "Solidarity",
+  },
+  22: {
+    date: "August 5, 2026",
+    title: "Minister Tells Residents He Will Press Ahead With Construction",
+    description:
+      "The Pungcheon-ri residents' committee met Minister Kim Seong-hwan, but the minister said he could not stop the project and would continue to push it forward. The government's stated grounds were that there was no clear legal defect in the process, that county-level consultation procedures had been followed, that the project could not be halted for about 300 billion KRW in sunk costs, and that the Forest Service had effectively agreed to the forest land conversion. For residents who had demanded cancellation for eight years, it was effectively a notice that construction would proceed.",
+    category: "Meetings",
   },
 };
 

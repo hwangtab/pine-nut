@@ -8,7 +8,7 @@ import PressRichCallout from "@/components/press/PressRichCallout";
 import PressSectionHeading from "@/components/press/PressSectionHeading";
 
 const damageItems = [
-  { label: "산림 파괴", description: "산림청이 '100대 명품숲'으로 지정한 1,800ha 잣나무 숲이 훼손되며, 약 11만 그루의 잣나무가 벌채될 예정" },
+  { label: "산림 파괴", description: "산림청이 '100대 명품숲'으로 지정한 1,800ha 잣나무 숲이 훼손되며, 환경영향평가서 기준 나무 11만 1,999그루(잣나무 49,739그루 포함)가 벌채될 예정" },
   { label: "생태계 파괴", description: "산양(천연기념물), 까막딱따구리, 수달 등 멸종위기종 서식지 파괴" },
   { label: "주민 생계 위협", description: "51가구가 수몰되며, 주민 약 70%가 잣 생산으로 생계를 유지하고 있어 경제적 기반이 완전히 붕괴" },
   { label: "공동체 와해", description: "수 세대에 걸쳐 형성된 마을 공동체가 소멸 위기에 처함" },
@@ -220,7 +220,7 @@ export default function PressReleasePage() {
           <blockquote className="border-l-4 border-[var(--color-forest)] pl-5 py-3 bg-[var(--color-bg)] rounded-r-xl">
             <EditableRichText
               contentKey="press.release.quote"
-              defaultValue="우리는 이 숲과 함께 태어나 이 숲과 함께 살아왔습니다. 잣나무 11만 그루가 베어지는 것은 우리의 삶이 뿌리째 뽑히는 것과 같습니다. 8년째 690여 번의 집회를 해왔고, 끝까지 싸울 것입니다."
+              defaultValue="우리는 이 숲과 함께 태어나 이 숲과 함께 살아왔습니다. 나무 11만 1,999그루가 베어지는 것은 우리의 삶이 뿌리째 뽑히는 것과 같습니다. 8년째 690여 번의 집회를 해왔고, 끝까지 싸울 것입니다."
               page="press"
               section="release"
             >

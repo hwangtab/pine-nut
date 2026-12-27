@@ -12,7 +12,7 @@ const factSheetData = [
   { label: "Plant size", value: "600MW (300MW x 2 units)" },
   { label: "Project area", value: "1,530,279 square meters (about 153 hectares)" },
   { label: "Total budget", value: "1.5863 trillion KRW" },
-  { label: "Pine trees at risk", value: "About 110,000 trees" },
+  { label: "Trees at risk", value: "111,999 trees (49,739 pines)" },
   { label: "Pine forest", value: "1,800 hectares, designated as one of Korea's Top 100 Forests" },
   { label: "Households affected", value: "51 households" },
   { label: "Livelihood reliance", value: "Around 70% of residents rely on pine nut production" },
@@ -24,7 +24,7 @@ const factSheetData = [
 
 const keyNumbers = [
   { number: "690+", label: "Weekly protests" },
-  { number: "110K", label: "Pine trees at risk" },
+  { number: "111,999", label: "Trees at risk (49,739 pines)" },
   { number: "51", label: "Households affected" },
   { number: "7+", label: "Years of resistance" },
 ];
@@ -94,7 +94,7 @@ export default function EnglishFactsheetPage() {
           <div className="bg-[var(--color-bg-warm)] rounded-xl p-5 border border-[var(--color-border)]">
             <EditableRichText
               contentKey="en.press.factsheet.summary"
-              defaultValue="Residents of Pungcheon-ri in Hongcheon County, South Korea, have resisted KHNP's pumped-storage power plant plan since 2019. The project threatens a protected 1,800-hectare pine nut forest, around 110,000 pine trees, and the homes and livelihoods of 51 households."
+              defaultValue="Residents of Pungcheon-ri in Hongcheon County, South Korea, have resisted KHNP's pumped-storage power plant plan since 2019. The project threatens a protected 1,800-hectare pine nut forest, 111,999 trees, including 49,739 pines, and the homes and livelihoods of 51 households."
               page="en/press"
               section="factsheet"
             >
