@@ -1,9 +1,11 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import Image from "next/image";
+import SongcampStamp from "@/components/songcamp/SongcampStamp";
 import type { SongcampLocale } from "@/lib/songcamp";
 
-const POSTER_CANDIDATES = ["poster.png", "poster.jpg", "poster.jpeg", "poster.webp"] as const;
+// 최적화한 JPG를 먼저 쓴다. 나중에 원본 PNG가 다시 들어와도 4MB 파일로 되돌아가지 않게 한다.
+const POSTER_CANDIDATES = ["poster.jpg", "poster.webp", "poster.png", "poster.jpeg"] as const;
 
 /** 공식 포스터가 public/images/songcamp/ 에 있으면 그 경로를, 없으면 null. */
 export function findSongcampPoster(): string | null {
@@ -22,7 +24,6 @@ const FALLBACK_COPY: Record<
     date: string;
     place: string;
     bottom: string;
-    stickers: string[];
     titleClass: string;
   }
 > = {
@@ -32,7 +33,6 @@ const FALLBACK_COPY: Record<
     date: "2027.1.9–10",
     place: "강원 홍천 풍천리",
     bottom: "신청하면 다 함께!",
-    stickers: ["FREE", "NO AUDITION", "ALL IN"],
     titleClass: "text-[3.8rem] sm:text-[4.6rem]",
   },
   en: {
@@ -41,15 +41,14 @@ const FALLBACK_COPY: Record<
     date: "JAN 9–10, 2027",
     place: "Pungcheon-ri, Hongcheon",
     bottom: "EVERYONE'S IN!",
-    stickers: ["FREE", "NO AUDITION", "ALL IN"],
-    titleClass: "text-[2rem] sm:text-[2.3rem]",
+    titleClass: "text-[2.3rem] sm:text-[2.8rem]",
   },
 };
 
 function FallbackPoster({ locale }: { locale: SongcampLocale }) {
   const copy = FALLBACK_COPY[locale];
   return (
-    <div className="relative flex aspect-[3/4] w-full flex-col overflow-hidden bg-[#FFE24A] text-[#111]">
+    <div className="relative flex aspect-[1587/2245] w-full flex-col overflow-hidden bg-[#FFE24A] text-[#111]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-35"
@@ -62,14 +61,18 @@ function FallbackPoster({ locale }: { locale: SongcampLocale }) {
       />
 
       <div className="relative flex items-center justify-between gap-2 border-b-[3px] border-[#111] bg-[#111] px-3 py-2 text-[#FFE24A]">
-        <span className="truncate font-punk-display text-[11px] tracking-[0.12em] sm:text-xs">
+        <span className="truncate font-punk-block text-[11px] uppercase tracking-[0.1em] sm:text-xs">
           {copy.top}
         </span>
         <span className="shrink-0 font-punk-marker text-sm text-[#FF4D8D]">2027</span>
       </div>
 
       <div className="relative flex flex-1 flex-col px-4 pb-4 pt-3 sm:px-5">
-        <p className={`font-punk-display leading-[0.88] tracking-[-0.02em] ${copy.titleClass}`}>
+        <p
+          className={`leading-[0.88] ${
+            locale === "en" ? "font-punk-block uppercase tracking-[0]" : "font-punk-display tracking-[-0.02em]"
+          } ${copy.titleClass}`}
+        >
           <span className="block whitespace-nowrap">{copy.titleLines[0]}</span>
           <span className="block whitespace-nowrap text-[#FFF8E8] [text-shadow:4px_4px_0_#111]">
             {copy.titleLines[1]}
@@ -123,22 +126,12 @@ function FallbackPoster({ locale }: { locale: SongcampLocale }) {
             </g>
           </svg>
 
-          <div className="absolute right-0 top-0 flex flex-col items-end gap-1.5">
-            {copy.stickers.map((sticker, index) => (
-              <span
-                key={sticker}
-                className={`border-2 border-[#111] px-2 py-0.5 font-punk-marker text-xs leading-none shadow-[2px_2px_0_#111] sm:text-sm ${
-                  index === 0
-                    ? "-rotate-3 bg-[#111] text-[#FFE24A]"
-                    : index === 1
-                      ? "rotate-2 bg-[#FFF8E8] text-[#111]"
-                      : "-rotate-1 bg-[#5CE1E6] text-[#111]"
-                }`}
-              >
-                {sticker}
-              </span>
-            ))}
-          </div>
+          <SongcampStamp
+            locale={locale}
+            className={`absolute right-0 top-0 h-20 w-20 -rotate-6 text-xs shadow-[3px_3px_0_0_#111] sm:h-24 sm:w-24 sm:text-sm ${
+              locale === "en" ? "text-[10px] sm:text-xs" : ""
+            }`}
+          />
         </div>
       </div>
 
@@ -175,7 +168,7 @@ export default function SongcampPoster({
 
   if (official) {
     return (
-      <div className="relative aspect-[3/4] w-full bg-[#111]">
+      <div className="relative aspect-[1587/2245] w-full bg-[#111]">
         <Image
           src={official}
           alt={alt}

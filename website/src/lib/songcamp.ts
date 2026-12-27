@@ -32,6 +32,12 @@ export interface SongcampOption {
   en: string;
 }
 
+/** 포스터의 원형 스탬프 — “누구나 참여 가능”. 히어로·신청서·완료 화면·OG에서 함께 쓴다. */
+export const SONGCAMP_STAMP: Record<SongcampLocale, [string, string]> = {
+  ko: ["누구나", "참여 가능"],
+  en: ["ANYONE", "CAN JOIN"],
+};
+
 export const ROLE_OPTIONS: SongcampOption[] = [
   { value: "vocal", ko: "보컬", en: "Vocals" },
   { value: "guitar", ko: "기타", en: "Guitar" },

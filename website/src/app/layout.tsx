@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Gasoek_One, Grandiflora_One, Nanum_Pen_Script, Permanent_Marker } from "next/font/google";
+import { Anton, Gasoek_One, Grandiflora_One, Nanum_Pen_Script, Permanent_Marker } from "next/font/google";
 import "./globals.css";
 import PublicShell from "@/components/PublicShell";
 
@@ -38,6 +38,13 @@ const gasoek = Gasoek_One({
 const marker = Permanent_Marker({
   weight: "400",
   variable: "--font-marker",
+  display: "swap",
+  preload: false,
+});
+// 영문 제목 전용 길쭉한 블록 서체 — 포스터의 SONG CAMP 레터링에 맞춘다.
+const anton = Anton({
+  weight: "400",
+  variable: "--font-anton",
   display: "swap",
   preload: false,
 });
@@ -92,7 +99,7 @@ export default async function RootLayout({
     // `js` 클래스를 붙이므로 서버 HTML과 className이 달라진다(이 요소 한 단계만 무시).
     <html
       lang="ko"
-      className={`${nanumPen.variable} ${grandiflora.variable} ${gasoek.variable} ${marker.variable}`}
+      className={`${nanumPen.variable} ${grandiflora.variable} ${gasoek.variable} ${marker.variable} ${anton.variable}`}
       suppressHydrationWarning
     >
       <head>

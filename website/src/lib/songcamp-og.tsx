@@ -17,7 +17,7 @@ const OG_CONTENT: Record<
     posterDate: string;
     posterPlace: string;
     posterBottom: string;
-    posterStickers: string[];
+    stampLines: [string, string];
   }
 > = {
   ko: {
@@ -31,7 +31,7 @@ const OG_CONTENT: Record<
     posterDate: "2027.1.9–10",
     posterPlace: "강원 홍천 풍천리",
     posterBottom: "신청하면 다 함께!",
-    posterStickers: ["FREE", "NO AUDITION", "ALL IN"],
+    stampLines: ["누구나", "참여 가능"],
   },
   en: {
     eyebrow: "JAN 9–10, 2027 · PUNGCHEON-RI, HONGCHEON",
@@ -44,11 +44,11 @@ const OG_CONTENT: Record<
     posterDate: "JAN 9–10, 2027",
     posterPlace: "Pungcheon-ri, Hongcheon",
     posterBottom: "EVERYONE'S IN!",
-    posterStickers: ["FREE", "NO AUDITION", "ALL IN"],
+    stampLines: ["ANYONE", "CAN JOIN"],
   },
 };
 
-const OG_TEXT =
+const OG_TEXT_BASE =
   Object.values(OG_CONTENT)
     .flatMap((content) => [
       content.eyebrow,
@@ -61,9 +61,11 @@ const OG_TEXT =
       content.posterDate,
       content.posterPlace,
       content.posterBottom,
-      ...content.posterStickers,
+      ...content.stampLines,
     ])
     .join("") + SITE_HOST + "★";
+// 영문 제목은 CSS 로 대문자 변환하므로, 대문자 글리프까지 폰트 서브셋에 넣는다.
+const OG_TEXT = OG_TEXT_BASE + OG_TEXT_BASE.toUpperCase();
 
 async function loadFont(weight: 400 | 700 | 900): Promise<ArrayBuffer | null> {
   try {
@@ -82,13 +84,30 @@ async function loadFont(weight: 400 | 700 | 900): Promise<ArrayBuffer | null> {
   }
 }
 
+async function loadAntonFont(): Promise<ArrayBuffer | null> {
+  try {
+    const cssRes = await fetch(
+      `https://fonts.googleapis.com/css2?family=Anton&text=${encodeURIComponent(OG_TEXT)}`,
+    );
+    if (!cssRes.ok) return null;
+    const match = (await cssRes.text()).match(
+      /src:\s*url\((https:\/\/[^)]+)\)\s*format\('(?:truetype|opentype|woff)'\)/,
+    );
+    if (!match) return null;
+    const fontRes = await fetch(match[1]);
+    return fontRes.ok ? await fontRes.arrayBuffer() : null;
+  } catch {
+    return null;
+  }
+}
+
 /** 공식 포스터가 있으면 data URI 로 카드에 넣는다. 없으면 코드로 그린 미니 포스터를 쓴다. */
 function loadOfficialPoster(): string | null {
   const candidates: [string, string][] = [
-    ["poster.png", "image/png"],
     ["poster.jpg", "image/jpeg"],
-    ["poster.jpeg", "image/jpeg"],
     ["poster.webp", "image/webp"],
+    ["poster.png", "image/png"],
+    ["poster.jpeg", "image/jpeg"],
   ];
   for (const [filename, mime] of candidates) {
     const diskPath = path.join(process.cwd(), "public", "images", "songcamp", filename);
@@ -103,16 +122,25 @@ function loadOfficialPoster(): string | null {
 }
 
 export async function renderSongcampOg(locale: SongcampLocale) {
-  const [bold, regular, black] = await Promise.all([loadFont(700), loadFont(400), loadFont(900)]);
-  if (!bold || !regular || !black) {
-    throw new Error("songcamp opengraph-image: Noto Sans KR font could not be loaded.");
+  const [bold, regular, black, anton] = await Promise.all([
+    loadFont(700),
+    loadFont(400),
+    loadFont(900),
+    locale === "en" ? loadAntonFont() : Promise.resolve(null),
+  ]);
+  if (!bold || !regular || !black || (locale === "en" && !anton)) {
+    throw new Error("songcamp opengraph-image: required fonts could not be loaded.");
   }
   const content = OG_CONTENT[locale];
   const officialPoster = loadOfficialPoster();
+  const titleFont = locale === "en" ? "Anton" : "NotoSansKR";
   const fonts = [
     { name: "NotoSansKR", data: black, weight: 900 as const, style: "normal" as const },
     { name: "NotoSansKR", data: bold, weight: 700 as const, style: "normal" as const },
     { name: "NotoSansKR", data: regular, weight: 400 as const, style: "normal" as const },
+    ...(anton
+      ? [{ name: "Anton", data: anton, weight: 400 as const, style: "normal" as const }]
+      : []),
   ];
 
   const dots = Array.from({ length: 9 }, (_, row) =>
@@ -221,10 +249,12 @@ export async function renderSongcampOg(locale: SongcampLocale) {
             <div style={{ display: "flex", flexDirection: "column", marginTop: 22 }}>
               <div
                 style={{
-                  fontSize: locale === "ko" ? 108 : 82,
-                  lineHeight: 0.95,
-                  fontWeight: 900,
-                  letterSpacing: "-0.05em",
+                  fontFamily: titleFont,
+                  fontSize: locale === "ko" ? 108 : 116,
+                  lineHeight: 0.9,
+                  fontWeight: locale === "ko" ? 900 : 400,
+                  letterSpacing: locale === "ko" ? "-0.05em" : "0.01em",
+                  textTransform: locale === "en" ? "uppercase" : "none",
                   color: "#111111",
                 }}
               >
@@ -232,10 +262,12 @@ export async function renderSongcampOg(locale: SongcampLocale) {
               </div>
               <div
                 style={{
-                  fontSize: locale === "ko" ? 108 : 82,
-                  lineHeight: 0.95,
-                  fontWeight: 900,
-                  letterSpacing: "-0.05em",
+                  fontFamily: titleFont,
+                  fontSize: locale === "ko" ? 108 : 116,
+                  lineHeight: 0.9,
+                  fontWeight: locale === "ko" ? 900 : 400,
+                  letterSpacing: locale === "ko" ? "-0.05em" : "0.01em",
+                  textTransform: locale === "en" ? "uppercase" : "none",
                   color: "#FFF8E8",
                   textShadow: "5px 5px 0 #111111",
                 }}
@@ -299,16 +331,16 @@ export async function renderSongcampOg(locale: SongcampLocale) {
         <div
           style={{
             position: "absolute",
-            right: 68,
+            right: 58,
             top: 72,
-            width: 300,
+            width: 326,
             height: 462,
             display: "flex",
           }}
         >
           <div
             style={{
-              width: 300,
+              width: 326,
               height: 462,
               display: "flex",
               flexDirection: "column",
@@ -363,10 +395,12 @@ export async function renderSongcampOg(locale: SongcampLocale) {
                   <div
                     style={{
                       display: "flex",
-                      fontSize: locale === "ko" ? 56 : 32,
-                      lineHeight: 0.95,
-                      fontWeight: 900,
-                      letterSpacing: "-0.05em",
+                      fontFamily: titleFont,
+                      fontSize: locale === "ko" ? 56 : 42,
+                      lineHeight: 0.92,
+                      fontWeight: locale === "ko" ? 900 : 400,
+                      letterSpacing: locale === "ko" ? "-0.05em" : "0.01em",
+                      textTransform: locale === "en" ? "uppercase" : "none",
                       color: "#111111",
                     }}
                   >
@@ -375,10 +409,12 @@ export async function renderSongcampOg(locale: SongcampLocale) {
                   <div
                     style={{
                       display: "flex",
-                      fontSize: locale === "ko" ? 56 : 32,
-                      lineHeight: 0.95,
-                      fontWeight: 900,
-                      letterSpacing: "-0.05em",
+                      fontFamily: titleFont,
+                      fontSize: locale === "ko" ? 56 : 42,
+                      lineHeight: 0.92,
+                      fontWeight: locale === "ko" ? 900 : 400,
+                      letterSpacing: locale === "ko" ? "-0.05em" : "0.01em",
+                      textTransform: locale === "en" ? "uppercase" : "none",
                       color: "#FF4D8D",
                       textShadow: "3px 3px 0 #111111",
                     }}
@@ -439,30 +475,27 @@ export async function renderSongcampOg(locale: SongcampLocale) {
                   <div
                     style={{
                       position: "absolute",
-                      right: 18,
-                      top: 30,
+                      right: 12,
+                      bottom: 4,
+                      width: 88,
+                      height: 88,
+                      borderRadius: 999,
+                      backgroundColor: "#FFFDF7",
+                      boxShadow: "3px 3px 0 #111111",
                       display: "flex",
                       flexDirection: "column",
-                      gap: 6,
+                      alignItems: "center",
+                      justifyContent: "center",
+                      color: "#0D5B4C",
+                      fontFamily: locale === "en" ? "Anton" : "NotoSansKR",
+                      fontSize: locale === "ko" ? 17 : 12,
+                      fontWeight: 900,
+                      lineHeight: 1.05,
+                      textAlign: "center",
                     }}
                   >
-                    {content.posterStickers.map((sticker, index) => (
-                      <div
-                        key={sticker}
-                        style={{
-                          display: "flex",
-                          padding: "4px 7px",
-                          border: "2px solid #111111",
-                          fontSize: 11,
-                          fontWeight: 900,
-                          backgroundColor: index === 0 ? "#111111" : index === 1 ? "#FFF8E8" : "#5CE1E6",
-                          color: index === 0 ? "#FFE24A" : "#111111",
-                          transform: `rotate(${index === 1 ? 3 : -3}deg)`,
-                        }}
-                      >
-                        {sticker}
-                      </div>
-                    ))}
+                    <div style={{ display: "flex" }}>{content.stampLines[0]}</div>
+                    <div style={{ display: "flex" }}>{content.stampLines[1]}</div>
                   </div>
                 </div>
 

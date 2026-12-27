@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { CalendarX2, CheckCircle2, ExternalLink, Send } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import SongcampStamp from "@/components/songcamp/SongcampStamp";
 import { SONGCAMP_COPY, SONGCAMP_FORM_COPY } from "@/lib/songcamp-copy";
 import {
   CARPOOL_OPTIONS,
@@ -40,6 +41,7 @@ export default function SongcampApplyForm({
   initialClosed: boolean;
 }) {
   const copy = SONGCAMP_FORM_COPY[locale];
+  const display = locale === "en" ? "font-punk-block uppercase" : "font-punk-display";
   const [closed, setClosed] = useState(initialClosed);
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
   const [error, setError] = useState<string | null>(null);
@@ -130,7 +132,7 @@ export default function SongcampApplyForm({
       <div className={CARD_CLASS} role="status">
         <div className="relative z-[1]">
           <CalendarX2 className="h-10 w-10 text-[#D6003C]" aria-hidden="true" />
-          <h3 className="mt-4 break-keep font-punk-display text-3xl leading-tight text-[#111]">
+          <h3 className={`mt-4 break-keep ${display} text-3xl leading-tight text-[#111]`}>
             {SONGCAMP_COPY[locale].apply.closedTitle}
           </h3>
           <p className="mt-3 break-keep text-[15px] font-medium leading-relaxed text-[#111]/75">
@@ -153,18 +155,21 @@ export default function SongcampApplyForm({
   if (status === "success") {
     return (
       <div className={CARD_CLASS} role="status">
+        <SongcampStamp
+          locale={locale}
+          className={`absolute -right-3 -top-7 z-20 h-20 w-20 -rotate-6 shadow-[4px_4px_0_0_#FF4D8D] sm:-right-5 sm:-top-9 sm:h-24 sm:w-24 ${
+            locale === "en" ? "text-[10px] sm:text-xs" : "text-xs sm:text-sm"
+          }`}
+        />
         <div className="relative z-[1]">
-          <div className="-mx-5 -mt-5 mb-6 flex items-center justify-between gap-3 border-b-[3px] border-[#111] bg-[#111] px-5 py-3 sm:-mx-8 sm:-mt-8 sm:px-8">
+          <div className="-mx-5 -mt-5 mb-6 flex items-center justify-between gap-3 border-b-[3px] border-[#111] bg-[#111] px-5 py-3 pr-16 sm:-mx-8 sm:-mt-8 sm:px-8 sm:pr-20">
             <p className="flex items-center gap-2 font-punk-display text-xl uppercase tracking-[0.06em] text-[#FFE24A] sm:text-2xl">
               <CheckCircle2 className="h-6 w-6 text-[#FF4D8D]" aria-hidden="true" />
               {copy.successEyebrow}
             </p>
-            <span className="hidden rotate-2 border-2 border-[#FFE24A] bg-[#5CE1E6] px-2.5 py-1 font-punk-marker text-xs text-[#111] sm:inline-block">
-              ALL IN!
-            </span>
           </div>
 
-          <h3 className="break-keep font-punk-display text-3xl leading-[1.15] text-[#111] sm:text-4xl">
+          <h3 className={`break-keep ${display} text-3xl leading-[1.15] text-[#111] sm:text-4xl`}>
             {copy.successTitle(submittedName)}
           </h3>
           <p className="mt-3 break-keep text-[16px] font-bold leading-relaxed text-[#111]/80">
@@ -180,7 +185,7 @@ export default function SongcampApplyForm({
             ))}
           </dl>
 
-          <h4 className="mt-7 font-punk-display text-xl text-[#111]">{copy.nextTitle}</h4>
+          <h4 className={`mt-7 ${display} text-xl text-[#111]`}>{copy.nextTitle}</h4>
           <ol className="mt-3 space-y-3">
             {copy.nextSteps.map((step, index) => (
               <li
@@ -227,14 +232,17 @@ export default function SongcampApplyForm({
       className={CARD_CLASS}
       aria-label={locale === "en" ? "Song Camp application" : "송캠프 참가 신청"}
     >
+      <SongcampStamp
+        locale={locale}
+        className={`absolute -right-3 -top-7 z-20 h-20 w-20 -rotate-6 shadow-[4px_4px_0_0_#FF4D8D] sm:-right-5 sm:-top-9 sm:h-24 sm:w-24 ${
+          locale === "en" ? "text-[10px] sm:text-xs" : "text-xs sm:text-sm"
+        }`}
+      />
       <div className="relative z-[1]">
-        <div className="-mx-5 -mt-5 mb-6 flex items-center justify-between gap-3 border-b-[3px] border-[#111] bg-[#111] px-5 py-3 sm:-mx-8 sm:-mt-8 sm:px-8">
-          <h3 className="font-punk-display text-2xl leading-none text-[#FFE24A] sm:text-3xl">
+        <div className="-mx-5 -mt-5 mb-6 flex items-center justify-between gap-3 border-b-[3px] border-[#111] bg-[#111] px-5 py-3 pr-16 sm:-mx-8 sm:-mt-8 sm:px-8 sm:pr-20">
+          <h3 className={`${display} text-2xl leading-none text-[#FFE24A] sm:text-3xl`}>
             {copy.formTitle}
           </h3>
-          <span className="rotate-2 border-2 border-[#FFE24A] bg-[#FF4D8D] px-2.5 py-1 font-punk-marker text-xs leading-none text-[#111] sm:text-sm">
-            {copy.formStamp}
-          </span>
         </div>
 
         <p className="text-sm font-bold text-[#111]/65">

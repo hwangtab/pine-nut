@@ -21,6 +21,7 @@ import {
 import ShareButtons from "@/components/ShareButtons";
 import SongcampApplyForm from "@/components/songcamp/SongcampApplyForm";
 import SongcampPoster from "@/components/songcamp/SongcampPoster";
+import SongcampStamp from "@/components/songcamp/SongcampStamp";
 import { SONGCAMP_COPY } from "@/lib/songcamp-copy";
 import {
   SONGCAMP_OPEN_CHAT_URL,
@@ -87,34 +88,48 @@ function Eyebrow({
   );
 }
 
+function displayFont(locale: SongcampLocale): string {
+  return locale === "en" ? "font-punk-block uppercase" : "font-punk-display";
+}
+
 function SectionTitle({
   children,
+  locale = "ko",
   light = false,
   shadow = false,
   className = "",
 }: {
   children: React.ReactNode;
+  locale?: SongcampLocale;
   light?: boolean;
   shadow?: boolean;
   className?: string;
 }) {
   return (
     <h2
-      className={`mt-4 whitespace-pre-line text-balance break-keep font-punk-display text-4xl leading-[1.05] tracking-[-0.01em] sm:text-5xl md:text-[3.6rem] ${
-        light ? "text-[#FFF8E8]" : "text-[#111]"
-      } ${shadow ? "[text-shadow:4px_4px_0_#FF4D8D]" : ""} ${className}`}
+      className={`mt-4 whitespace-pre-line text-balance break-keep ${
+        locale === "en"
+          ? "font-punk-block text-[2.6rem] uppercase leading-[0.95] tracking-[0.005em] sm:text-[3.4rem] md:text-[4rem]"
+          : "font-punk-display text-4xl leading-[1.05] tracking-[-0.01em] sm:text-5xl md:text-[3.6rem]"
+      } ${light ? "text-[#FFF8E8]" : "text-[#111]"} ${
+        shadow ? "[text-shadow:4px_4px_0_#FF4D8D]" : ""
+      } ${className}`}
     >
       {children}
     </h2>
   );
 }
 
-function Ticker({ items }: { items: string[] }) {
+function Ticker({ items, locale }: { items: string[]; locale: SongcampLocale }) {
   const group = (key: string) => (
     <div key={key} className="flex shrink-0 items-center">
       {items.map((item, index) => (
         <span key={`${key}-${index}`} className="flex shrink-0 items-center">
-          <span className="whitespace-nowrap font-punk-display text-base tracking-[0.03em] sm:text-xl">
+          <span
+            className={`whitespace-nowrap text-base tracking-[0.03em] sm:text-xl ${
+              locale === "en" ? "font-punk-block uppercase" : "font-punk-display"
+            }`}
+          >
             {item}
           </span>
           <span aria-hidden="true" className="mx-4 text-[#FF4D8D] sm:mx-5">
@@ -192,10 +207,10 @@ export default function SongcampPage({
             </div>
 
             <h1
-              className={`mt-6 font-punk-display leading-[0.86] tracking-[-0.02em] ${
+              className={`mt-6 leading-[0.86] ${
                 locale === "en"
-                  ? "text-[2.55rem] sm:text-[3.8rem] lg:text-[4.35rem]"
-                  : "text-[4.5rem] sm:text-[6.2rem] lg:text-[7.2rem]"
+                  ? "font-punk-block text-[2.75rem] uppercase tracking-[-0.01em] sm:text-[4.1rem] lg:text-[5.1rem]"
+                  : "font-punk-display text-[4.5rem] tracking-[-0.02em] sm:text-[6.2rem] lg:text-[7.2rem]"
               }`}
             >
               <span className="block whitespace-nowrap text-[#111]">{titleLines[0]}</span>
@@ -204,7 +219,11 @@ export default function SongcampPage({
               </span>
             </h1>
 
-            <p className="mt-6 inline-block max-w-full -rotate-1 whitespace-pre-line border-[3px] border-[#111] bg-[#FFF8E8] px-4 py-3 break-keep font-punk-display text-lg leading-[1.35] shadow-[5px_5px_0_0_#111] sm:text-2xl">
+            <p
+              className={`mt-6 inline-block max-w-full -rotate-1 whitespace-pre-line border-[3px] border-[#111] bg-[#FFF8E8] px-4 py-3 break-keep text-lg leading-[1.35] shadow-[5px_5px_0_0_#111] sm:text-2xl ${
+                locale === "en" ? "font-punk-block uppercase tracking-[0.01em]" : "font-punk-display"
+              }`}
+            >
               {t.hero.tagline}
             </p>
 
@@ -248,15 +267,12 @@ export default function SongcampPage({
             <div className="relative rotate-[1.5deg] border-[3px] border-[#111] bg-[#111] p-2 shadow-[10px_10px_0_0_#111] sm:p-3">
               <SongcampPoster locale={locale} alt={posterAlt} priority />
             </div>
-            <span
-              className={`absolute -bottom-5 -left-4 z-10 -rotate-6 border-[3px] border-[#111] bg-[#111] px-3 py-2 text-[#FFE24A] shadow-[4px_4px_0_0_#FF4D8D] ${
-                locale === "en"
-                  ? "font-punk-marker text-sm sm:text-base"
-                  : "font-hand text-2xl leading-none sm:text-[1.7rem]"
+            <SongcampStamp
+              locale={locale}
+              className={`absolute -left-4 -top-6 z-10 h-24 w-24 -rotate-[10deg] shadow-[5px_5px_0_0_#111] sm:-left-7 sm:-top-7 sm:h-28 sm:w-28 ${
+                locale === "en" ? "text-[11px] sm:text-[13px]" : "text-[15px] sm:text-[17px]"
               }`}
-            >
-              {locale === "en" ? "NO AUDITION · ALL IN" : "심사 없음! 모두 함께"}
-            </span>
+            />
           </div>
         </div>
 
@@ -265,7 +281,7 @@ export default function SongcampPage({
         </p>
       </section>
 
-      <Ticker items={tickerItems} />
+      <Ticker items={tickerItems} locale={locale} />
 
       {/* ── 왜 풍천리인가 ───────────────────────────────────────── */}
       <section
@@ -277,7 +293,7 @@ export default function SongcampPage({
           <div className="grid gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-12">
             <div>
               <Eyebrow>{t.about.eyebrow}</Eyebrow>
-              <SectionTitle>{t.about.title}</SectionTitle>
+              <SectionTitle locale={locale}>{t.about.title}</SectionTitle>
             </div>
             <div className="border-[3px] border-[#111] bg-white p-5 shadow-[7px_7px_0_0_#111] sm:p-7 lg:rotate-[0.4deg]">
               <div className="space-y-4 text-[16px] font-semibold leading-[1.85] text-[#111]/85 sm:text-[17px]">
@@ -306,7 +322,9 @@ export default function SongcampPage({
                 } ${index % 2 === 0 ? "md:-rotate-1" : "md:rotate-1"}`}
               >
                 <dt className="order-2 mt-1 text-sm font-black text-[#111]/75">{stat.label}</dt>
-                <dd className="order-1 break-keep font-punk-display text-2xl leading-none text-[#111] sm:text-3xl">
+                <dd
+                  className={`order-1 break-keep ${displayFont(locale)} text-2xl leading-none text-[#111] sm:text-3xl`}
+                >
                   {stat.value}
                 </dd>
               </div>
@@ -321,7 +339,7 @@ export default function SongcampPage({
         <div className="relative mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <Eyebrow>{t.program.eyebrow}</Eyebrow>
-            <SectionTitle>{t.program.title}</SectionTitle>
+            <SectionTitle locale={locale}>{t.program.title}</SectionTitle>
             <p className="mt-5 max-w-2xl break-keep text-[16px] font-bold leading-relaxed text-[#111]/85 sm:text-[17px]">
               {t.program.intro}
             </p>
@@ -345,7 +363,9 @@ export default function SongcampPage({
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center border-[3px] border-[#111] bg-[#111] text-[#FFE24A]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
-                    <h3 className="min-w-0 break-keep font-punk-display text-2xl leading-tight text-[#111]">
+                    <h3
+                      className={`min-w-0 break-keep ${displayFont(locale)} text-2xl leading-tight text-[#111]`}
+                    >
                       {item.title}
                     </h3>
                   </div>
@@ -369,7 +389,7 @@ export default function SongcampPage({
         <div className="relative mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <Eyebrow>{t.how.eyebrow}</Eyebrow>
-            <SectionTitle>{t.how.title}</SectionTitle>
+            <SectionTitle locale={locale}>{t.how.title}</SectionTitle>
           </div>
 
           <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -380,10 +400,14 @@ export default function SongcampPage({
                   index === 0 ? "bg-[#FFE24A] md:-rotate-[0.6deg]" : "bg-[#FFF8E8] md:rotate-[0.6deg]"
                 }`}
               >
-                <p className="inline-block -rotate-1 border-2 border-[#111] bg-[#111] px-3 py-1 font-punk-display text-xs tracking-[0.06em] text-[#FFE24A] sm:text-sm">
+                <p
+                  className={`inline-block -rotate-1 border-2 border-[#111] bg-[#111] px-3 py-1 text-xs tracking-[0.06em] text-[#FFE24A] sm:text-sm ${displayFont(locale)}`}
+                >
                   {card.label}
                 </p>
-                <h3 className="mt-4 break-keep font-punk-display text-3xl leading-[1.1] text-[#111] sm:text-4xl">
+                <h3
+                  className={`mt-4 break-keep ${displayFont(locale)} text-3xl leading-[1.1] text-[#111] sm:text-4xl`}
+                >
                   {card.title}
                 </h3>
                 <p className="mt-3 break-keep text-[15px] font-semibold leading-relaxed text-[#111]/80 sm:text-base">
@@ -416,7 +440,9 @@ export default function SongcampPage({
               color="#FF4D8D"
               size={8}
             />
-            <h3 className="relative break-keep font-punk-display text-2xl leading-snug text-[#FFE24A] sm:text-3xl">
+            <h3
+              className={`relative break-keep ${displayFont(locale)} text-2xl leading-snug text-[#FFE24A] sm:text-3xl`}
+            >
               {t.how.bannerTitle}
             </h3>
             <p className="relative mt-3 max-w-3xl break-keep text-[15px] font-semibold leading-relaxed text-[#FFF8E8]/85 sm:text-base">
@@ -432,7 +458,7 @@ export default function SongcampPage({
         <div className="relative mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <Eyebrow>{t.flow.eyebrow}</Eyebrow>
-            <SectionTitle>{t.flow.title}</SectionTitle>
+            <SectionTitle locale={locale}>{t.flow.title}</SectionTitle>
           </div>
 
           <ol className="mt-10 grid gap-6 md:grid-cols-2">
@@ -448,7 +474,7 @@ export default function SongcampPage({
                     index === 0 ? "bg-[#5CE1E6]" : "bg-[#FF4D8D]"
                   }`}
                 >
-                  <p className="font-punk-display text-sm tracking-[0.06em] text-[#111] sm:text-base">
+                  <p className={`${displayFont(locale)} text-sm tracking-[0.06em] text-[#111] sm:text-base`}>
                     {day.label}
                   </p>
                   <span
@@ -459,7 +485,9 @@ export default function SongcampPage({
                   </span>
                 </div>
                 <div className="p-5 sm:p-6">
-                  <h3 className="break-keep font-punk-display text-2xl leading-[1.15] text-[#111] sm:text-3xl">
+                  <h3
+                    className={`break-keep ${displayFont(locale)} text-2xl leading-[1.15] text-[#111] sm:text-3xl`}
+                  >
                     {day.title}
                   </h3>
                   <p className="mt-3 break-keep text-[15px] font-semibold leading-relaxed text-[#111]/80">
@@ -488,7 +516,7 @@ export default function SongcampPage({
           <div className="mt-16 md:mt-20">
             <div className="max-w-3xl">
               <Eyebrow>{t.practical.eyebrow}</Eyebrow>
-              <SectionTitle>{t.practical.title}</SectionTitle>
+              <SectionTitle locale={locale}>{t.practical.title}</SectionTitle>
             </div>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -508,7 +536,9 @@ export default function SongcampPage({
                     >
                       <Icon className="h-5 w-5 text-[#111]" aria-hidden="true" />
                     </span>
-                    <h3 className="mt-4 break-keep font-punk-display text-xl leading-tight text-[#111]">
+                    <h3
+                      className={`mt-4 break-keep ${displayFont(locale)} text-xl leading-tight text-[#111]`}
+                    >
                       {card.title}
                     </h3>
                     <p className="mt-2 break-keep text-[15px] font-semibold leading-relaxed text-[#111]/80">
@@ -554,7 +584,7 @@ export default function SongcampPage({
         <div className="relative mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <Eyebrow>{t.after.eyebrow}</Eyebrow>
-            <SectionTitle light shadow>
+            <SectionTitle locale={locale} light shadow>
               {t.after.title}
             </SectionTitle>
             <p className="mt-5 break-keep text-[16px] font-semibold leading-relaxed text-[#FFF8E8]/80 sm:text-[17px]">
@@ -575,7 +605,7 @@ export default function SongcampPage({
                 }`}
               >
                 <p className="font-punk-marker text-sm leading-none text-[#111]/75">{card.tag}</p>
-                <h3 className="mt-3 break-keep font-punk-display text-3xl leading-[1.1]">
+                <h3 className={`mt-3 break-keep ${displayFont(locale)} text-3xl leading-[1.1]`}>
                   {card.title}
                 </h3>
                 <p className="mt-3 break-keep text-[15px] font-semibold leading-relaxed text-[#111]/80">
@@ -613,7 +643,7 @@ export default function SongcampPage({
         <div className="relative mx-auto grid max-w-6xl gap-9 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-12">
           <div>
             <Eyebrow>{t.faq.eyebrow}</Eyebrow>
-            <SectionTitle>{t.faq.title}</SectionTitle>
+            <SectionTitle locale={locale}>{t.faq.title}</SectionTitle>
             <span className="mt-6 inline-block rotate-[-4deg] border-[3px] border-[#111] bg-[#FFE24A] px-4 py-2 font-punk-marker text-xl leading-none text-[#111] shadow-[4px_4px_0_0_#111] sm:text-2xl">
               ASK US!
             </span>
@@ -652,7 +682,7 @@ export default function SongcampPage({
         <div className="relative mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,0.76fr)_minmax(0,1.24fr)] lg:gap-12">
           <div>
             <Eyebrow ink>{t.apply.eyebrow}</Eyebrow>
-            <SectionTitle>{t.apply.title}</SectionTitle>
+            <SectionTitle locale={locale}>{t.apply.title}</SectionTitle>
             <p className="mt-5 break-keep text-[16px] font-bold leading-relaxed text-[#111]/85 sm:text-[17px]">
               {t.apply.intro}
             </p>
@@ -677,7 +707,7 @@ export default function SongcampPage({
             </ul>
 
             <div className="mt-8 border-[3px] border-[#111] bg-[#FFF8E8] p-5 shadow-[7px_7px_0_0_#111] sm:p-6 lg:-rotate-[0.5deg]">
-              <h3 className="break-keep font-punk-display text-2xl leading-tight text-[#111]">
+              <h3 className={`break-keep ${displayFont(locale)} text-2xl leading-tight text-[#111]`}>
                 {t.apply.contactTitle}
               </h3>
               <p className="mt-2 break-keep text-[15px] font-semibold leading-relaxed text-[#111]/80">
@@ -727,7 +757,7 @@ export default function SongcampPage({
             <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
               <div>
                 <Eyebrow>{t.share.eyebrow}</Eyebrow>
-                <SectionTitle className="!mt-4 !text-[2rem] sm:!text-[2.5rem]">
+                <SectionTitle locale={locale} className="!mt-4 !text-[2rem] sm:!text-[2.5rem]">
                   {t.share.title}
                 </SectionTitle>
                 <p className="mt-4 max-w-2xl break-keep text-[15px] font-semibold leading-relaxed text-[#111]/80 sm:text-base">
