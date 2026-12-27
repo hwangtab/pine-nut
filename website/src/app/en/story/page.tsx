@@ -47,7 +47,7 @@ export default function EnglishStoryPage() {
           />
           <EditableRichText
             contentKey="en.storyPage.village.body"
-            defaultValue={`Pungcheon-ri is a small mountain village in Hwacheon-myeon, Hongcheon County, Gangwon Province. It sits within a 1,800-hectare pine nut forest recognized by the Korea Forest Service as one of the country's Top 100 Forests, with century-old Korean pine trees spread across the slopes of Mt. Gari.
+            defaultValue={`Pungcheon-ri is a small mountain village in Hwacheon-myeon, Hongcheon County, Gangwon Province. It sits within a 1,800-hectare pine nut forest recognized by the Korea Forest Service as one of the country's Top 100 Forests, with Korean pine trees planted in 1937 now nearing a century old across the slopes of Mt. Gari.
 
 About 70% of residents rely on pine nut harvesting for their livelihoods. The forest is not simply scenery. It is the economic and cultural foundation of the village.
 

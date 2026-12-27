@@ -10,7 +10,7 @@ export default function HomeStatsSection() {
         contentKey="home.stats.items"
         defaultItems={[
           { number: "2019년~", label: "투쟁 시작" },
-          { number: "690여 회", label: "집회 횟수 (2026.12 기준)" },
+          { number: "690여 회", label: "정기 집회 (공동대책위 기준, 2026.12)" },
           { number: "148개+", label: "연대 단체" },
           { number: "11만 1,999그루", label: "벌채 예정 잣나무" },
         ]}

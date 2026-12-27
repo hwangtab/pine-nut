@@ -158,7 +158,7 @@ export default function PrivacyPage() {
             />
             <EditableRichText
               contentKey="privacy.section3.content"
-              defaultValue="연대서명 관련 개인정보는 연대서명 및 관련 공론화 활동의 목적을 달성할 때까지 보유하며, 목적 달성 후 지체 없이 파기합니다. 이용자가 삭제를 요청하는 경우 요청일로부터 7일 이내에 해당 정보를 삭제합니다."
+              defaultValue="연대서명 관련 개인정보는 연대서명 및 관련 공론화 활동의 목적을 달성할 때까지 보유하며, 목적 달성 후 지체 없이 파기합니다. 이용자가 삭제를 요청하는 경우 요청일로부터 7일 이내에 해당 정보를 삭제합니다. 송캠프 참가 신청 정보는 행사 종료 후 2027년 2월 28일까지 보관한 뒤 파기합니다."
               page="privacy"
               section="section3"
               renderMode="paragraph"

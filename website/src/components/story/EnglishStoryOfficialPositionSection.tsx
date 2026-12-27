@@ -27,7 +27,7 @@ export function EnglishStoryOfficialPositionSection() {
           defaultItems={[
             {
               title: "Ministry of Climate, Energy and Environment · August 5, 2026 meeting",
-              text: "\"We could not confirm any illegality that would justify halting construction.\" The ministry cited nearly 300 billion KRW in sunk costs if the project were stopped and said it would continue to push ahead.",
+              text: "Kyunghyang Shinmun reported that the minister said he could not confirm any illegality that would justify halting construction. The ministry cited nearly 300 billion KRW in sunk costs if the project were stopped and said it would continue to push ahead.",
             },
             {
               title: "Ministry of Climate, Energy and Environment · December 15, 2026 briefing",
@@ -39,7 +39,7 @@ export function EnglishStoryOfficialPositionSection() {
             },
             {
               title: "Residents' reply",
-              text: "Residents say that claims of lawful procedure cannot explain eight years of opposition or the forest being cut right now. They demand an immediate halt to logging, cancellation of the project, and genuine discussion in the government–civil society working group.",
+              text: "Residents say that claims of lawful procedure cannot explain eight years of opposition or the forest being cut right now. They demand an immediate halt to logging, cancellation of the project, and genuine discussion in the government–civil society working group. This paragraph is the site's summary of the residents' position, not a direct quotation.",
             },
           ]}
           page="en/story"

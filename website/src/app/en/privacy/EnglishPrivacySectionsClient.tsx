@@ -6,6 +6,7 @@ const privacyPurposeItems = [
   { text: "To collect and tally signatures for the National Solidarity Petition" },
   { text: "To publish a public statement and support related public advocacy activities" },
   { text: "If you provide an email address, to update you on campaign progress" },
+  { text: "To receive and administer Song Camp applications and run the event" },
   { text: "To improve the website through basic analytics on site usage" },
 ];
 

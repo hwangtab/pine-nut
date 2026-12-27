@@ -70,7 +70,13 @@ export default function HomeHeroSection({
             className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-black/30 px-4 py-2 text-xs text-white/95 backdrop-blur-sm transition-colors hover:bg-black/45 sm:text-sm"
           >
             <span className="rounded-full bg-[var(--color-warm)] px-2 py-0.5 text-[10px] font-bold tracking-wide sm:text-[11px]">최신</span>
-            <span>2026.12.14 하부댐 예정지 벌목 재개</span>
+            <EditableText
+              contentKey="home.hero.latestUpdate"
+              defaultValue="2026.12.14 하부댐 예정지 벌목 재개"
+              as="span"
+              page="home"
+              section="hero"
+            />
             <span aria-hidden="true">· 전체 타임라인 →</span>
           </Link>
         </div>

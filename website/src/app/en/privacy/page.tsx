@@ -73,7 +73,7 @@ export default function EnglishPrivacyPage() {
 
           <section>
             <EditableText contentKey="en.privacy.section3.title" defaultValue="3. Retention Period" as="h2" page="en/privacy" section="section3" className="text-xl font-bold text-[var(--color-forest)] mb-4" />
-            <EditableRichText contentKey="en.privacy.section3.content" defaultValue="Personal information related to the solidarity petition is retained until the purposes of the petition and related public advocacy activities have been achieved, and is deleted without delay afterward. If a user requests deletion earlier, the data will be removed within seven days of the request." page="en/privacy" section="section3" renderMode="paragraph" className="text-[var(--color-text)] text-[15px] leading-relaxed" />
+            <EditableRichText contentKey="en.privacy.section3.content" defaultValue="Personal information related to the solidarity petition is retained until the purposes of the petition and related public advocacy activities have been achieved, and is deleted without delay afterward. If a user requests deletion earlier, the data will be removed within seven days of the request. Song Camp application information is kept until February 28, 2027 after the event and then deleted." page="en/privacy" section="section3" renderMode="paragraph" className="text-[var(--color-text)] text-[15px] leading-relaxed" />
           </section>
 
           <section>

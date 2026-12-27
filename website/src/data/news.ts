@@ -505,11 +505,13 @@ export const newsItems: NewsItem[] = [
 #홍천군화촌면풍천리 #양수발전소
 2026년 7월 16일 방송
 
-영상 앞부분에 풍천리 이야기 탐사보도 내용이 나옵니다.`,
+영상 앞부분에 풍천리 이야기 탐사보도 내용이 나옵니다.
+
+춘천MBC는 7월 16일 방송에서 제705차 강원생명평화기도회와 열아홉 번째 '우리가 나무다' 행동 현장을 함께 취재했습니다. 방송은 2019년 사업 결정 이후 8년째 이어지는 주민들의 반대 이유와 일상을 담았고, 마을회관과 잣나무 숲, 기도회 현장의 목소리를 전했습니다.`,
     date: "2026-07-16",
     category: "언론보도",
     sourceUrl:
-      "https://youtu.be/GTG3h0peq0c?si=-adSSpriUXu5rJhT",
+      "https://youtu.be/GTG3h0peq0c",
     sourceName: "춘천MBC",
     thumbnailUrl:
       "https://hxcoeowfjanltwrsqhyz.supabase.co/storage/v1/object/public/images/news/20260716-chuncheon-mbc-youtube.jpg"
@@ -609,7 +611,7 @@ export const newsItems: NewsItem[] = [
     title: "김성환 장관에게",
     summary:
       "풍천리 주민의 기대 저버린 김성환 장관에게 - 8년의 투쟁이 우습게 보이십니까? 주민들은 끝까지 숲을 지킵니다",
-    content: `https://youtu.be/l_vkkHb-nx0?si=hY8CwVTv1L8VryFX
+    content: `https://youtu.be/l_vkkHb-nx0
 
 지난 7월 4일 김성환 기후에너지환경부장관은 잣나무숲을 지키기 위해 8년째 양수발전소 반대 투쟁을 해오고 있는 강원도 홍천군 풍천리 주민들을 찾아가서 만났습니다. 그 자리에서 김성환 장관은 "이곳은 양수발전소가 들어오면 안 될 지역 같다"며 한 달 동안 양수발전소 추진 과정에서의 위법성 여부를 살펴보겠다고 약속했습니다.
 
@@ -619,7 +621,7 @@ export const newsItems: NewsItem[] = [
     date: "2026-08-20",
     category: "연대",
     sourceUrl:
-      "https://l.facebook.com/l.php?u=https%3A%2F%2Fyoutu.be%2Fl_vkkHb-nx0%3Fsi%3DhY8CwVTv1L8VryFX%26fbclid%3DIwcGRvZgVleHRuA2FlbQIxMABicmlkETFnOVoyR1ZEdUFDc3RicU1sc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHmYUjtRghFQoXJ0mnz4CbckbO1gShIdIsrEddSK4CyeNggc6qmEpkpOyoYGf_aem_oQNDaiznQsuB2I1OV7pi3g&h=AUCtghb6QR5is1kGweKYetdt2cpJxiHD7siiOIddPJgd5yEYeFIPkhxOk5sJIl4zHYEVRf4pfCAOa1nGAYIWOKjl6ND4zWu-CazI-RFfBKq5fBUM7iVYkN_vxUdGDmD4DGLjoBF7EMHy3y_bVg&__tn__=-UK-R&c[0]=AUBbBTknlUtG6HoeZu9vZlBNAq9HIzt-tZt1u-ZXeEf9Rs0qPhPwI0EJMcaG9G4LCCiFX2ZQrPVvd2J-74mxzbcvYZd6AA2KF_WC5lnE7U4R1UTSQv8fHt9s4yPBdxY735LWAhqVvCaeMskPGrlvbLNDvbtQHZdGw6cnowXjtul_fYE3g0ZtpWiBkggx73L3RSGqB9IfpD0nDXnfEn1Us7PIlGCD",
+      "https://youtu.be/l_vkkHb-nx0",
     sourceName: "새알미디어",
     thumbnailUrl:
       "https://hxcoeowfjanltwrsqhyz.supabase.co/storage/v1/object/public/images/news/20260820-saeal-media-youtube.jpg"

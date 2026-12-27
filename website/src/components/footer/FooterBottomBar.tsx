@@ -17,7 +17,12 @@ export default function FooterBottomBar({ onTogglePrivacy, locale = "ko" }: Foot
 
   return (
     <div className="mt-12 pt-8 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/60">
-      <p>&copy; {new Date().getFullYear()} {copy.copyrightHolder}. All rights reserved.</p>
+      <div className="flex flex-col items-center gap-1 sm:items-start">
+        <p>&copy; {new Date().getFullYear()} {copy.copyrightHolder}. All rights reserved.</p>
+        <p className="text-xs text-white/45">
+          {locale === "en" ? "Last updated: December 27, 2026" : "마지막 업데이트: 2026년 12월 27일"}
+        </p>
+      </div>
       <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
         <button type="button" onClick={onTogglePrivacy} className={LINK_CLASS}>
           {copy.privacy}

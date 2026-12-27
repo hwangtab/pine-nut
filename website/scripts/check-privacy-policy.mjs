@@ -606,4 +606,21 @@ assert(
   "en.privacy.section1.songcampContent must disclose the Song Camp fields and the 2027-02-28 retention cutover.",
 );
 
+assert(
+  read("src/app/privacy/PrivacySectionsClient.tsx").includes("송캠프 참가 신청 접수 및 행사 운영"),
+  "privacy.section2 purpose list must include receiving and running Song Camp applications.",
+);
+assert(
+  read("src/app/en/privacy/EnglishPrivacySectionsClient.tsx").includes("Song Camp applications"),
+  "en.privacy.section2 purpose list must include receiving and running Song Camp applications.",
+);
+assert(
+  extractDefaultValue(privacySource, "privacy.section3.content").includes("2027년 2월 28일"),
+  "privacy.section3.content must cross-reference the 2027-02-28 Song Camp retention cutover.",
+);
+assert(
+  extractDefaultValue(enPrivacySource, "en.privacy.section3.content", enPrivacyPagePath).includes("February 28, 2027"),
+  "en.privacy.section3.content must cross-reference the 2027-02-28 Song Camp retention cutover.",
+);
+
 console.log("Privacy policy checks passed.");

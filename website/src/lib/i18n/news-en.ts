@@ -274,7 +274,9 @@ Park Seong-yul, head of the opposition committee, called on the county to use it
     title: "Why Residents Gather at the Hongcheon Pumped-Storage Site",
     summary:
       "A Chuncheon MBC broadcast from July 16, 2026, following the 705th Gangwon Life and Peace Prayer Meeting and the 19th \"We Are Trees\" action, capturing the pain of residents who have fought the plant for eight years.",
-    content: `This is a Chuncheon MBC broadcast from July 16, 2026, following the 705th Gangwon Life and Peace Prayer Meeting and the 19th "We Are Trees" action. It captures the pain of residents who have struggled against the pumped-storage power plant for eight years. The video opens with an investigative report on Pungcheon-ri.`,
+    content: `This is a Chuncheon MBC broadcast from July 16, 2026, following the 705th Gangwon Life and Peace Prayer Meeting and the 19th "We Are Trees" action. It captures the pain of residents who have struggled against the pumped-storage power plant for eight years. The video opens with an investigative report on Pungcheon-ri.
+
+The broadcast visited the village hall, the pine nut forest, and the prayer meeting, recording why residents have opposed the project since the 2019 decision and how their daily lives have changed. It also captures the 705th prayer meeting and the 19th "We Are Trees" action.`,
     category: "Press Coverage",
   },
   "news-2026-07-16-imtmn6": {
@@ -294,7 +296,7 @@ Choi Hyung-mi is a scholar of women's studies and author of a book on Vandana Sh
     title: "To Minister Kim Seong-hwan",
     summary:
       "A video from Saeal Media asking whether Minister Kim Seong-hwan takes the residents' eight-year struggle lightly, after he disappointed them following his July 4 visit.",
-    content: `https://youtu.be/l_vkkHb-nx0?si=hY8CwVTv1L8VryFX
+    content: `https://youtu.be/l_vkkHb-nx0
 
 On July 4, Minister Kim Seong-hwan visited residents of Pungcheon-ri, Hongcheon, who have fought the pumped-storage power plant for eight years to protect the pine nut forest. At the meeting, the minister said the area seemed unsuitable for the plant and promised to examine for a month whether the project process involved illegality.
 
