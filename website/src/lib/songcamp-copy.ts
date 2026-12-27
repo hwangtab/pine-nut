@@ -153,8 +153,8 @@ export const SONGCAMP_COPY: Record<SongcampLocale, SongcampCopy> = {
     hero: {
       eyebrow: "2027.1.9 SAT — 1.10 SUN · 강원 홍천 풍천리",
       title: "풍천리\n송캠프",
-      tagline: "숲이 다 사라지기 전에,\n풍천리에서 들은 이야기로 노래를 만듭니다.",
-      lead: "이틀 동안 풍천리에서 벌목 현장을 걷고 주민 이야기를 듣습니다. 현장에서 만든 곡은 녹음해서 음원으로 냅니다.",
+      tagline: "숲이 사라지지 않게,\n풍천리에서 음악으로 저항합니다.",
+      lead: "이틀 동안 풍천리에서 벌목 현장을 걷고 주민 이야기를 듣습니다. 숲을 지키려는 이야기로 곡을 만들고, 현장에서 녹음해 음원으로 냅니다.",
       badges: ["참가비 없음", "숙식 제공", "서울 카풀", "하루만·일부 참여 가능"],
       primaryCta: "참가 신청하기",
       secondaryCta: "캠프 살펴보기",
@@ -165,10 +165,10 @@ export const SONGCAMP_COPY: Record<SongcampLocale, SongcampCopy> = {
     },
     about: {
       eyebrow: "WHY PUNGCHEON-RI",
-      title: "8년째 지켜온 숲에,\n노래를 만들러 갑니다",
+      title: "8년째 지켜온 숲을,\n노래로 함께\n지키려 합니다",
       body: [
         "강원도 홍천 화촌면 풍천리. 1,800ha 잣나무 숲과 51가구의 삶이 양수발전소 건설로 물에 잠길 위기에 놓여 있습니다. 2019년 첫 집회 이후 8년째, 주민들은 숲과 마을을 지키기 위해 거리로 나오고 있습니다.",
-        "풍천리 송캠프는 그 이야기를 더 많은 사람에게 전하려는 시도입니다. 벌목 현장을 걷고 주민의 이야기를 들은 뒤, 그 자리에서 노래를 만듭니다. 노래는 녹음되어 음원으로 나갑니다.",
+        "풍천리 송캠프는 숲을 지키려는 사람들 곁에 음악으로 함께 서려는 시도입니다. 벌목 현장을 걷고 주민 이야기를 들은 뒤, 그 자리에서 노래를 만듭니다. 노래는 녹음되어 음원으로 나가고, 더 많은 사람이 풍천리의 이야기에 닿게 합니다.",
       ],
       stats: [
         { value: "8년", label: "이어온 싸움" },
@@ -379,22 +379,22 @@ export const SONGCAMP_COPY: Record<SongcampLocale, SongcampCopy> = {
     hero: {
       eyebrow: "JAN 9 SAT — JAN 10 SUN, 2027 · PUNGCHEON-RI, HONGCHEON",
       title: "Pungcheon-ri\nSong Camp",
-      tagline: "Before the trees are gone,\nwe turn what we hear here into song.",
-      lead: "Walk the logging site, listen to residents, and write songs on the spot. Over two days, those songs become recordings that travel beyond Pungcheon-ri.",
+      tagline: "So the forest does not disappear,\nwe resist with music in Pungcheon-ri.",
+      lead: "Over two days in Pungcheon-ri, we walk the logging site and listen to residents. We write songs from the stories of people defending the forest, record them on site, and release them as music.",
       badges: ["Free to join", "Lodging & meals", "Carpool from Seoul", "Come for a day or part of it"],
       primaryCta: "Apply to join",
       secondaryCta: "Explore the camp",
       motifTop: "PUNGCHEON-RI",
       motifCenter: "SONG\nCAMP",
       motifBottom: "2027 · JAN 9–10",
-      posterLine: "Listen. Write. Record. Carry the story out as music.",
+      posterLine: "Logging site visit · Resident interviews · Writing & arranging · Field recording · Choir recording · Live clips",
     },
     about: {
       eyebrow: "WHY PUNGCHEON-RI",
-      title: "In a forest defended for eight years,\nnew songs begin",
+      title: "For a forest defended for eight years,\nwe come to stand with music",
       body: [
         "Pungcheon-ri is a mountain village in Hwachon-myeon, Hongcheon County, Gangwon Province. A 1,800-hectare pine nut forest and the lives of 51 households are at risk of being flooded for a pumped-storage hydroelectric plant. Since the first protest in 2019, residents have stood on the streets for eight years to protect their forest and village.",
-        "Pungcheon-ri Song Camp is another way to carry that story beyond the village. We walk the logging site, listen to residents, and make songs on the spot. Those songs become recordings that travel farther and last longer.",
+        "Pungcheon-ri Song Camp is a way to stand with the people defending the forest, through music. We walk the logging site, hear residents’ stories, and make songs on the spot. Those songs become recordings that carry Pungcheon-ri’s story to more people.",
       ],
       stats: [
         { value: "8 years", label: "of resistance" },

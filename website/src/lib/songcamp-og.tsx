@@ -23,7 +23,7 @@ const OG_CONTENT: Record<
   ko: {
     eyebrow: "2027.1.9 SAT — 1.10 SUN · 강원 홍천 풍천리",
     titleLines: ["풍천리", "송캠프"],
-    tagline: "숲이 다 사라지기 전에, 이야기로 노래를 만듭니다",
+    tagline: "숲이 사라지지 않게, 풍천리에서 음악으로 저항합니다",
     badges: ["참가비 없음", "숙식 제공", "서울 카풀", "하루만·일부 참여 가능"],
     footer: `신청한 모든 분이 함께합니다 · ${SITE_HOST}`,
     posterTop: "PUNGCHEON-RI SONG CAMP",
@@ -36,7 +36,7 @@ const OG_CONTENT: Record<
   en: {
     eyebrow: "JAN 9–10, 2027 · PUNGCHEON-RI, HONGCHEON",
     titleLines: ["Pungcheon-ri", "Song Camp"],
-    tagline: "Listen. Write. Record. Carry the story out as music.",
+    tagline: "So the forest does not disappear, we resist with music in Pungcheon-ri.",
     badges: ["Free to join", "Lodging & meals", "Carpool from Seoul", "Come for a day"],
     footer: `Everyone who signs up takes part · ${SITE_HOST}`,
     posterTop: "PUNGCHEON-RI SONG CAMP",
@@ -250,8 +250,8 @@ export async function renderSongcampOg(locale: SongcampLocale) {
               <div
                 style={{
                   fontFamily: titleFont,
-                  fontSize: locale === "ko" ? 108 : 128,
-                  lineHeight: 0.98,
+                  fontSize: locale === "ko" ? 108 : 110,
+                  lineHeight: 0.95,
                   fontWeight: 700,
                   letterSpacing: locale === "ko" ? "-0.02em" : "0.01em",
                   textTransform: locale === "en" ? "uppercase" : "none",
@@ -263,8 +263,8 @@ export async function renderSongcampOg(locale: SongcampLocale) {
               <div
                 style={{
                   fontFamily: titleFont,
-                  fontSize: locale === "ko" ? 108 : 128,
-                  lineHeight: 0.98,
+                  fontSize: locale === "ko" ? 108 : 110,
+                  lineHeight: 0.95,
                   fontWeight: 700,
                   letterSpacing: locale === "ko" ? "-0.02em" : "0.01em",
                   textTransform: locale === "en" ? "uppercase" : "none",
@@ -280,14 +280,14 @@ export async function renderSongcampOg(locale: SongcampLocale) {
               style={{
                 display: "flex",
                 alignSelf: "flex-start",
-                marginTop: 22,
-                maxWidth: 700,
-                padding: "10px 16px",
+                marginTop: 18,
+                maxWidth: 730,
+                padding: locale === "en" ? "8px 14px" : "10px 16px",
                 backgroundColor: "#FFF8E8",
                 border: "4px solid #111111",
                 boxShadow: "5px 5px 0 #111111",
-                fontSize: 25,
-                lineHeight: 1.3,
+                fontSize: locale === "en" ? 23 : 25,
+                lineHeight: 1.28,
                 fontWeight: 900,
               }}
             >

@@ -145,13 +145,7 @@ function Ticker({ items, locale }: { items: string[]; locale: SongcampLocale }) 
       aria-hidden="true"
       className="relative overflow-hidden border-y-[3px] border-[#111] bg-[#111] py-2.5"
     >
-      <div
-        className="pointer-events-none absolute inset-0 opacity-25"
-        style={{
-          backgroundImage: "repeating-linear-gradient(90deg, transparent 0 38px, #FFE24A 38px 40px)",
-        }}
-      />
-      <div className="songcamp-ticker-track relative">
+      <div className="songcamp-ticker-track">
         {group("a")}
         {group("b")}
       </div>
