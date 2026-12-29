@@ -2,28 +2,16 @@
 
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { restoreNewsVersionAction } from "@/lib/actions/news";
-import { restorePageContentVersionAction } from "@/lib/actions/page-content";
-import { restoreTimelineVersionAction } from "@/lib/actions/timeline";
-import type { AuditEntry } from "@/lib/data/audit";
+import { restoreAuditEntryAction } from "@/lib/actions/history";
+import type { HistoryAuditEntry } from "@/lib/data/audit";
 import type {
   VersionHistoryFilter,
   VersionHistoryManagerProps,
   VersionHistoryState,
 } from "./types";
 
-async function restoreEntry(entry: AuditEntry) {
-  if (entry.table_name === "page_content") {
-    return restorePageContentVersionAction(entry.payload);
-  }
-  if (entry.table_name === "news") {
-    return restoreNewsVersionAction(entry.payload);
-  }
-  if (entry.table_name === "timeline_events") {
-    return restoreTimelineVersionAction(entry.payload);
-  }
-
-  return { error: "복원할 수 없는 변경 내역입니다." };
+async function restoreEntry(entry: HistoryAuditEntry) {
+  return restoreAuditEntryAction(entry.id);
 }
 
 export function useVersionHistoryManager({
@@ -40,7 +28,7 @@ export function useVersionHistoryManager({
     [entries, filter],
   );
 
-  const handleRestore = (entry: AuditEntry) => {
+  const handleRestore = (entry: HistoryAuditEntry) => {
     if (!window.confirm("이 버전의 이전 상태로 복원하시겠습니까?")) {
       return;
     }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getAdminContext } from "@/lib/actions/auth";
 import { getMeetingById } from "@/lib/data/meetings";
 import MeetingAttachmentsView from "../MeetingAttachmentsView";
 
@@ -10,6 +11,7 @@ const FORMAT_LABELS: Record<string, string> = {
 };
 
 export default async function MeetingViewPage({ params }: { params: Promise<{ id: string }> }) {
+  await getAdminContext();
   const { id: idParam } = await params;
   const id = Number.parseInt(idParam, 10);
   if (Number.isNaN(id)) notFound();

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getAdminContext } from "@/lib/actions/auth";
 import { getAllNews } from "@/lib/data/news";
 import NewsListActions from "./NewsListActions";
 
@@ -7,6 +8,7 @@ const PER_PAGE = 20;
 type SearchParams = Promise<{ page?: string; q?: string }>;
 
 export default async function AdminNewsPage({ searchParams }: { searchParams: SearchParams }) {
+  await getAdminContext();
   const params = await searchParams;
   const page = Math.max(1, parseInt(params.page ?? "1", 10) || 1);
   const query = params.q ?? "";

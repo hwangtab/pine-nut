@@ -17,7 +17,6 @@ function read(path) {
 const mainPath = "src/components/admin/VersionHistoryManager.tsx";
 const modulePaths = [
   "src/components/admin/history/types.ts",
-  "src/components/admin/history/summarize-payload.ts",
   "src/components/admin/history/useVersionHistoryManager.ts",
   "src/components/admin/history/VersionHistoryHeader.tsx",
   "src/components/admin/history/VersionHistoryFilterPanel.tsx",
@@ -60,28 +59,42 @@ for (const banned of [
   assert(!mainSource.includes(banned), `VersionHistoryManager.tsx must not own ${banned}.`);
 }
 
-const summarySource = read("src/components/admin/history/summarize-payload.ts");
+const auditSource = read("src/lib/data/audit.ts");
 for (const required of [
-  "summarizePayload",
+  "summarizeEntry",
+  "canRestoreEntry",
+  "toHistoryEntry",
   "page_content",
   "bulk_update",
   "timeline_events",
   "소식 항목",
+  "HistoryAuditEntry",
 ]) {
-  assert(summarySource.includes(required), `summarize-payload.ts must contain ${required}.`);
+  assert(auditSource.includes(required), `data/audit.ts must contain ${required}.`);
 }
 
 const hookSource = read("src/components/admin/history/useVersionHistoryManager.ts");
 for (const required of [
   "useRouter",
   "useTransition",
-  "restorePageContentVersionAction",
-  "restoreNewsVersionAction",
-  "restoreTimelineVersionAction",
+  "restoreAuditEntryAction",
   "filteredEntries",
   "handleRestore",
 ]) {
   assert(hookSource.includes(required), `useVersionHistoryManager.ts must contain ${required}.`);
+}
+
+const historyActionSource = read("src/lib/actions/history.ts");
+for (const required of [
+  "restoreAuditEntryAction",
+  "requireEditor",
+  'from("audit_log")',
+  'select("id, table_name, payload")',
+  "restorePageContentVersionAction",
+  "restoreNewsVersionAction",
+  "restoreTimelineVersionAction",
+]) {
+  assert(historyActionSource.includes(required), `actions/history.ts must contain ${required}.`);
 }
 
 const filterSource = read("src/components/admin/history/VersionHistoryFilterPanel.tsx");
@@ -91,13 +104,17 @@ for (const required of ["page_content", "timeline_events", "setFilter", "복원 
 
 const cardSource = read("src/components/admin/history/VersionHistoryEntryCard.tsx");
 for (const required of [
-  "summarizePayload",
-  "isRestorable",
+  "entry.summary",
+  "entry.canRestore",
   "handleRestore",
   "Intl.DateTimeFormat",
   "이 버전 복원",
 ]) {
   assert(cardSource.includes(required), `VersionHistoryEntryCard.tsx must contain ${required}.`);
 }
+assert(
+  !cardSource.includes("entry.payload") && !hookSource.includes("entry.payload"),
+  "history client components must not receive or send audit payloads; restore reads them server-side by id.",
+);
 
 console.log("Version history refactor checks passed.");

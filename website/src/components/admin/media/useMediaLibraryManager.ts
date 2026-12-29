@@ -3,18 +3,35 @@
 import { useRef, useState, useTransition } from "react";
 import {
   deleteMediaLibraryItemAction,
+  loadMoreMediaLibraryItemsAction,
   uploadMediaLibraryAction,
 } from "@/lib/actions/media-library";
 import { validateImageFile } from "@/lib/image-upload-limits";
-import type { MediaItem } from "@/lib/data/media-library";
+import type { MediaItem, MediaNextOffsets } from "@/lib/data/media-library";
 
-export function useMediaLibraryManager(initialItems: MediaItem[]) {
+function mergeItems(prev: MediaItem[], next: MediaItem[]): MediaItem[] {
+  const byId = new Map<string, MediaItem>();
+  for (const item of [...prev, ...next]) byId.set(item.id, item);
+  return [...byId.values()].sort((a, b) => {
+    const aTime = a.updatedAt ? Date.parse(a.updatedAt) : 0;
+    const bTime = b.updatedAt ? Date.parse(b.updatedAt) : 0;
+    return bTime - aTime;
+  });
+}
+
+export function useMediaLibraryManager(
+  initialItems: MediaItem[],
+  initialNextOffsets: MediaNextOffsets = {},
+) {
   const [items, setItems] = useState(initialItems);
+  const [nextOffsets, setNextOffsets] = useState(initialNextOffsets);
   const [folder, setFolder] = useState("library");
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const hasMore = Object.keys(nextOffsets).length > 0;
 
   const clearStatus = () => {
     setError(null);
@@ -69,7 +86,28 @@ export function useMediaLibraryManager(initialItems: MediaItem[]) {
       if (fileInputRef.current) {
         fileInputRef.current.value = "";
       }
+      // 업로드는 스토리지 목록 맨 앞에 삽입되어 같은 폴더의 뒤 항목을 한 칸씩
+      // 밀어낸다. 다음 페이지 offset을 1 늘리지 않으면 밀려난 항목이 다시 읽혀
+      // 중복이 페이지 슬롯을 차지하고 끝 항목 하나가 누락된다.
+      setNextOffsets((prev) =>
+        prev[folder] !== undefined ? { ...prev, [folder]: prev[folder] + 1 } : prev,
+      );
       setMessage("이미지를 업로드했습니다.");
+    });
+  };
+
+  const handleLoadMore = () => {
+    if (!hasMore) return;
+    clearStatus();
+
+    startTransition(async () => {
+      const result = await loadMoreMediaLibraryItemsAction(nextOffsets);
+      if (result.error) {
+        setError(result.error);
+        return;
+      }
+      setItems((prev) => mergeItems(prev, result.items));
+      setNextOffsets(result.nextOffsets);
     });
   };
 
@@ -86,6 +124,14 @@ export function useMediaLibraryManager(initialItems: MediaItem[]) {
       }
 
       setItems((prev) => prev.filter((item) => item.path !== path));
+      // 삭제된 항목이 앞쪽에서 빠지면 뒤 항목이 한 칸씩 당겨진다. 다음 offset을
+      // 1 줄이지 않으면 당겨진 첫 항목이 건너뛰어진 채로 영구히 안 보인다.
+      const deletedFolder = path.split("/")[0];
+      setNextOffsets((prev) =>
+        prev[deletedFolder] !== undefined
+          ? { ...prev, [deletedFolder]: Math.max(0, prev[deletedFolder] - 1) }
+          : prev,
+      );
       setMessage("이미지를 삭제했습니다.");
     });
   };
@@ -103,8 +149,10 @@ export function useMediaLibraryManager(initialItems: MediaItem[]) {
     message,
     error,
     isPending,
+    hasMore,
     fileInputRef,
     handleUpload,
+    handleLoadMore,
     handleDelete,
     handleCopyUrl,
   };

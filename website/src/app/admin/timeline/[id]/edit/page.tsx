@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { getAdminContext } from "@/lib/actions/auth";
 import { getTimelineById } from "@/lib/data/timeline";
 import { updateTimelineAction } from "@/lib/actions/timeline";
 import TimelineForm from "@/components/admin/TimelineForm";
@@ -7,6 +8,7 @@ import TimelineForm from "@/components/admin/TimelineForm";
 type Params = Promise<{ id: string }>;
 
 export default async function AdminTimelineEditPage({ params }: { params: Params }) {
+  await getAdminContext();
   const { id } = await params;
   // 숫자가 아닌 id면 DB 쿼리가 22P02로 터져 프로덕션에서 500이 난다. 404가 맞다.
   const eventId = Number.parseInt(id, 10);

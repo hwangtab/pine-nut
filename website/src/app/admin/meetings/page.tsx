@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getAdminContext } from "@/lib/actions/auth";
 import { getAllMeetings } from "@/lib/data/meetings";
 import MeetingListActions from "./MeetingListActions";
 
@@ -7,6 +8,7 @@ export default async function AdminMeetingsPage({
 }: {
   searchParams: Promise<{ deleted?: string }>;
 }) {
+  await getAdminContext();
   const { deleted } = await searchParams;
   const showDeleted = deleted === "1";
   const meetings = await getAllMeetings({ includeDeleted: showDeleted });

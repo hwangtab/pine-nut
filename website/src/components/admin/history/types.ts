@@ -1,17 +1,17 @@
-import type { AuditEntry } from "@/lib/data/audit";
+import type { HistoryAuditEntry } from "@/lib/data/audit";
 
 export type VersionHistoryFilter = "all" | "page_content" | "news" | "timeline_events";
 
 export interface VersionHistoryManagerProps {
-  entries: AuditEntry[];
+  entries: HistoryAuditEntry[];
 }
 
 export interface VersionHistoryState {
   filter: VersionHistoryFilter;
   setFilter: (filter: VersionHistoryFilter) => void;
-  filteredEntries: AuditEntry[];
+  filteredEntries: HistoryAuditEntry[];
   message: string | null;
   error: string | null;
   isPending: boolean;
-  handleRestore: (entry: AuditEntry) => void;
+  handleRestore: (entry: HistoryAuditEntry) => void;
 }

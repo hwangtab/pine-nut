@@ -1,8 +1,10 @@
 import MediaLibraryManager from "@/components/admin/MediaLibraryManager";
-import { getMediaLibraryItems } from "@/lib/data/media-library";
+import { getAdminContext } from "@/lib/actions/auth";
+import { loadMediaLibraryItems } from "@/lib/data/media-library";
 
 export default async function AdminMediaPage() {
-  const items = await getMediaLibraryItems();
+  await getAdminContext();
+  const { items, nextOffsets } = await loadMediaLibraryItems();
 
-  return <MediaLibraryManager initialItems={items} />;
+  return <MediaLibraryManager initialItems={items} initialNextOffsets={nextOffsets} />;
 }

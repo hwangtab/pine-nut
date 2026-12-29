@@ -1,5 +1,6 @@
 import { createSupabaseServerClient } from "@/lib/supabase-server";
 import { isAdminRole, ROLE_RANK, type AdminRole } from "@/lib/admin-roles";
+import { loadAdminContext } from "@/lib/data/admin-session";
 
 export type MemberRole = AdminRole | "pending";
 
@@ -49,11 +50,8 @@ export async function getAdminMembers(): Promise<AdminMember[]> {
 }
 
 export async function getMyAdminMember(): Promise<{ role: AdminRole } | null> {
-  const supabase = await createSupabaseServerClient();
-  if (!supabase) return null;
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return null;
-  const { data, error } = await supabase.rpc("admin_role");
-  if (error || !isAdminRole(data)) return null;
-  return { role: data };
+  // layout/mypage/게시판 페이지가 같은 요청에서 getAdminContext와 함께 호출해도
+  // admin-session.ts의 React.cache가 사용자·권한 조회를 한 번만 수행한다.
+  const ctx = await loadAdminContext();
+  return ctx ? { role: ctx.role } : null;
 }

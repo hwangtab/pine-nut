@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -82,6 +82,18 @@ for (const entryFile of ["src/lib/actions/news.ts", "src/lib/actions/timeline.ts
   assert(
     !source.includes('redirect("/admin/login")'),
     `${entryFile} must not own the admin-login redirect directly.`,
+  );
+}
+
+const actionFiles = readdirSync(join(root, "src/lib/actions"), { recursive: true })
+  .map(String)
+  .filter((entry) => entry.endsWith(".ts"));
+for (const actionEntry of actionFiles) {
+  if (actionEntry === "auth.ts") continue;
+  const source = read(`src/lib/actions/${actionEntry}`);
+  assert(
+    !source.includes("admin-session"),
+    `src/lib/actions/${actionEntry} must not import admin-session directly (bypasses requireEditor/requireOwner gates).`,
   );
 }
 

@@ -1,6 +1,9 @@
+import { getAdminContext } from "@/lib/actions/auth";
 import { getSignatureStats } from "@/lib/data/signatures";
 
 export default async function AdminSignaturesPage() {
+  // service-role RPC(서명 집계)를 호출하는 페이지라 proxy 뒤에서도 한 번 더 확인한다.
+  await getAdminContext();
   const stats = await getSignatureStats(14);
   const maxDaily = Math.max(...stats.dailyCounts.map((d) => d.count), 1);
   const maxRegion = Math.max(

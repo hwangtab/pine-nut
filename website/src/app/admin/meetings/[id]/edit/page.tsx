@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import MeetingForm from "@/components/admin/MeetingForm";
+import { getAdminContext } from "@/lib/actions/auth";
 import { getMeetingById } from "@/lib/data/meetings";
 import { updateMeetingAction } from "@/lib/actions/meetings";
 
 export default async function EditMeetingPage({ params }: { params: Promise<{ id: string }> }) {
+  await getAdminContext();
   const { id: idParam } = await params;
   const id = Number.parseInt(idParam, 10);
   if (Number.isNaN(id)) notFound();

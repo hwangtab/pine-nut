@@ -1,4 +1,5 @@
 import SiteBuilderManager from "@/components/admin/SiteBuilderManager";
+import { getAdminContext } from "@/lib/actions/auth";
 import {
   BUILDER_PAGES,
   EXISTING_PAGE_SECTIONS,
@@ -7,6 +8,7 @@ import {
 import { getAllPageContent } from "@/lib/data/page-content";
 
 export default async function SiteBuilderPage() {
+  await getAdminContext();
   const allContent = await getAllPageContent();
 
   const initialValues = Object.fromEntries([

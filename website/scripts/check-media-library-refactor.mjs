@@ -64,7 +64,10 @@ for (const required of [
   "useTransition",
   "uploadMediaLibraryAction",
   "deleteMediaLibraryItemAction",
+  "loadMoreMediaLibraryItemsAction",
   "handleUpload",
+  "handleLoadMore",
+  "hasMore",
   "handleDelete",
   "handleCopyUrl",
   "fileInputRef",
@@ -72,6 +75,28 @@ for (const required of [
 ]) {
   assert(hookSource.includes(required), `useMediaLibraryManager.ts must contain ${required}.`);
 }
+
+const mediaDataSource = read("src/lib/data/media-library.ts");
+for (const required of [
+  "MEDIA_PAGE_SIZE",
+  "loadMediaLibraryItems",
+  "nextOffsets",
+  "MAX_MEDIA_ITEMS",
+]) {
+  assert(mediaDataSource.includes(required), `media-library.ts must contain ${required}.`);
+}
+
+const gridSource = read("src/components/admin/media/MediaLibraryGrid.tsx");
+assert(
+  gridSource.includes("handleLoadMore") && gridSource.includes("더 보기"),
+  "MediaLibraryGrid.tsx must expose the load-more control for paginated media listing.",
+);
+assert(
+  mediaActionSource.includes("requireActiveAdmin") &&
+    hookSource.includes("prev[folder] + 1") &&
+    hookSource.includes("prev[deletedFolder] - 1"),
+  "media load-more must allow viewers (active admin read) and compensate pagination offsets after upload/delete.",
+);
 
 const uploadSource = read("src/components/admin/media/MediaUploadPanel.tsx");
 for (const required of [

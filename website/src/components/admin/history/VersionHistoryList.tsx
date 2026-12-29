@@ -1,4 +1,4 @@
-import type { AuditEntry } from "@/lib/data/audit";
+import type { HistoryAuditEntry } from "@/lib/data/audit";
 import { VersionHistoryEntryCard } from "./VersionHistoryEntryCard";
 
 export function VersionHistoryList({
@@ -6,9 +6,9 @@ export function VersionHistoryList({
   isPending,
   handleRestore,
 }: {
-  filteredEntries: AuditEntry[];
+  filteredEntries: HistoryAuditEntry[];
   isPending: boolean;
-  handleRestore: (entry: AuditEntry) => void;
+  handleRestore: (entry: HistoryAuditEntry) => void;
 }) {
   return (
     <div className="space-y-4">

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { getAdminContext } from "@/lib/actions/auth";
 import { getNewsById } from "@/lib/data/news";
 import { updateNewsAction } from "@/lib/actions/news";
 import NewsForm from "@/components/admin/NewsForm";
@@ -7,6 +8,7 @@ import NewsForm from "@/components/admin/NewsForm";
 type Params = Promise<{ id: string }>;
 
 export default async function AdminNewsEditPage({ params }: { params: Params }) {
+  await getAdminContext();
   const { id } = await params;
   // 숫자가 아닌 id면 DB 쿼리가 22P02로 터져 프로덕션에서 500이 난다. 404가 맞다.
   const newsId = Number.parseInt(id, 10);

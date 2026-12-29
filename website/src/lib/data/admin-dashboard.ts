@@ -29,20 +29,15 @@ async function getTableCountStatus(
   let countQuery = supabase
     .from(table)
     .select("id", { count: "exact", head: true });
-  let checkQuery = supabase.from(table).select("id").limit(1);
-
   if (filterDeleted) {
     countQuery = countQuery.eq("is_deleted", false);
-    checkQuery = checkQuery.eq("is_deleted", false);
   }
 
-  const [countResult, checkResult] = await Promise.all([countQuery, checkQuery]);
-  const error = countResult.error ?? checkResult.error;
-
-  if (error) {
+  const countResult = await countQuery;
+  if (countResult.error) {
     return {
       value: "확인 필요",
-      warning: isMissingSupabaseRelationError(error)
+      warning: isMissingSupabaseRelationError(countResult.error)
         ? formatSupabaseRelationWarning(table, label)
         : `${label} 데이터를 불러오지 못했습니다. Supabase 연결 상태를 확인하세요.`,
     };

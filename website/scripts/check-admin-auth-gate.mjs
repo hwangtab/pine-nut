@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -15,6 +15,7 @@ function read(path) {
 }
 
 const proxySource = read("src/proxy.ts");
+const adminSessionSource = read("src/lib/data/admin-session.ts");
 const actionAuthSource = read("src/lib/actions/auth.ts");
 const adminMembersSource = read("src/lib/data/admin-members.ts");
 const migrationSql = read("supabase/migrations/20260701000001_admin_role_security_hardening.sql")
@@ -22,17 +23,24 @@ const migrationSql = read("supabase/migrations/20260701000001_admin_role_securit
   .replace(/\s+/g, " ");
 
 assert(
-  proxySource.includes('supabase.rpc("is_active_admin")'),
-  "admin proxy must verify active admin membership, not only login state.",
+  proxySource.includes("supabase.auth.getClaims()"),
+  "admin proxy must verify the session JWT locally via getClaims (falls back to getUser for symmetric keys).",
 );
 assert(
-  proxySource.includes("adminCheckError ? false"),
-  "admin proxy must fail closed when active-admin RPC cannot be checked.",
+  proxySource.includes('supabase.rpc("admin_role")') &&
+    proxySource.includes("isAdminRole(roleData)") &&
+    proxySource.includes("const canAccessAdmin = role !== null"),
+  "admin proxy must resolve the admin role via RPC and fail closed when it is not a valid role.",
+);
+assert(
+  proxySource.includes('headers.delete("x-admin-role")') &&
+    proxySource.includes('requestHeaders.set("x-admin-role", role)'),
+  "admin role header must be stripped from incoming requests and only set from the verified RPC result.",
 );
 assert(
   proxySource.includes("isAdminPublicPage") &&
     proxySource.includes("canAccessAdmin") &&
-    proxySource.includes(": response"),
+    proxySource.includes("redirectPreservingCookies"),
   "admin login/signup must stay reachable for non-admin or unclaimed users.",
 );
 assert(
@@ -44,9 +52,32 @@ assert(
   "authenticated non-admins must be redirected to /mypage from protected admin pages.",
 );
 assert(
-  proxySource.includes("response.cookies.getAll().forEach"),
+  proxySource.includes("pendingCookies") &&
+    proxySource.includes("applyCookiesToResponse") &&
+    proxySource.includes("response.cookies.set") &&
+    proxySource.includes("redirect") &&
+    proxySource.includes("applyCookiesToResponse(redirect"),
   "redirects must preserve refreshed Supabase session cookies (avoid silent logout).",
 );
+assert(
+  proxySource.includes("mergeCookiesIntoRequestHeaders") &&
+    proxySource.includes('headers.set("cookie"') &&
+    proxySource.includes("isDeletingCookie") &&
+    proxySource.includes("request: { headers: requestHeaders }"),
+  "refreshed cookies must also be merged into downstream request headers so layout/page do not refresh the token a second time.",
+);
+
+const adminPages = readdirSync(join(root, "src/app/admin"), { recursive: true })
+  .map(String)
+  .filter((entry) => entry.endsWith("page.tsx"))
+  .filter((entry) => !["login/page.tsx", "signup/page.tsx"].includes(entry.replaceAll("\\", "/")));
+for (const pageEntry of adminPages) {
+  const pageSource = read(join("src/app/admin", pageEntry));
+  assert(
+    pageSource.includes("getAdminContext"),
+    `admin page src/app/admin/${pageEntry} must call getAdminContext as defense-in-depth behind the proxy.`,
+  );
+}
 assert(
   migrationSql.includes("idx_admin_members_email_normalized_unique") &&
     migrationSql.includes("lower(btrim(email))"),
@@ -64,15 +95,29 @@ assert(
   "audit log inserts must be limited to editor+ admins, not read-only viewers.",
 );
 assert(
-  actionAuthSource.includes("pickHighestAdminMember") &&
-    actionAuthSource.includes("ROLE_RANK") &&
-    !actionAuthSource.includes('.order("role"'),
-  "admin action auth must choose roles by product rank, not lexicographic SQL ordering.",
+  adminSessionSource.includes("cache(") &&
+    adminSessionSource.includes("pickHighestAdminMember") &&
+    adminSessionSource.includes("ROLE_RANK") &&
+    !adminSessionSource.includes('.order("role"'),
+  "admin session resolution must be request-cached and choose roles by product rank, not lexicographic SQL ordering.",
 );
 assert(
-  adminMembersSource.includes('supabase.rpc("admin_role")') &&
+  adminSessionSource.includes("supabase.auth.getClaims()") &&
+    adminSessionSource.includes("claims?.sub") &&
+    adminSessionSource.includes("Promise.all") &&
+    adminSessionSource.includes('eq("user_id", userId)') &&
+    adminSessionSource.includes('eq("email", email)'),
+  "admin session resolution must verify the session JWT via getClaims and load user_id/email membership rows in parallel.",
+);
+assert(
+  actionAuthSource.includes("loadAdminContext") &&
+    !actionAuthSource.includes('.order("role"'),
+  "server-action auth helpers must reuse the cached admin context.",
+);
+assert(
+  adminMembersSource.includes("loadAdminContext") &&
     !adminMembersSource.includes('.order("role"'),
-  "admin UI role checks must use the same ranked DB role resolution as RLS.",
+  "admin UI role checks must reuse the same ranked/cached admin context as actions.",
 );
 
 console.log("Admin auth gate checks passed.");

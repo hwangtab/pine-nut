@@ -1,6 +1,6 @@
 "use client";
 
-import type { MediaItem } from "@/lib/data/media-library";
+import type { MediaItem, MediaNextOffsets } from "@/lib/data/media-library";
 import { MediaLibraryGrid } from "@/components/admin/media/MediaLibraryGrid";
 import { MediaLibraryIntro } from "@/components/admin/media/MediaLibraryIntro";
 import { MediaLibraryStatus } from "@/components/admin/media/MediaLibraryStatus";
@@ -9,12 +9,14 @@ import { useMediaLibraryManager } from "@/components/admin/media/useMediaLibrary
 
 interface MediaLibraryManagerProps {
   initialItems: MediaItem[];
+  initialNextOffsets?: MediaNextOffsets;
 }
 
 export default function MediaLibraryManager({
   initialItems,
+  initialNextOffsets,
 }: MediaLibraryManagerProps) {
-  const media = useMediaLibraryManager(initialItems);
+  const media = useMediaLibraryManager(initialItems, initialNextOffsets);
 
   return (
     <div className="mx-auto max-w-6xl space-y-8 p-6 md:p-10">
@@ -31,6 +33,9 @@ export default function MediaLibraryManager({
         items={media.items}
         handleCopyUrl={media.handleCopyUrl}
         handleDelete={media.handleDelete}
+        hasMore={media.hasMore}
+        handleLoadMore={media.handleLoadMore}
+        isPending={media.isPending}
       />
     </div>
   );
