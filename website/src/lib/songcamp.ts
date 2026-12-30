@@ -15,7 +15,7 @@ export const SONGCAMP_CLOSE_AT = new Date("2027-01-07T23:59:59+09:00");
 export const SONGCAMP_DATA_RETENTION_END = "2027-02-28";
 
 export const SONGCAMP_ORG_URL = "https://alf.seoul.kr/";
-export const SONGCAMP_OPEN_CHAT_URL = "https://open.kakao.com/me/Alfseoul";
+export const SONGCAMP_OPEN_CHAT_URL = "https://open.kakao.com/o/gOmnoUHi";
 export const SONGCAMP_STUDIO_URL = "https://studionol.co.kr/";
 
 export function isSongcampClosed(now: Date = new Date()): boolean {

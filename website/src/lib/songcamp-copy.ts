@@ -345,7 +345,7 @@ export const SONGCAMP_COPY: Record<SongcampLocale, SongcampCopy> = {
       eyebrow: "APPLY",
       title: "신청하는 모든 분이 함께합니다",
       intro:
-        "심사나 선발은 없습니다. 신청서를 내면 참가가 확정됩니다. 세부 안내는 오픈채팅에서 드립니다.",
+        "심사나 선발은 없습니다. 신청서를 내면 참가가 확정됩니다. 세부 일정과 서울 출발 시각·장소는 오픈채팅에서 안내합니다.",
       deadline: "신청 마감 · 2027년 1월 7일(목) 23:59",
       facts: ["참가비 없음", "숙식 제공", "서울 카풀", "하루만·일부 참여 가능"],
       contactTitle: "궁금한 점이 있나요?",
@@ -572,7 +572,7 @@ export const SONGCAMP_COPY: Record<SongcampLocale, SongcampCopy> = {
       eyebrow: "APPLY",
       title: "Sign up, and come along",
       intro:
-        "No auditions, no selection — everyone who signs up takes part. Signing up confirms your place. Come for as much of the camp as you can.",
+        "No auditions, no selection — everyone who signs up takes part. Signing up confirms your place. The detailed schedule, Seoul departure time, and meeting point will be shared in the open chat.",
       deadline: "Deadline · Thu, Jan 7, 2027 · 23:59 KST",
       facts: ["Free to join", "Lodging & meals", "Carpool from Seoul", "One day or part of the camp"],
       contactTitle: "Have a question?",
