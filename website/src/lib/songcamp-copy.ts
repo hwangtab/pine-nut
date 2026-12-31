@@ -270,7 +270,7 @@ export const SONGCAMP_COPY: Record<SongcampLocale, SongcampCopy> = {
         { title: "숙식 제공", body: "캠프 기간에 머물 숙소와 식사를 준비합니다. 필요한 사항은 신청서에 적어주세요." },
         {
           title: "서울 출발 카풀",
-          body: "서울에서 카풀로 같이 갑니다. 출발 시각과 장소는 신청 후 오픈채팅에서 알려드립니다.",
+          body: "서울에서 카풀로 같이 갑니다. 좌석은 송캠프 카풀 페이지에서 신청하고, 출발 시각과 장소는 오픈채팅에서 알려드립니다.",
         },
         {
           title: "하루만, 일부만 참여",
@@ -325,7 +325,7 @@ export const SONGCAMP_COPY: Record<SongcampLocale, SongcampCopy> = {
         },
         {
           q: "서울에서는 어떻게 가나요?",
-          a: "서울에서 카풀로 같이 갑니다. 출발 시각과 장소는 신청 후 오픈채팅에서 알려드립니다.",
+          a: "서울에서 카풀로 같이 갑니다. 좌석은 송캠프 카풀 페이지에서 신청하고, 출발 시각과 장소는 오픈채팅에서 알려드립니다.",
         },
         {
           q: "녹음이 더 필요하면요?",
@@ -497,7 +497,7 @@ export const SONGCAMP_COPY: Record<SongcampLocale, SongcampCopy> = {
         { title: "Lodging & meals provided", body: "We’ll provide a place to stay and meals. Tell us what you need in the form." },
         {
           title: "Carpool from Seoul",
-          body: "We’ll travel together from Seoul by carpool. Departure time and location will be shared in the open chat after you sign up.",
+          body: "We’ll travel together from Seoul by carpool. Book a seat on the Song Camp carpool page; departure details will be shared in the open chat.",
         },
         {
           title: "One day or part of the camp",
@@ -552,7 +552,7 @@ export const SONGCAMP_COPY: Record<SongcampLocale, SongcampCopy> = {
         },
         {
           q: "How do we get there from Seoul?",
-          a: "We’ll travel together from Seoul by carpool. Departure time and location will be shared in the open chat after you sign up.",
+          a: "We’ll travel together from Seoul by carpool. Book a seat on the Song Camp carpool page; departure details will be shared in the open chat.",
         },
         {
           q: "What if a song needs more recording?",
@@ -612,7 +612,7 @@ export const SONGCAMP_FORM_COPY: Record<SongcampLocale, SongcampFormCopy> = {
     partialSchedule: "참여 가능한 날짜와 시간",
     partialSchedulePlaceholder: "예: 1월 9일 오후부터 1월 10일 오전까지",
     carpool: "서울 출발 카풀을 이용하나요?",
-    carpoolHint: "출발 시각과 장소는 신청 후 오픈채팅에서 알려드립니다.",
+    carpoolHint: "좌석은 송캠프 카풀 페이지에서 신청할 수 있습니다. 세부 안내는 오픈채팅에서 드립니다.",
     lodging: "숙박이 필요한가요?",
     existingSongUrl: "가져올 곡이 있다면 링크를 알려주세요",
     existingSongUrlPlaceholder: "유튜브, 사운드클라우드, 드라이브 링크 등 (선택)",
@@ -666,7 +666,7 @@ export const SONGCAMP_FORM_COPY: Record<SongcampLocale, SongcampFormCopy> = {
     partialSchedule: "Which dates and times can you join?",
     partialSchedulePlaceholder: "e.g. Jan 9 afternoon through Jan 10 morning",
     carpool: "Will you use the carpool from Seoul?",
-    carpoolHint: "Departure time and location will be shared in the open chat after you sign up.",
+    carpoolHint: "Book a seat on the Song Camp carpool page. Final details will be shared in the open chat.",
     lodging: "Do you need a place to stay?",
     existingSongUrl: "If you have a song to bring, share a link",
     existingSongUrlPlaceholder: "YouTube, SoundCloud, Drive link, etc. (optional)",

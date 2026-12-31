@@ -5,6 +5,9 @@ export type SongcampLocale = "ko" | "en";
 
 export const SONGCAMP_KO_PATH = "/songcamp";
 export const SONGCAMP_EN_PATH = "/en/songcamp";
+export const SONGCAMP_CARPOOL_EVENT_KEY = "songcamp-2027";
+export const SONGCAMP_CARPOOL_KO_PATH = "/songcamp/carpool";
+export const SONGCAMP_CARPOOL_EN_PATH = "/en/songcamp/carpool";
 
 export const SONGCAMP_START = new Date("2027-01-09T00:00:00+09:00");
 export const SONGCAMP_END = new Date("2027-01-10T23:59:59+09:00");

@@ -15,6 +15,8 @@ import SongcampPoster from "@/components/songcamp/SongcampPoster";
 import SongcampStamp from "@/components/songcamp/SongcampStamp";
 import { SONGCAMP_COPY } from "@/lib/songcamp-copy";
 import {
+  SONGCAMP_CARPOOL_EN_PATH,
+  SONGCAMP_CARPOOL_KO_PATH,
   SONGCAMP_OPEN_CHAT_URL,
   SONGCAMP_ORG_URL,
   SONGCAMP_STUDIO_URL,
@@ -828,6 +830,13 @@ export default function SongcampPage({
                   {t.apply.chatCta}
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </a>
+                <Link
+                  href={locale === "en" ? SONGCAMP_CARPOOL_EN_PATH : SONGCAMP_CARPOOL_KO_PATH}
+                  className={`${BTN_LIGHT} min-h-[46px] px-4 py-2 text-sm`}
+                >
+                  {locale === "en" ? "Carpool seats" : "카풀 좌석 신청"}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
                 <a
                   href={SONGCAMP_ORG_URL}
                   target="_blank"

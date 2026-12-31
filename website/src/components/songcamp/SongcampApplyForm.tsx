@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { CalendarX2, CheckCircle2, ExternalLink, Send } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { Raccoon, Sparkle, WashiTape } from "@/components/songcamp/SongcampDoodles";
@@ -13,6 +14,8 @@ import {
   PARTICIPATION_TYPE_OPTIONS,
   ROLE_OPTIONS,
   SCHEDULE_OPTIONS,
+  SONGCAMP_CARPOOL_EN_PATH,
+  SONGCAMP_CARPOOL_KO_PATH,
   SONGCAMP_OPEN_CHAT_URL,
   SONGCAMP_ORG_URL,
   optionLabel,
@@ -218,6 +221,12 @@ export default function SongcampApplyForm({
               {copy.chatCta}
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
             </a>
+            <Link
+              href={locale === "en" ? SONGCAMP_CARPOOL_EN_PATH : SONGCAMP_CARPOOL_KO_PATH}
+              className={BTN_SECONDARY}
+            >
+              {locale === "en" ? "Book a carpool seat" : "카풀 좌석 신청"}
+            </Link>
             <a
               href={SONGCAMP_ORG_URL}
               target="_blank"

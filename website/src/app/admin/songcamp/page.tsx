@@ -35,14 +35,22 @@ export default async function AdminSongcampPage() {
             </a>
           </p>
         </div>
-        {rows.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2">
           <a
-            href="/api/admin/songcamp/export"
-            className="inline-flex min-h-[44px] items-center rounded-full bg-[var(--color-forest)] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[var(--color-forest-light)]"
+            href="/admin/songcamp/carpool"
+            className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] px-5 py-2.5 text-sm font-bold text-[var(--color-admin-text)] transition-colors hover:border-[var(--color-forest)]/50"
           >
-            전체 CSV 내보내기
+            카풀 명단
           </a>
-        )}
+          {rows.length > 0 && (
+            <a
+              href="/api/admin/songcamp/export"
+              className="inline-flex min-h-[44px] items-center rounded-full bg-[var(--color-forest)] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[var(--color-forest-light)]"
+            >
+              전체 CSV 내보내기
+            </a>
+          )}
+        </div>
       </div>
 
       <div className="mb-6 rounded-2xl border border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] px-5 py-4 text-sm leading-relaxed text-[var(--color-admin-muted)]">
