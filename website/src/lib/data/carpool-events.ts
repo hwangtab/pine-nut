@@ -20,6 +20,7 @@ interface TripRow {
 interface BookingRow {
   trip_id: string;
   seat_no: number;
+  name: string;
 }
 
 export type PublicCarpoolEventResult =
@@ -28,8 +29,9 @@ export type PublicCarpoolEventResult =
 
 /**
  * 공개 카풀 페이지·API용 조회. 차량 목록과 예약 좌석을 동시에 읽고,
- * 신청자 이름·연락처는 응답에 넣지 않는다. 왕복 등 다른 방향이 같은
- * event_key에 있어도 trip_id로 구분해 좌석을 집계한다.
+ * 탑승 확정 명단에는 확정 탑승자와 좌석 신청자 이름을 합쳐 보여준다.
+ * 연락처는 응답에 넣지 않는다. 왕복 등 다른 방향이 같은 event_key에
+ * 있어도 trip_id로 구분해 좌석을 집계한다.
  */
 export async function getPublicCarpoolEvent(eventKey: string): Promise<PublicCarpoolEventResult> {
   const key = eventKey.trim();
@@ -49,7 +51,7 @@ export async function getPublicCarpoolEvent(eventKey: string): Promise<PublicCar
       .order("sort_order", { ascending: true }),
     supabase
       .from("carpool_bookings")
-      .select("trip_id, seat_no")
+      .select("trip_id, seat_no, name")
       .eq("event_key", key)
       .order("created_at"),
   ]);
@@ -67,10 +69,15 @@ export async function getPublicCarpoolEvent(eventKey: string): Promise<PublicCar
   if (trips.length === 0) return { ok: false, reason: "notFound" };
 
   const taken: Record<string, number[]> = {};
-  for (const trip of trips) taken[trip.id] = [];
+  const bookedNames: Record<string, string[]> = {};
+  for (const trip of trips) {
+    taken[trip.id] = [];
+    bookedNames[trip.id] = [];
+  }
   for (const row of (bookingResult.data ?? []) as BookingRow[]) {
     if (!taken[row.trip_id]) continue;
     taken[row.trip_id].push(row.seat_no);
+    if (row.name) bookedNames[row.trip_id].push(row.name);
   }
 
   const now = Date.now();
@@ -87,7 +94,9 @@ export async function getPublicCarpoolEvent(eventKey: string): Promise<PublicCar
       closesAt: trip.closes_at,
       capacity: trip.capacity,
       openSeats: trip.open_seats,
-      boardedNames: trip.boarded_names ?? [],
+      boardedNames: Array.from(
+        new Set([...(trip.boarded_names ?? []), ...(bookedNames[trip.id] ?? [])]),
+      ),
       notes: trip.notes,
       takenSeats,
       closed,

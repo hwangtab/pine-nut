@@ -44,7 +44,7 @@ const COPY = {
     phone: "휴대폰 번호",
     phonePlaceholder: "010-0000-0000",
     consent:
-      "이름, 휴대폰 번호, 선택한 좌석, 접속 IP 해시는 송캠프 카풀 좌석 배정과 연락을 위해서만 사용하며, 2027년 2월 28일까지 보관 후 파기합니다.",
+      "이름, 휴대폰 번호, 선택한 좌석, 접속 IP 해시는 송캠프 카풀 좌석 배정과 연락을 위해서만 사용하며, 2027년 2월 28일까지 보관 후 파기합니다. 신청자 이름은 카풀 페이지의 탑승 확정 명단에 공개되며, 휴대폰 번호는 공개되지 않습니다.",
     agree: "위 내용을 확인했고, 개인정보 수집·이용에 동의합니다.",
     submit: "좌석 신청하기",
     submitting: "신청 중…",
@@ -82,7 +82,7 @@ const COPY = {
     phone: "Phone number",
     phonePlaceholder: "+82 10-0000-0000",
     consent:
-      "Your name, phone number, chosen seat, and hashed IP address are used only to assign and coordinate your Song Camp carpool seat. They are kept until February 28, 2027, then deleted.",
+      "Your name, phone number, chosen seat, and hashed IP address are used only to assign and coordinate your Song Camp carpool seat. They are kept until February 28, 2027, then deleted. Your name is shown in the public confirmed-rider list on the carpool page; your phone number is not published.",
     agree: "I have read the above and agree to the collection and use of my personal information.",
     submit: "Book this seat",
     submitting: "Sending…",

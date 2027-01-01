@@ -629,8 +629,9 @@ assert(
   carpoolPrivacy.includes("휴대전화번호") &&
     carpoolPrivacy.includes("2027년 2월 28일") &&
     carpoolPrivacy.includes("IP") &&
-    carpoolPrivacy.includes("공개 카풀 페이지에 표시하지 않"),
-  "privacy.section1.carpoolContent must disclose carpool fields, the 2027-02-28 retention cutover, IP hashing, and that rider names are not published.",
+    carpoolPrivacy.includes("탑승 확정 명단에 표시") &&
+    carpoolPrivacy.includes("휴대전화번호는 공개되지 않"),
+  "privacy.section1.carpoolContent must disclose carpool fields, the 2027-02-28 retention cutover, IP hashing, public display of rider names, and that phone numbers are not published.",
 );
 const namudaPrivacy = extractDefaultValue(privacySource, "privacy.section1.namudaContent");
 assert(
@@ -640,11 +641,19 @@ assert(
     namudaPrivacy.includes("대표자 연락처는 공개되지 않"),
   "privacy.section1.namudaContent must disclose performance application fields, the 2027-03-31 retention cutover, IP hashing, and that contact details are not published.",
 );
+const enCarpoolPrivacy = extractDefaultValue(
+  enPrivacySource,
+  "en.privacy.section1.carpoolContent",
+  enPrivacyPagePath,
+);
 assert(
-  extractDefaultValue(enPrivacySource, "en.privacy.section1.carpoolContent", enPrivacyPagePath).includes(
-    "February 28, 2027",
-  ),
+  enCarpoolPrivacy.includes("February 28, 2027"),
   "en.privacy.section1.carpoolContent must cross-reference the 2027-02-28 retention cutover.",
+);
+assert(
+  enCarpoolPrivacy.includes("confirmed-rider list") &&
+    /phone numbers are not published/i.test(enCarpoolPrivacy),
+  "en.privacy.section1.carpoolContent must disclose that rider names are shown publicly and phone numbers are not published.",
 );
 assert(
   extractDefaultValue(enPrivacySource, "en.privacy.section1.namudaContent", enPrivacyPagePath).includes(
