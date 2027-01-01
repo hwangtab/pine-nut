@@ -4,6 +4,10 @@ import SongcampCarpoolBoard from "@/components/songcamp/SongcampCarpoolBoard";
 import type { PublicCarpoolEvent } from "@/lib/carpool-events";
 import { Sparkle, WashiTape } from "@/components/songcamp/SongcampDoodles";
 import {
+  SONGCAMP_BTN_PRIMARY,
+  SONGCAMP_BTN_SECONDARY,
+} from "@/components/songcamp/songcamp-button-styles";
+import {
   SONGCAMP_CARPOOL_EN_PATH,
   SONGCAMP_CARPOOL_KO_PATH,
   SONGCAMP_EN_PATH,
@@ -60,7 +64,7 @@ export default function SongcampCarpoolPage({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
               href={backHref}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border-2 border-[#111] bg-[#111] px-4 py-1.5 text-sm font-bold text-[#FFE24A] shadow-[3px_3px_0_0_#FF4D8D] transition-transform hover:-translate-y-0.5"
+              className={`${SONGCAMP_BTN_SECONDARY} min-h-[40px] rounded-full px-4 py-1.5 text-sm`}
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               {copy.back}
@@ -117,7 +121,7 @@ export default function SongcampCarpoolPage({
             <div className="mt-4 flex flex-wrap gap-3">
               <Link
                 href={backHref}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-full border-[3px] border-[#111] bg-[#FFE24A] px-5 py-2.5 text-sm font-bold text-[#111] shadow-[4px_4px_0_0_#111] transition-all hover:-translate-y-0.5"
+                className={`${SONGCAMP_BTN_SECONDARY} min-h-[44px] rounded-full px-5 py-2.5 text-sm`}
               >
                 {copy.back}
               </Link>
@@ -125,7 +129,7 @@ export default function SongcampCarpoolPage({
                 href={SONGCAMP_OPEN_CHAT_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border-[3px] border-[#111] bg-[#111] px-5 py-2.5 text-sm font-bold text-[#FFE24A] shadow-[4px_4px_0_0_#FF4D8D] transition-all hover:-translate-y-0.5"
+                className={`${SONGCAMP_BTN_PRIMARY} min-h-[44px] rounded-full px-5 py-2.5 text-sm`}
               >
                 {copy.contact}
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />

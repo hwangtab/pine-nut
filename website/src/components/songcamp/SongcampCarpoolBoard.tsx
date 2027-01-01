@@ -3,6 +3,11 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { CheckCircle2, Clock, MapPin, Users } from "lucide-react";
 import { Sparkle, WashiTape } from "@/components/songcamp/SongcampDoodles";
+import {
+  SONGCAMP_BTN_DISABLED,
+  SONGCAMP_BTN_PRIMARY,
+  SONGCAMP_BTN_SECONDARY,
+} from "@/components/songcamp/songcamp-button-styles";
 import type { PublicCarpoolEvent, PublicCarpoolTrip } from "@/lib/carpool-events";
 import {
   SONGCAMP_CARPOOL_EVENT_KEY,
@@ -237,7 +242,7 @@ export default function SongcampCarpoolBoard({
               setSelection(null);
               load();
             }}
-            className="inline-flex min-h-[46px] items-center justify-center rounded-full border-[3px] border-[#111] bg-[#FFF8E8] px-5 py-2.5 text-sm font-bold text-[#111] shadow-[4px_4px_0_0_#111] transition-all hover:-translate-y-0.5 hover:bg-[#FFE24A]"
+            className={`${SONGCAMP_BTN_SECONDARY} min-h-[46px] rounded-full px-5 py-2.5 text-sm`}
           >
             {copy.backToList}
           </button>
@@ -245,7 +250,7 @@ export default function SongcampCarpoolBoard({
             href={SONGCAMP_OPEN_CHAT_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[46px] items-center justify-center rounded-full border-[3px] border-[#111] bg-[#111] px-5 py-2.5 text-sm font-bold text-[#FFE24A] shadow-[4px_4px_0_0_#FF4D8D] transition-all hover:-translate-y-0.5"
+            className={`${SONGCAMP_BTN_PRIMARY} min-h-[46px] rounded-full px-5 py-2.5 text-sm`}
           >
             {copy.chatCta}
           </a>
@@ -372,11 +377,11 @@ export default function SongcampCarpoolBoard({
                           setError(null);
                           setSelection({ tripId: trip.id, seatNo });
                         }}
-                        className={`flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#111] text-sm font-bold transition-all ${
+                        className={`flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#111] text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5CE1E6] ${
                           isTaken
-                            ? "cursor-not-allowed bg-[#111]/10 text-[#111]/35 line-through"
+                            ? "cursor-not-allowed bg-[#111]/10 text-[#111]/45 line-through"
                             : isSelected
-                              ? "bg-[#111] text-[#FFE24A] shadow-[3px_3px_0_0_#FF4D8D]"
+                              ? "bg-[#FF4D8D] text-[#111] shadow-[3px_3px_0_0_#111]"
                               : disabled
                                 ? "cursor-not-allowed bg-white text-[#111]/35"
                                 : "bg-white text-[#111] shadow-[2px_2px_0_0_#111] hover:-translate-y-0.5 hover:bg-[#FFE24A]"
@@ -480,9 +485,9 @@ export default function SongcampCarpoolBoard({
           <button
             type="submit"
             disabled={submitting || !selection}
-            className="mt-6 inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full border-[3px] border-[#111] bg-[#111] px-6 py-3 text-base font-bold text-[#FFE24A] shadow-[5px_5px_0_0_#FF4D8D] transition-all hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
+            className={`${SONGCAMP_BTN_PRIMARY} ${SONGCAMP_BTN_DISABLED} mt-6 min-h-[50px] w-full rounded-full px-6 py-3 text-base disabled:cursor-not-allowed`}
           >
-            <Sparkle className="h-4 w-4" color="#FF4D8D" />
+            <Sparkle className="h-4 w-4" color="#FFF8E8" />
             {submitting ? copy.submitting : copy.submit}
           </button>
         </form>

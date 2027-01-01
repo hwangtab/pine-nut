@@ -6,6 +6,11 @@ import { CalendarX2, CheckCircle2, ExternalLink, Send } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { Raccoon, Sparkle, WashiTape } from "@/components/songcamp/SongcampDoodles";
 import SongcampStamp from "@/components/songcamp/SongcampStamp";
+import {
+  SONGCAMP_BTN_DISABLED,
+  SONGCAMP_BTN_PRIMARY,
+  SONGCAMP_BTN_SECONDARY,
+} from "@/components/songcamp/songcamp-button-styles";
 import { SONGCAMP_COPY, SONGCAMP_FORM_COPY } from "@/lib/songcamp-copy";
 import {
   CARPOOL_OPTIONS,
@@ -27,10 +32,6 @@ const FIELD_CLASS =
   "w-full rounded-2xl border-2 border-[#111] bg-white px-4 py-3 text-base font-normal text-[#111] shadow-[3px_3px_0_0_#111] placeholder:text-[#111]/50 transition-shadow focus:outline-none focus:ring-4 focus:ring-[#5CE1E6] sm:text-[15px]";
 const PILL_CLASS =
   "inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full border-2 border-[#111] bg-white px-4 py-2 text-center text-[15px] font-semibold leading-snug text-[#111] shadow-[2px_2px_0_0_#111] transition-all hover:bg-[#FFF3B0] peer-checked:bg-[#FFE24A] peer-checked:text-[#111] peer-checked:shadow-[3px_3px_0_0_#FF4D8D] peer-focus-visible:ring-4 peer-focus-visible:ring-[#5CE1E6]";
-const BTN_PRIMARY =
-  "inline-flex min-h-[48px] items-center justify-center gap-2 border-[3px] border-[#111] bg-[#FFE24A] px-6 py-3 text-base font-bold text-[#111] shadow-[5px_5px_0_0_#111] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_0_#111] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_0_#111]";
-const BTN_SECONDARY =
-  "inline-flex min-h-[48px] items-center justify-center gap-2 border-[3px] border-[#111] bg-[#FFFDF7] px-6 py-3 text-base font-bold text-[#111] shadow-[5px_5px_0_0_#111] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_0_#111] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_0_#111]";
 const CARD_CLASS =
   "relative rounded-[28px] border-[3px] border-[#111] bg-[#FFFDF7] p-5 shadow-[8px_8px_0_0_#111] sm:p-8";
 const LABEL_CLASS = "mb-1.5 block text-[15px] font-bold text-[#111]";
@@ -149,7 +150,7 @@ export default function SongcampApplyForm({
             href={SONGCAMP_OPEN_CHAT_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${BTN_PRIMARY} mt-6`}
+            className={`${SONGCAMP_BTN_PRIMARY} mt-6 min-h-[48px] px-6 py-3 text-base`}
           >
             {copy.chatCta}
             <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -216,14 +217,14 @@ export default function SongcampApplyForm({
               href={SONGCAMP_OPEN_CHAT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className={BTN_PRIMARY}
+              className={`${SONGCAMP_BTN_PRIMARY} min-h-[48px] px-6 py-3 text-base`}
             >
               {copy.chatCta}
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
             </a>
             <Link
               href={locale === "en" ? SONGCAMP_CARPOOL_EN_PATH : SONGCAMP_CARPOOL_KO_PATH}
-              className={BTN_SECONDARY}
+              className={`${SONGCAMP_BTN_SECONDARY} min-h-[48px] px-6 py-3 text-base`}
             >
               {locale === "en" ? "Book a carpool seat" : "카풀 좌석 신청"}
             </Link>
@@ -231,7 +232,7 @@ export default function SongcampApplyForm({
               href={SONGCAMP_ORG_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className={BTN_SECONDARY}
+              className={`${SONGCAMP_BTN_SECONDARY} min-h-[48px] px-6 py-3 text-base`}
             >
               {copy.orgCta}
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -516,13 +517,13 @@ export default function SongcampApplyForm({
         <button
           type="submit"
           disabled={status === "submitting"}
-          className={`${BTN_PRIMARY} mt-8 w-full disabled:cursor-wait disabled:opacity-60`}
+          className={`${SONGCAMP_BTN_PRIMARY} ${SONGCAMP_BTN_DISABLED} mt-8 min-h-[48px] w-full px-6 py-3 text-base disabled:cursor-wait`}
         >
           {status === "submitting" ? (
             copy.submitting
           ) : (
             <>
-              <Sparkle className="h-4 w-4" color="#FF4D8D" />
+              <Sparkle className="h-4 w-4" color="#FFF8E8" />
               {copy.submit}
               <Send className="h-4 w-4" aria-hidden="true" />
             </>

@@ -13,6 +13,10 @@ import {
 } from "@/components/songcamp/SongcampDoodles";
 import SongcampPoster from "@/components/songcamp/SongcampPoster";
 import SongcampStamp from "@/components/songcamp/SongcampStamp";
+import {
+  SONGCAMP_BTN_PRIMARY,
+  SONGCAMP_BTN_SECONDARY,
+} from "@/components/songcamp/songcamp-button-styles";
 import { SONGCAMP_COPY } from "@/lib/songcamp-copy";
 import {
   SONGCAMP_CARPOOL_EN_PATH,
@@ -38,11 +42,6 @@ const PANEL_SHADOWS = [
   "shadow-[8px_8px_0_0_#5CE1E6]",
   "shadow-[8px_8px_0_0_#FFE24A]",
 ];
-const BTN_DARK =
-  "inline-flex min-h-[52px] items-center justify-center gap-2 border-[3px] border-[#111] bg-[#111] px-6 py-3 text-base font-bold text-[#FFE24A] shadow-[5px_5px_0_0_#FF4D8D] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_0_#FF4D8D] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_0_#FF4D8D]";
-const BTN_LIGHT =
-  "inline-flex min-h-[52px] items-center justify-center gap-2 border-[3px] border-[#111] bg-[#FFF8E8] px-6 py-3 text-base font-bold text-[#111] shadow-[5px_5px_0_0_#111] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_0_#111] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_0_#111]";
-
 function Halftone({
   className = "",
   color = "#111111",
@@ -252,11 +251,17 @@ export default function SongcampPage({
             </ul>
 
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-              <a href="#apply" className={BTN_DARK}>
+              <a
+                href="#apply"
+                className={`${SONGCAMP_BTN_PRIMARY} min-h-[52px] px-6 py-3 text-base`}
+              >
                 {t.hero.primaryCta}
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </a>
-              <a href="#about" className={BTN_LIGHT}>
+              <a
+                href="#about"
+                className={`${SONGCAMP_BTN_SECONDARY} min-h-[52px] px-6 py-3 text-base`}
+              >
                 {t.hero.secondaryCta}
               </a>
             </div>
@@ -825,14 +830,14 @@ export default function SongcampPage({
                   href={SONGCAMP_OPEN_CHAT_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`${BTN_DARK} min-h-[46px] px-4 py-2 text-sm`}
+                  className={`${SONGCAMP_BTN_PRIMARY} min-h-[46px] px-4 py-2 text-sm`}
                 >
                   {t.apply.chatCta}
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <Link
                   href={locale === "en" ? SONGCAMP_CARPOOL_EN_PATH : SONGCAMP_CARPOOL_KO_PATH}
-                  className={`${BTN_LIGHT} min-h-[46px] px-4 py-2 text-sm`}
+                  className={`${SONGCAMP_BTN_SECONDARY} min-h-[46px] px-4 py-2 text-sm`}
                 >
                   {locale === "en" ? "Carpool seats" : "카풀 좌석 신청"}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -841,7 +846,7 @@ export default function SongcampPage({
                   href={SONGCAMP_ORG_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`${BTN_LIGHT} min-h-[46px] px-4 py-2 text-sm`}
+                  className={`${SONGCAMP_BTN_SECONDARY} min-h-[46px] px-4 py-2 text-sm`}
                 >
                   {t.apply.orgCta}
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
