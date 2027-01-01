@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local PII exports and SMS send logs — never commit
+/.sms/
+/songcamp-*.csv
