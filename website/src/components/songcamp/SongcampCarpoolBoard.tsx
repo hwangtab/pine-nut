@@ -22,7 +22,6 @@ interface CarpoolTrip {
   boardedNames: string[];
   notes: string | null;
   takenSeats: number[];
-  riderNames: string[];
   closed: boolean;
   full: boolean;
 }
@@ -51,11 +50,10 @@ const COPY = {
     tripClosed: "신청 마감",
     deadline: "신청 마감",
     boarded: "탑승 확정",
-    booked: "신청한 좌석",
     seatsTitle: "좌석 선택",
     takenSeat: "신청 완료",
     formTitle: "내 좌석 신청",
-    formHint: "이름·연락처와 좌석을 확인한 뒤 신청해주세요. 한 번호로 한 방향에 한 자리만 신청할 수 있습니다.",
+    formHint: "송캠프 참가 신청에 등록한 휴대폰 번호로만 신청할 수 있습니다. 이름·연락처와 좌석을 확인한 뒤 신청해주세요. 한 번호로 한 방향에 한 자리만 신청할 수 있습니다.",
     noSelection: "먼저 위에서 차량과 좌석을 골라주세요.",
     selected: "선택한 좌석",
     name: "이름",
@@ -90,11 +88,10 @@ const COPY = {
     tripClosed: "Closed",
     deadline: "Deadline",
     boarded: "Confirmed riders",
-    booked: "Booked seats",
     seatsTitle: "Choose a seat",
     takenSeat: "Booked",
     formTitle: "Book my seat",
-    formHint: "Check your name, phone number, and seat, then send the form. One phone number can book one seat per direction.",
+    formHint: "Please use the phone number you registered with for Song Camp. Check your name, phone number, and seat, then send the form. One phone number can book one seat per direction.",
     noSelection: "Please choose a vehicle and seat above first.",
     selected: "Selected seat",
     name: "Name",
@@ -369,22 +366,6 @@ export default function SongcampCarpoolBoard({ locale }: { locale: SongcampLocal
                     </li>
                   ))}
                 </ul>
-
-                {trip.riderNames.length > 0 && (
-                  <>
-                    <p className="mt-3 text-xs font-bold text-[#111]/65">{copy.booked}</p>
-                    <ul className="mt-2 flex flex-wrap gap-1.5">
-                      {trip.riderNames.map((name, nameIndex) => (
-                        <li
-                          key={`booked-${nameIndex}-${name}`}
-                          className="rounded-full border-2 border-[#111] bg-[#FFD9E6] px-3 py-1 text-sm font-semibold text-[#111]"
-                        >
-                          {name}
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                )}
 
                 <p className="mt-5 text-sm font-bold text-[#111]">{copy.seatsTitle}</p>
                 <div className="mt-2 flex flex-wrap gap-2">

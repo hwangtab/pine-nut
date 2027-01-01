@@ -17,6 +17,9 @@ export interface AdminDashboardData {
   newsStatus: AdminDashboardMetricStatus;
   timelineStatus: AdminDashboardMetricStatus;
   signatureStatus: AdminDashboardMetricStatus;
+  songcampStatus: AdminDashboardMetricStatus;
+  carpoolStatus: AdminDashboardMetricStatus;
+  performanceStatus: AdminDashboardMetricStatus;
   warnings: string[];
 }
 
@@ -55,22 +58,38 @@ export async function getAdminDashboardData(): Promise<AdminDashboardData> {
     throw new Error("Supabase is not configured for admin dashboard.");
   }
 
-  const [newsStatus, timelineStatus, signatureStatus] = await Promise.all([
+  const [
+    newsStatus,
+    timelineStatus,
+    signatureStatus,
+    songcampStatus,
+    carpoolStatus,
+    performanceStatus,
+  ] = await Promise.all([
     getTableCountStatus(supabase, "news", "소식", true),
     getTableCountStatus(supabase, "timeline_events", "타임라인", true),
     getTableCountStatus(supabase, "signatures", "서명"),
+    getTableCountStatus(supabase, "songcamp_applications", "송캠프 신청"),
+    getTableCountStatus(supabase, "carpool_bookings", "송캠프 카풀 예약"),
+    getTableCountStatus(supabase, "performance_applications", "주말 공연 신청"),
   ]);
 
   const warnings = [
     newsStatus.warning,
     timelineStatus.warning,
     signatureStatus.warning,
+    songcampStatus.warning,
+    carpoolStatus.warning,
+    performanceStatus.warning,
   ].filter((warning): warning is string => Boolean(warning));
 
   return {
     newsStatus,
     timelineStatus,
     signatureStatus,
+    songcampStatus,
+    carpoolStatus,
+    performanceStatus,
     warnings,
   };
 }

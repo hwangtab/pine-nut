@@ -5,6 +5,7 @@ import {
 } from "@/lib/carpool";
 import { getClientIp, hashIp } from "@/lib/signatures/api/request";
 import { jsonErrorResponse } from "@/lib/signatures/api/responses";
+import { SONGCAMP_CARPOOL_EVENT_KEY } from "@/lib/songcamp";
 import { createSupabaseServiceClient } from "@/lib/supabase-service";
 
 export const dynamic = "force-dynamic";
@@ -28,6 +29,7 @@ const MESSAGES: Record<Locale, Record<string, string>> = {
     phoneTaken: "이 번호로 이미 자리가 잡혀 있습니다. 변경은 오픈채팅으로 알려주세요.",
     full: "이 차량은 자리가 다 찼습니다. 다른 차량을 골라주세요.",
     seatTaken: "방금 다른 분이 이 자리를 신청했습니다. 다른 자리를 골라주세요.",
+    notSongcampApplicant: "송캠프 참가 신청에 등록한 휴대폰 번호로만 좌석을 신청할 수 있습니다. 먼저 송캠프 참가 신청을 해주세요.",
   },
   en: {
     invalid: "Invalid request.",
@@ -42,6 +44,7 @@ const MESSAGES: Record<Locale, Record<string, string>> = {
     phoneTaken: "A seat is already booked with this phone number. Please message us in the open chat to change it.",
     full: "This vehicle is full. Please choose another one.",
     seatTaken: "Someone just took that seat. Please choose another one.",
+    notSongcampApplicant: "Please use the phone number you registered with for Song Camp. If you haven’t applied to the camp yet, please apply first.",
   },
 };
 
@@ -64,7 +67,6 @@ interface TripRow {
 interface BookingRow {
   trip_id: string;
   seat_no: number;
-  name: string;
 }
 
 function localeOf(body: Record<string, unknown>): Locale {
@@ -109,7 +111,7 @@ export async function GET(
 
   const { data: bookingData, error: bookingError } = await supabase
     .from("carpool_bookings")
-    .select("trip_id, seat_no, name")
+    .select("trip_id, seat_no")
     .in(
       "trip_id",
       trips.map((trip) => trip.id),
@@ -121,15 +123,12 @@ export async function GET(
   }
 
   const taken: Record<string, number[]> = {};
-  const riders: Record<string, string[]> = {};
   for (const trip of trips) {
     taken[trip.id] = [];
-    riders[trip.id] = [];
   }
   for (const row of (bookingData ?? []) as BookingRow[]) {
     if (!taken[row.trip_id]) continue;
     taken[row.trip_id].push(row.seat_no);
-    riders[row.trip_id].push(row.name);
   }
 
   const now = Date.now();
@@ -148,7 +147,6 @@ export async function GET(
       boardedNames: trip.boarded_names ?? [],
       notes: trip.notes,
       takenSeats: taken[trip.id] ?? [],
-      riderNames: riders[trip.id] ?? [],
       closed,
       full: (taken[trip.id]?.length ?? 0) >= trip.open_seats,
     };
@@ -235,6 +233,21 @@ export async function POST(
   }
   if (seatNo < 1 || seatNo > trip.open_seats) {
     return jsonErrorResponse(msg(locale, "seat"), 400);
+  }
+
+  // 송캠프 카풀은 송캠프 참가 신청에 등록된 번호만 예약할 수 있다.
+  // (다른 행사 카풀은 이 제한을 타지 않는다.)
+  if (eventKey === SONGCAMP_CARPOOL_EVENT_KEY) {
+    const { data: applicant, error: applicantError } = await supabase
+      .from("songcamp_applications")
+      .select("id")
+      .eq("phone", phone)
+      .maybeSingle();
+    if (applicantError) {
+      console.error("carpool events: applicant check failed", applicantError.message);
+      return jsonErrorResponse(msg(locale, "unavailable"), 500);
+    }
+    if (!applicant) return jsonErrorResponse(msg(locale, "notSongcampApplicant"), 403);
   }
 
   // 이미 차량에 타기로 확정된 사람은 따로 신청하지 않아도 된다.

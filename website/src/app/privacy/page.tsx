@@ -16,7 +16,7 @@ export default function PrivacyPage() {
     <div className="min-h-screen bg-[var(--color-bg)]">
       <UtilityHeader
         title={<EditableText contentKey="privacy.header.title" defaultValue="개인정보처리방침" as="span" page="privacy" section="header" />}
-        subtitle={<EditableText contentKey="privacy.header.subtitle" defaultValue="최종 수정일: 2026년 12월 27일" as="span" page="privacy" section="header" />}
+        subtitle={<EditableText contentKey="privacy.header.subtitle" defaultValue="최종 수정일: 2027년 1월 1일" as="span" page="privacy" section="header" />}
         eyebrow={<EditableText contentKey="privacy.header.eyebrow" defaultValue="법적 안내" as="span" page="privacy" section="header" />}
         tone="warm"
       />
@@ -98,6 +98,42 @@ export default function PrivacyPage() {
               </div>
               <div className="bg-[var(--color-bg)] rounded-[var(--radius-card)] p-5">
                 <EditableText
+                  contentKey="privacy.section1.carpoolTitle"
+                  defaultValue="송캠프 카풀 좌석 신청 시"
+                  as="h3"
+                  page="privacy"
+                  section="section1"
+                  className="font-semibold text-[var(--color-text)] mb-2"
+                />
+                <EditableRichText
+                  contentKey="privacy.section1.carpoolContent"
+                  defaultValue="이름(필수), 휴대전화번호(필수), 신청한 차량·좌석 정보를 수집합니다. 송캠프 참가 신청에 등록된 휴대전화번호로만 좌석을 신청할 수 있으며, 좌석 배정과 출발 안내를 위해서만 사용합니다. 정보는 2027년 2월 28일까지 보관한 뒤 파기합니다. 같은 번호로 중복 신청되는 것을 막기 위해 번호를 대조하며, 부정 신청을 제한하기 위해 접속 IP를 해시값으로 저장합니다. 신청자 이름은 공개 카풀 페이지에 표시하지 않으며, 좌석 변경·취소는 오픈채팅으로 요청할 수 있습니다."
+                  page="privacy"
+                  section="section1"
+                  renderMode="paragraph"
+                  className="text-[var(--color-text-muted)] text-[15px] leading-relaxed"
+                />
+              </div>
+              <div className="bg-[var(--color-bg)] rounded-[var(--radius-card)] p-5">
+                <EditableText
+                  contentKey="privacy.section1.namudaTitle"
+                  defaultValue="‘우리가 나무다’ 출연 신청 시"
+                  as="h3"
+                  page="privacy"
+                  section="section1"
+                  className="font-semibold text-[var(--color-text)] mb-2"
+                />
+                <EditableRichText
+                  contentKey="privacy.section1.namudaContent"
+                  defaultValue="팀 이름(필수), 대표자 이름(필수), 휴대전화번호(필수), 이메일 주소(선택), 공연 종류·팀 인원·식사 인원(필수), 활동 링크(선택), 팀 소개와 공연 계획(필수), 무대·장비 요청(선택)을 수집합니다. 이 정보는 ‘우리가 나무다’ 출연 검토와 안내를 위해서만 사용하며, 2027년 3월 31일까지 보관한 뒤 파기합니다. 같은 번호로 같은 회차에 중복 신청되는 것을 막기 위해 번호를 대조하며, 부정 신청을 제한하기 위해 접속 IP를 해시값으로 저장합니다. 관리자가 확정·공개한 팀의 이름·공연 종류·공연 시간 메모는 공개 라인업에 표시되며, 대표자 연락처는 공개되지 않습니다. 신청 내용의 정정·삭제는 오픈채팅으로 요청할 수 있습니다."
+                  page="privacy"
+                  section="section1"
+                  renderMode="paragraph"
+                  className="text-[var(--color-text-muted)] text-[15px] leading-relaxed"
+                />
+              </div>
+              <div className="bg-[var(--color-bg)] rounded-[var(--radius-card)] p-5">
+                <EditableText
                   contentKey="privacy.section1.antiAbuseTitle"
                   defaultValue="부정 참여 방지를 위한 자동 수집 정보"
                   as="h3"
@@ -158,7 +194,7 @@ export default function PrivacyPage() {
             />
             <EditableRichText
               contentKey="privacy.section3.content"
-              defaultValue="연대서명 관련 개인정보는 연대서명 및 관련 공론화 활동의 목적을 달성할 때까지 보유하며, 목적 달성 후 지체 없이 파기합니다. 이용자가 삭제를 요청하는 경우 요청일로부터 7일 이내에 해당 정보를 삭제합니다. 송캠프 참가 신청 정보는 행사 종료 후 2027년 2월 28일까지 보관한 뒤 파기합니다."
+              defaultValue="연대서명 관련 개인정보는 연대서명 및 관련 공론화 활동의 목적을 달성할 때까지 보유하며, 목적 달성 후 지체 없이 파기합니다. 이용자가 삭제를 요청하는 경우 요청일로부터 7일 이내에 해당 정보를 삭제합니다. 송캠프 참가 신청 정보와 송캠프 카풀 좌석 신청 정보는 행사 종료 후 2027년 2월 28일까지, ‘우리가 나무다’ 출연 신청 정보는 2027년 3월 31일까지 보관한 뒤 파기합니다. 보관 기간이 지나면 관리자가 확인해 지체 없이 삭제하며, 이용자가 삭제를 요청한 경우에도 요청일로부터 7일 이내에 삭제합니다."
               page="privacy"
               section="section3"
               renderMode="paragraph"

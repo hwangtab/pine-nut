@@ -22,6 +22,7 @@ const COPY = {
       "매주 토요일 풍천리에서 열리는 문화제 ‘우리가 나무다’입니다. 회차마다 출연팀은 5팀까지 모십니다.",
     scheduleNote: "회차 일정과 장소는 사정에 따라 바뀔 수 있습니다. 확정된 라인업과 시간은 이 페이지에 올립니다.",
     teams: (n: number, cap: number) => `확정 ${n}팀 / 정원 ${cap}팀`,
+    capacityOnly: (cap: number) => `정원 ${cap}팀 (라인업 공개 전)`,
     lineupReady: "확정 라인업",
     lineupPending: "라인업 공개 전",
     lineupEmpty: "라인업 준비 중",
@@ -79,6 +80,7 @@ const COPY = {
       "‘We Are the Trees’ is a weekly Saturday cultural gathering in Pungcheon-ri. Each Saturday welcomes up to five performing teams.",
     scheduleNote: "Dates and venues may change. The confirmed lineup and times will be posted on this page.",
     teams: (n: number, cap: number) => `${n} confirmed / ${cap} teams max`,
+    capacityOnly: (cap: number) => `Up to ${cap} teams (lineup not published yet)`,
     lineupReady: "Confirmed lineup",
     lineupPending: "Lineup not published yet",
     lineupEmpty: "Lineup coming soon",
@@ -343,7 +345,11 @@ export default function NamudaApplication({
                     </li>
                     <li className="flex items-center gap-2">
                       <Users className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span>{copy.teams(lineup.length, occurrence.capacity)}</span>
+                      <span>
+                        {occurrence.lineupPublished
+                          ? copy.teams(lineup.length, occurrence.capacity)
+                          : copy.capacityOnly(occurrence.capacity)}
+                      </span>
                     </li>
                   </ul>
 

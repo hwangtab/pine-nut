@@ -1,9 +1,11 @@
 import Link from "next/link";
 import {
   Blocks,
+  Car,
   Clock,
   History,
   Images,
+  Music2,
   Newspaper,
   Users,
   type LucideIcon,
@@ -14,6 +16,9 @@ interface AdminDashboardCardsProps {
   signatureStatus: AdminDashboardMetricStatus;
   newsStatus: AdminDashboardMetricStatus;
   timelineStatus: AdminDashboardMetricStatus;
+  songcampStatus: AdminDashboardMetricStatus;
+  carpoolStatus: AdminDashboardMetricStatus;
+  performanceStatus: AdminDashboardMetricStatus;
 }
 
 interface AdminDashboardCard {
@@ -29,6 +34,9 @@ export default function AdminDashboardCards({
   signatureStatus,
   newsStatus,
   timelineStatus,
+  songcampStatus,
+  carpoolStatus,
+  performanceStatus,
 }: AdminDashboardCardsProps) {
   const cards: AdminDashboardCard[] = [
     {
@@ -77,6 +85,30 @@ export default function AdminDashboardCards({
       value: timelineStatus.value,
       suffix: timelineStatus.warning ? "" : "건",
       icon: Clock,
+      color: "bg-[var(--color-sky)]/10 text-[var(--color-sky)]",
+    },
+    {
+      href: "/admin/songcamp",
+      label: "송캠프 참가 신청",
+      value: songcampStatus.value,
+      suffix: songcampStatus.warning ? "" : "건",
+      icon: Music2,
+      color: "bg-[var(--color-forest)]/10 text-[var(--color-forest)]",
+    },
+    {
+      href: "/admin/songcamp/carpool",
+      label: "송캠프 카풀 예약",
+      value: carpoolStatus.value,
+      suffix: carpoolStatus.warning ? "" : "건",
+      icon: Car,
+      color: "bg-[var(--color-warm)]/10 text-[var(--color-warm)]",
+    },
+    {
+      href: "/admin/performances",
+      label: "주말 공연 신청",
+      value: performanceStatus.value,
+      suffix: performanceStatus.warning ? "" : "건",
+      icon: Music2,
       color: "bg-[var(--color-sky)]/10 text-[var(--color-sky)]",
     },
   ];

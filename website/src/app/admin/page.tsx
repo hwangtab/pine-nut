@@ -8,8 +8,15 @@ import { getAdminDashboardData } from "@/lib/data/admin-dashboard";
 
 export default async function AdminDashboard() {
   await getAdminContext(); // 비-명부/비활성 인증자는 로그인으로 리다이렉트 (viewer 이상 통과)
-  const { newsStatus, timelineStatus, signatureStatus, warnings } =
-    await getAdminDashboardData();
+  const {
+    newsStatus,
+    timelineStatus,
+    signatureStatus,
+    songcampStatus,
+    carpoolStatus,
+    performanceStatus,
+    warnings,
+  } = await getAdminDashboardData();
 
   return (
     <div className="mx-auto max-w-4xl p-6 md:p-10">
@@ -26,6 +33,9 @@ export default async function AdminDashboard() {
         signatureStatus={signatureStatus}
         newsStatus={newsStatus}
         timelineStatus={timelineStatus}
+        songcampStatus={songcampStatus}
+        carpoolStatus={carpoolStatus}
+        performanceStatus={performanceStatus}
       />
       <AdminQuickActions />
       <AdminSpecialPagesNotice />

@@ -29,8 +29,9 @@ const baseNavItems = [
   { href: "/admin/news", label: "소식 관리", icon: Newspaper },
   { href: "/admin/timeline", label: "타임라인 관리", icon: Clock },
   { href: "/admin/signatures", label: "서명 현황", icon: Users },
-  { href: "/admin/carpool", label: "카풀", icon: Car },
+  { href: "/admin/carpool", label: "카풀 (목자르기)", icon: Car },
   { href: "/admin/songcamp", label: "송캠프 신청", icon: Music2 },
+  { href: "/admin/songcamp/carpool", label: "송캠프 카풀", icon: Car },
   { href: "/admin/performances", label: "주말 공연", icon: Music2 },
 ];
 
@@ -48,6 +49,16 @@ export default function AdminSidebar({ role }: AdminSidebarProps) {
   }
   const pathname = usePathname();
   const isPublicPage = pathname === "/admin/login" || pathname === "/admin/signup";
+  // 가장 길게 일치하는 메뉴만 활성화한다. (/admin/songcamp/carpool 에서 송캠프 신청과
+  // 송캠프 카풀이 동시에 켜지지 않도록)
+  const activeHref =
+    navItems
+      .filter((item) =>
+        item.href === "/admin"
+          ? pathname === "/admin"
+          : pathname === item.href || pathname.startsWith(`${item.href}/`),
+      )
+      .sort((a, b) => b.href.length - a.href.length)[0]?.href ?? null;
 
   const handleLogout = useCallback(async () => {
     const supabase = createSupabaseBrowserClient();
@@ -90,10 +101,7 @@ export default function AdminSidebar({ role }: AdminSidebarProps) {
 
         <nav className="flex-1 space-y-2">
           {navItems.map((item) => {
-            const isActive =
-              item.href === "/admin"
-                ? pathname === "/admin"
-                : pathname.startsWith(item.href);
+            const isActive = item.href === activeHref;
             return (
               <Link
                 key={item.href}
@@ -124,10 +132,7 @@ export default function AdminSidebar({ role }: AdminSidebarProps) {
       <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 border-t border-[var(--color-admin-border)] bg-[var(--color-admin-surface)]">
         <div className="flex overflow-x-auto px-1 sm:px-2 py-1.5 sm:py-2 scrollbar-none">
           {navItems.map((item) => {
-            const isActive =
-              item.href === "/admin"
-                ? pathname === "/admin"
-                : pathname.startsWith(item.href);
+            const isActive = item.href === activeHref;
             return (
               <Link
                 key={item.href}

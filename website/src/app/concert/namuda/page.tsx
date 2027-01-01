@@ -24,8 +24,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${SITE_URL}/images/concert/real-rally.jpg`,
-        width: 1200,
-        height: 630,
+        width: 1920,
+        height: 1080,
         alt: "풍천리에서 모인 사람들과 문화제 현장",
       },
     ],

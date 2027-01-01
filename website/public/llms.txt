@@ -66,6 +66,8 @@
 - [사진 갤러리](https://pungcheonri.vercel.app/gallery): 잣나무 숲, 집회, 연대, 2026년 12월 벌목 현장 사진 기록.
 - [연대 공연 기록](https://pungcheonri.vercel.app/concert): 2026년 열린 연대 공연·마을잔치 페이지 모음(과거 행사 기록).
 - [풍천리 송캠프](https://pungcheonri.vercel.app/songcamp): 2027년 1월 9~10일 풍천리에서 열리는 노래 캠프 안내 및 참가 신청.
+- [송캠프 카풀](https://pungcheonri.vercel.app/songcamp/carpool): 2027년 1월 9일 서울(연신내·광화문)에서 풍천리로 가는 송캠프 참가자 카풀 좌석 신청.
+- [우리가 나무다](https://pungcheonri.vercel.app/concert/namuda): 매주 토요일 풍천리 마을회관 앞에서 열리는 문화제 안내, 회차별 일정·확정 라인업, 출연 신청.
 - [함께 알리기](https://pungcheonri.vercel.app/share): 카드뉴스 및 공유용 자료.
 - [English summary](https://pungcheonri.vercel.app/en): English-language overview of the Pungcheonri pumped-storage power plant dispute.
 - [개인정보처리방침](https://pungcheonri.vercel.app/privacy): 서명·후원 시 수집하는 개인정보 처리 기준.

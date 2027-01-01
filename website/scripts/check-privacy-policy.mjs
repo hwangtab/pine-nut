@@ -69,12 +69,12 @@ function extractDefaultValue(source, contentKey, fileLabel = privacyPagePath) {
 // ---------------------------------------------------------------------------
 const subtitle = extractDefaultValue(privacySource, "privacy.header.subtitle");
 assert(
-  subtitle.includes("2026년 12월"),
-  `privacy.header.subtitle must reflect the 2026-12 Song Camp revision date, found: "${subtitle}".`,
+  subtitle.includes("2027년 1월"),
+  `privacy.header.subtitle must reflect the 2027-01 carpool/performance revision date, found: "${subtitle}".`,
 );
 assert(
-  !subtitle.includes("2026년 3월"),
-  "privacy.header.subtitle must no longer show the stale 2026년 3월 10일 date.",
+  !subtitle.includes("2026년 3월") && !subtitle.includes("2026년 12월"),
+  "privacy.header.subtitle must not show a stale revision date.",
 );
 
 // ---------------------------------------------------------------------------
@@ -485,12 +485,12 @@ assert(
 // ---------------------------------------------------------------------------
 const enSubtitle = extractDefaultValue(enPrivacySource, "en.privacy.header.subtitle", enPrivacyPagePath);
 assert(
-  enSubtitle.includes("December") && enSubtitle.includes("2026"),
-  `en.privacy.header.subtitle must reflect the 2026-12 Song Camp revision date, found: "${enSubtitle}".`,
+  enSubtitle.includes("January") && enSubtitle.includes("2027"),
+  `en.privacy.header.subtitle must reflect the 2027-01 carpool/performance revision date, found: "${enSubtitle}".`,
 );
 assert(
-  !enSubtitle.includes("March"),
-  "en.privacy.header.subtitle must no longer show the stale March 10, 2026 date.",
+  !enSubtitle.includes("March") && !enSubtitle.includes("December 27, 2026"),
+  "en.privacy.header.subtitle must not show a stale revision date.",
 );
 
 const enSignupContent = extractDefaultValue(
@@ -621,6 +621,43 @@ assert(
 assert(
   extractDefaultValue(enPrivacySource, "en.privacy.section3.content", enPrivacyPagePath).includes("February 28, 2027"),
   "en.privacy.section3.content must cross-reference the 2027-02-28 Song Camp retention cutover.",
+);
+
+// 송캠프 카풀 좌석과 주말 공연 출연 신청도 각각 수집 항목·보관 기간·공개 범위를 고지한다.
+const carpoolPrivacy = extractDefaultValue(privacySource, "privacy.section1.carpoolContent");
+assert(
+  carpoolPrivacy.includes("휴대전화번호") &&
+    carpoolPrivacy.includes("2027년 2월 28일") &&
+    carpoolPrivacy.includes("IP") &&
+    carpoolPrivacy.includes("공개 카풀 페이지에 표시하지 않"),
+  "privacy.section1.carpoolContent must disclose carpool fields, the 2027-02-28 retention cutover, IP hashing, and that rider names are not published.",
+);
+const namudaPrivacy = extractDefaultValue(privacySource, "privacy.section1.namudaContent");
+assert(
+  namudaPrivacy.includes("팀 이름") &&
+    namudaPrivacy.includes("2027년 3월 31일") &&
+    namudaPrivacy.includes("IP") &&
+    namudaPrivacy.includes("대표자 연락처는 공개되지 않"),
+  "privacy.section1.namudaContent must disclose performance application fields, the 2027-03-31 retention cutover, IP hashing, and that contact details are not published.",
+);
+assert(
+  extractDefaultValue(enPrivacySource, "en.privacy.section1.carpoolContent", enPrivacyPagePath).includes(
+    "February 28, 2027",
+  ),
+  "en.privacy.section1.carpoolContent must cross-reference the 2027-02-28 retention cutover.",
+);
+assert(
+  extractDefaultValue(enPrivacySource, "en.privacy.section1.namudaContent", enPrivacyPagePath).includes(
+    "March 31, 2027",
+  ),
+  "en.privacy.section1.namudaContent must cross-reference the 2027-03-31 retention cutover.",
+);
+assert(
+  extractDefaultValue(privacySource, "privacy.section3.content").includes("2027년 3월 31일") &&
+    extractDefaultValue(enPrivacySource, "en.privacy.section3.content", enPrivacyPagePath).includes(
+      "March 31, 2027",
+    ),
+  "privacy.section3.content must cross-reference the 2027-03-31 performance application retention cutover in both languages.",
 );
 
 console.log("Privacy policy checks passed.");
