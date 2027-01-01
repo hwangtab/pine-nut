@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import SongcampCarpoolBoard from "@/components/songcamp/SongcampCarpoolBoard";
+import type { PublicCarpoolEvent } from "@/lib/carpool-events";
 import { Sparkle, WashiTape } from "@/components/songcamp/SongcampDoodles";
 import {
   SONGCAMP_CARPOOL_EN_PATH,
@@ -32,7 +33,13 @@ const COPY = {
   },
 } as const;
 
-export default function SongcampCarpoolPage({ locale }: { locale: SongcampLocale }) {
+export default function SongcampCarpoolPage({
+  locale,
+  initialData = null,
+}: {
+  locale: SongcampLocale;
+  initialData?: PublicCarpoolEvent | null;
+}) {
   const copy = COPY[locale];
   const langHref = locale === "en" ? SONGCAMP_CARPOOL_KO_PATH : SONGCAMP_CARPOOL_EN_PATH;
   const backHref = locale === "en" ? SONGCAMP_EN_PATH : SONGCAMP_KO_PATH;
@@ -98,7 +105,7 @@ export default function SongcampCarpoolPage({ locale }: { locale: SongcampLocale
 
       <section className="relative px-4 py-12 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-5xl">
-          <SongcampCarpoolBoard locale={locale} />
+          <SongcampCarpoolBoard locale={locale} initialData={initialData} />
 
           <div className="relative mt-10 rounded-[24px] border-[3px] border-[#111] bg-[#FFF8E8] p-5 shadow-[6px_6px_0_0_#111] sm:p-6">
             <WashiTape tone="cyan" className="-top-3 left-7 h-5 w-20 -rotate-3" />

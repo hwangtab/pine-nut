@@ -3,6 +3,7 @@ import {
   normalizeCarpoolName,
   normalizeCarpoolPhone,
 } from "@/lib/carpool";
+import { getPublicCarpoolEvent } from "@/lib/data/carpool-events";
 import { getClientIp, hashIp } from "@/lib/signatures/api/request";
 import { jsonErrorResponse } from "@/lib/signatures/api/responses";
 import { SONGCAMP_CARPOOL_EVENT_KEY } from "@/lib/songcamp";
@@ -48,27 +49,6 @@ const MESSAGES: Record<Locale, Record<string, string>> = {
   },
 };
 
-interface TripRow {
-  id: string;
-  event_key: string;
-  name: string;
-  direction: "outbound" | "return";
-  departure_place: string;
-  departure_at: string;
-  departure_time_label: string;
-  closes_at: string;
-  capacity: number;
-  open_seats: number;
-  boarded_names: string[];
-  notes: string | null;
-  sort_order: number;
-}
-
-interface BookingRow {
-  trip_id: string;
-  seat_no: number;
-}
-
 function localeOf(body: Record<string, unknown>): Locale {
   return body.locale === "en" ? "en" : "ko";
 }
@@ -91,75 +71,15 @@ export async function GET(
     return jsonErrorResponse(MESSAGES.ko.notFound, 404);
   }
 
-  const supabase = createSupabaseServiceClient();
-  if (!supabase) return jsonErrorResponse(MESSAGES.ko.unavailable, 503);
-
-  const { data: tripData, error: tripError } = await supabase
-    .from("carpool_trips")
-    .select(
-      "id, event_key, name, direction, departure_place, departure_at, departure_time_label, closes_at, capacity, open_seats, boarded_names, notes, sort_order",
-    )
-    .eq("event_key", eventKey)
-    .eq("active", true)
-    .order("sort_order", { ascending: true });
-  if (tripError) {
-    console.error("carpool events: trips fetch failed", tripError.message);
-    return jsonErrorResponse(MESSAGES.ko.unavailable, 500);
-  }
-  const trips = (tripData ?? []) as TripRow[];
-  if (trips.length === 0) return jsonErrorResponse(MESSAGES.ko.notFound, 404);
-
-  const { data: bookingData, error: bookingError } = await supabase
-    .from("carpool_bookings")
-    .select("trip_id, seat_no")
-    .in(
-      "trip_id",
-      trips.map((trip) => trip.id),
-    )
-    .order("created_at");
-  if (bookingError) {
-    console.error("carpool events: bookings fetch failed", bookingError.message);
-    return jsonErrorResponse(MESSAGES.ko.unavailable, 500);
+  const result = await getPublicCarpoolEvent(eventKey);
+  if (!result.ok) {
+    if (result.reason === "notFound" || result.reason === "invalid") {
+      return jsonErrorResponse(MESSAGES.ko.notFound, 404);
+    }
+    return jsonErrorResponse(MESSAGES.ko.unavailable, 503);
   }
 
-  const taken: Record<string, number[]> = {};
-  for (const trip of trips) {
-    taken[trip.id] = [];
-  }
-  for (const row of (bookingData ?? []) as BookingRow[]) {
-    if (!taken[row.trip_id]) continue;
-    taken[row.trip_id].push(row.seat_no);
-  }
-
-  const now = Date.now();
-  const publicTrips = trips.map((trip) => {
-    const closed = now >= new Date(trip.closes_at).getTime();
-    return {
-      id: trip.id,
-      name: trip.name,
-      direction: trip.direction,
-      departurePlace: trip.departure_place,
-      departureAt: trip.departure_at,
-      departureTimeLabel: trip.departure_time_label,
-      closesAt: trip.closes_at,
-      capacity: trip.capacity,
-      openSeats: trip.open_seats,
-      boardedNames: trip.boarded_names ?? [],
-      notes: trip.notes,
-      takenSeats: taken[trip.id] ?? [],
-      closed,
-      full: (taken[trip.id]?.length ?? 0) >= trip.open_seats,
-    };
-  });
-
-  return NextResponse.json(
-    {
-      eventKey,
-      closed: publicTrips.every((trip) => trip.closed),
-      trips: publicTrips,
-    },
-    { headers: { "Cache-Control": "no-store" } },
-  );
+  return NextResponse.json(result.data, { headers: { "Cache-Control": "no-store" } });
 }
 
 export async function POST(

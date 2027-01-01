@@ -3,37 +3,15 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { CheckCircle2, Clock, MapPin, Users } from "lucide-react";
 import { Sparkle, WashiTape } from "@/components/songcamp/SongcampDoodles";
+import type { PublicCarpoolEvent, PublicCarpoolTrip } from "@/lib/carpool-events";
 import {
   SONGCAMP_CARPOOL_EVENT_KEY,
   SONGCAMP_OPEN_CHAT_URL,
   type SongcampLocale,
 } from "@/lib/songcamp";
 
-interface CarpoolTrip {
-  id: string;
-  name: string;
-  direction: "outbound" | "return";
-  departurePlace: string;
-  departureAt: string;
-  departureTimeLabel: string;
-  closesAt: string;
-  capacity: number;
-  openSeats: number;
-  boardedNames: string[];
-  notes: string | null;
-  takenSeats: number[];
-  closed: boolean;
-  full: boolean;
-}
-
-interface CarpoolResponse {
-  eventKey: string;
-  closed: boolean;
-  trips: CarpoolTrip[];
-}
-
 interface Confirmed {
-  trip: CarpoolTrip;
+  trip: PublicCarpoolTrip;
   seatNo: number;
   name: string;
 }
@@ -130,9 +108,15 @@ function formatDeadline(value: string, locale: SongcampLocale): string {
   });
 }
 
-export default function SongcampCarpoolBoard({ locale }: { locale: SongcampLocale }) {
+export default function SongcampCarpoolBoard({
+  locale,
+  initialData = null,
+}: {
+  locale: SongcampLocale;
+  initialData?: PublicCarpoolEvent | null;
+}) {
   const copy = COPY[locale];
-  const [data, setData] = useState<CarpoolResponse | null>(null);
+  const [data, setData] = useState<PublicCarpoolEvent | null>(initialData);
   const [loadError, setLoadError] = useState(false);
   const [selection, setSelection] = useState<{ tripId: string; seatNo: number } | null>(null);
   const [confirmed, setConfirmed] = useState<Confirmed | null>(null);
@@ -145,7 +129,7 @@ export default function SongcampCarpoolBoard({ locale }: { locale: SongcampLocal
         cache: "no-store",
       });
       if (!res.ok) throw new Error(String(res.status));
-      const json = (await res.json()) as CarpoolResponse;
+      const json = (await res.json()) as PublicCarpoolEvent;
       setData(json);
       setLoadError(false);
     } catch {
@@ -154,8 +138,9 @@ export default function SongcampCarpoolBoard({ locale }: { locale: SongcampLocal
   }, []);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    // 서버에서 첫 좌석 정보를 내려준 경우 다시 불러오며 기다리게 하지 않는다.
+    if (!initialData) load();
+  }, [initialData, load]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
