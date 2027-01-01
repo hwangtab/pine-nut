@@ -245,7 +245,8 @@ async function saveSentLog(logPath, log) {
 async function sendSms(e164Phone, text) {
   try {
     await execFileAsync("/usr/bin/osascript", ["-e", APPLESCRIPT, e164Phone, text], {
-      timeout: 60_000,
+      // 첫 실행 때 macOS 자동화 허용 창을 기다릴 수 있도록 넉넉히 둔다.
+      timeout: 15 * 60_000,
       maxBuffer: 1024 * 1024,
     });
   } catch (error) {
