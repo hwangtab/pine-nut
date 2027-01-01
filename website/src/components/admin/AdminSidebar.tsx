@@ -31,6 +31,7 @@ const baseNavItems = [
   { href: "/admin/signatures", label: "서명 현황", icon: Users },
   { href: "/admin/carpool", label: "카풀", icon: Car },
   { href: "/admin/songcamp", label: "송캠프 신청", icon: Music2 },
+  { href: "/admin/performances", label: "주말 공연", icon: Music2 },
 ];
 
 interface AdminSidebarProps {

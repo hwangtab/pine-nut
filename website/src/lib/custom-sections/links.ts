@@ -34,6 +34,7 @@ export function defaultNavLinks(): BuilderLinkItem[] {
       href: "/concert",
       children: [
         { id: "nav-concert-songcamp", label: "풍천리 송캠프", href: "/songcamp" },
+        { id: "nav-concert-namuda", label: "우리가 나무다", href: "/concert/namuda" },
         {
           id: "nav-concert-alive-forest",
           label: "아직 살아남은 숲을 위하여",
@@ -82,6 +83,7 @@ export function defaultEnNavLinks(): BuilderLinkItem[] {
     { id: "en-nav-timeline", label: "Timeline", href: "/en/timeline" },
     { id: "en-nav-news", label: "News", href: "/en/news" },
     { id: "en-nav-songcamp", label: "Song Camp", href: "/en/songcamp" },
+    { id: "en-nav-namuda", label: "We Are the Trees", href: "/en/concert/namuda" },
     { id: "en-nav-gallery", label: "Gallery", href: "/en/gallery" },
     { id: "en-nav-press", label: "Press", href: "/en/press" },
     { id: "en-nav-share", label: "Share", href: "/en/share" },
